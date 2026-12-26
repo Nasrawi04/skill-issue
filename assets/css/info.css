@@ -56,6 +56,28 @@
 
 .rage-form :is(select, textarea) { width: 100%; margin: 0.6rem 0 1.4rem; padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.5; color: #fff; background-color: rgba(3, 18, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; }
 .rage-form select { -webkit-appearance: none; appearance: none; padding-right: 3rem; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3dd9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 20px; }
+/* Our own dropdown (dropdown.js). The plain select above only shows if that script fails. */
+.pick { position: relative; margin: 0.6rem 0 1.4rem; }
+.rage-form .pick select { display: none; }
+.pick-button, .pick-option { display: grid; grid-template-columns: 48px minmax(0, 1fr) 24px; gap: 0.9rem; align-items: center; width: 100%; text-align: left; color: #fff; cursor: pointer; }
+.pick-button { min-height: 68px; padding: 0.55rem 1rem 0.55rem 0.6rem; font: inherit; background: rgba(3, 18, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 12px; }
+.pick-button:hover, .pick-button[aria-expanded="true"] { border-color: var(--gold); }
+.pick-image { display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; font-size: 1.6rem; color: #f3dd9a; background: #10103c; border-radius: 9px; box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.6); }
+.pick-image img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.47); transform-origin: 50% 20%; /* just the drawing, not the title under it */ }
+.pick-image .icon-svg { width: 1.1em; height: 1.1em; }
+.pick-name { display: block; font: 700 1rem/1.3 var(--font-heading); }
+.pick-jab { display: block; font-size: 0.85rem; line-height: 1.35; color: rgba(255, 255, 255, 0.75); }
+.pick-mark { width: 22px; height: 22px; fill: none; stroke: #f3dd9a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pick-button .pick-mark { transition: transform 0.2s; }
+.pick-button[aria-expanded="true"] .pick-mark { transform: rotate(180deg); }
+.pick .pick-list { scroll-margin: 16px; position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0; max-height: min(388px, 58vh); margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; background: #06231a; border: 2px solid var(--gold); border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); scrollbar-color: var(--gold) transparent; animation: pickOpen 0.18s ease-out; }
+.pick .pick-list[hidden] { display: none; }
+@keyframes pickOpen { from { opacity: 0; transform: translateY(-10px); } }
+.pick-list .pick-option { margin: 0; padding: 0.5rem 0.7rem 0.5rem 0.5rem; color: #fff; border-radius: 9px; }
+.pick-option .pick-mark { visibility: hidden; }
+.pick-option[aria-selected="true"] .pick-mark { visibility: visible; }
+.pick-option[aria-selected="true"] .pick-name { color: #f3dd9a; }
+.pick-option.active { background: rgba(201, 168, 76, 0.24); }
 .rage-form textarea { flex: 1; min-height: 150px; resize: vertical; }
 .rage-form :is(select, textarea):hover { border-color: var(--gold); }
 .rage-form option { color: #111; }
@@ -71,4 +93,5 @@
   .rage-meter { border-right: 0; border-bottom: 1px solid rgba(201, 168, 76, 0.35); }
   .rage-meter, .rage-fields { padding: 1.5rem 1.1rem; }
   .rage-face { width: 150px; }
+  .pick-button, .pick-option { gap: 0.7rem; }
 }

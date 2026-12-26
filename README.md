@@ -128,6 +128,7 @@ assets/js/
   popup-system.js          Dealer, give-up and win popups
   icons.js                 Every icon and slot symbol
   audio-system.js          Generated sounds
+  dropdown.js              The dropdown on the complaint form
   music.js                 Background music
   leaderboard.js           Shared top 10, with a local fallback
   shader-background.js     WebGL background
