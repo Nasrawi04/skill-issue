@@ -64,7 +64,9 @@ button, input, select, textarea { font-family: inherit; }
 }
 .game-area { margin: 1.5rem 12px; }
 /* The wood is drawn outside the box, so leave room for it inside the column */
-.challenge-card-page:is(:has(.deck-card), :has(.fcf-card), :has(.coin-wrapper)) { margin: 12px; }
+.challenge-card-page:has(.deck-card),
+.challenge-card-page:has(.fcf-card),
+.challenge-card-page:has(.coin-wrapper) { margin: 12px; }
 .rage-form { margin-inline: 10px; }
 .win-verdict { margin-inline: 12px; }
 /* Sits outside <main>, so it leaves the same side gaps itself */
@@ -277,7 +279,10 @@ button, input, select, textarea { font-family: inherit; }
 
   /* Stats pills scroll away instead of covering the game */
   .stats-row { position: relative; top: 0 !important; gap: 8px; padding: 0.5rem 0.75rem 0; }
-  .total-stats-box, .challenge-stats-box { width: auto; flex: 1 1 0; min-width: 0; }
+  .total-stats-box, .challenge-stats-box { width: auto; flex: 1 1 auto; min-width: 0; }
+  .stats-compact { white-space: nowrap; }
+  .creepy-btn__cover { padding: 0.95em 1.2em !important; }
+  .input__container { margin-top: 2.25rem; }
 
   .game-title-box { width: 100%; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
   .game-title-box h1 { font-size: 1.25rem; letter-spacing: 0; }
@@ -322,7 +327,7 @@ button, input, select, textarea { font-family: inherit; }
 
   /* Horse buttons in two columns */
   .horse-select-btn { flex: 1 1 calc(50% - 8px); min-height: 48px; padding: 10px 6px !important; font-size: 0.85rem !important; }
-  [id^="lane"] { height: 44px !important; }
+  [id^="lane"] { height: 44px !important; margin-left: 16px; } /* Room for the horses behind the start line */
   [id^="lane"] > span { font-size: 0.72rem !important; }
   [id^="progress"][style*="gradient"]::after { font-size: 1.7rem; }
 
