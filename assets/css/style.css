@@ -83,6 +83,7 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #00003a; /* Behind the moving background, so pages never flash white */
 }
 
 body {
