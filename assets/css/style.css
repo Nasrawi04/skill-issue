@@ -2146,8 +2146,8 @@ footer {
   display: none; /* Hidden on desktop */
 }
 
-/* Mobile Responsive (768px and below) */
-@media (max-width: 768px) {
+/* Hamburger header (1024px and below, where the logo and links stop fitting side by side) */
+@media (max-width: 1024px) {
   .header-content {
     padding: 0.8rem 1rem;
   }
@@ -2222,9 +2222,8 @@ footer {
     right: -100%; /* Hidden off-screen by default */
     width: 100%; /* Full screen width */
     height: 100vh;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-top: none;
+    height: 100dvh; /* Follows the phone's address bar */
+    border: 0;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
     transition: right 0.25s ease, visibility 0.25s ease; /* Faster: 0.4s → 0.25s */
     z-index: 1000;
@@ -2284,18 +2283,6 @@ footer {
   
   .nav-backdrop.show {
     display: block;
-  }
-}
-
-/* Tablet (769px - 1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .main-nav ul {
-    gap: 1.5rem;
-  }
-  
-  .main-nav a {
-    font-size: 0.95rem;
-    padding: 0.5rem 1rem;
   }
 }
 

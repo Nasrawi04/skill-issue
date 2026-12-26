@@ -264,18 +264,24 @@ button, input, select, textarea { font-family: inherit; }
   .info-3d-card .icard-body :is(p, li) { font-size: 0.95rem; }
 }
 
-@media (max-width: 768px) {
-  main { padding: 0.75rem 0.75rem 1.5rem !important; }
-
+@media (max-width: 1024px) {
+  .site-header { border-width: 0 0 1px; } /* The menu is sized to the inside of the header border */
   /* Menu button: icon only, so nothing is cut off */
-  .hamburger-toggle { width: 44px; height: 44px; padding: 0; top: 8px; right: 10px; }
+  .hamburger-toggle { width: 44px; height: 44px; padding: 0; top: 8px; right: 10px; overflow: hidden; }
   .hamburger-toggle .menu-text { display: none; }
-  .hamburger-toggle .menu-icon { width: 44px; }
-  .hamburger-toggle .menu-icon svg { width: 44px; height: 20px; transform: translateX(12px); }
+  .hamburger-toggle .menu-icon, .hamburger-toggle:hover .menu-icon { width: 44px; transform: none; }
+  .hamburger-toggle .menu-icon svg { width: 44px; height: 20px; transform: translateX(12px); transform-origin: 10px 50%; transition: transform 0.2s ease; }
+  /* On tap the three lines grow until they fill the button */
+  .hamburger-toggle.filling .menu-icon svg { transform: translateX(12px) scale(2.25, 2.4); }
+  .hamburger-toggle:focus-visible { outline: 3px solid #fff; }
 
   /* The open menu was set to display: none, so it never showed */
   .main-nav.open { display: block; background: #00001f; }
   .main-nav.open .nav-slider { display: none; }
+}
+
+@media (max-width: 768px) {
+  main { padding: 0.75rem 0.75rem 1.5rem !important; }
 
   /* Stats pills scroll away instead of covering the game */
   .stats-row { position: relative; top: 0 !important; gap: 8px; padding: 0.5rem 0.75rem 0; }
