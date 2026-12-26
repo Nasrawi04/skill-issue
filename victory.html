@@ -61,12 +61,12 @@
       <p class="win-small">Against all odds, and all advice</p>
       <h1 id="winName"></h1>
       <p class="win-beat">beat all nine challenges</p>
-      <p class="win-rank" id="winRank"></p>
+      <p class="win-rank" id="winRank">Checking your rank</p>
     </section>
 
     <section class="win-verdict">
       <div id="verdictFace"></div>
-      <div><div class="dealer-name">The Dealer</div><p id="verdictText"></p></div>
+      <div><div class="dealer-name">The Dealer</div><p id="verdictText">Hold on. Let me check the board.</p></div>
     </section>
 
     <section class="win-panel">
@@ -85,12 +85,12 @@
       <h2>Your certificate</h2>
       <p>Official proof, recognised by nobody. Send it to a friend who quit.</p>
       <canvas id="certificate" width="1600" height="1131" role="img" aria-label="Your certificate"></canvas>
-      <button class="btn-primary" id="downloadBtn" type="button">Download certificate</button>
+      <button class="btn-primary" id="downloadBtn" type="button" disabled>Download certificate</button>
     </section>
 
     <section class="win-panel">
       <h2>Hall of Legends</h2>
-      <p>The best runs on this device.</p>
+      <p id="boardNote"></p>
       <ol class="win-board" id="winBoard"></ol>
     </section>
 

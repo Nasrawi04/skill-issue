@@ -6,7 +6,7 @@ A free browser game I built to troll my friends. Nine challenges, played in orde
 
 **Play it at [nasrawi04.github.io/skill-issue](https://nasrawi04.github.io/skill-issue/).** It's free and there's no sign-up.
 
-**Stack:** plain HTML, CSS and JavaScript. WebGL background, Web Audio sounds, `localStorage` saves. No framework, no build step, nothing to install.
+**Stack:** plain HTML, CSS and JavaScript. WebGL background, Web Audio sounds, `localStorage` saves, and a Supabase leaderboard. No framework, no build step, nothing to install.
 
 | The slot machine | The dealer | Winning, somehow |
 |---|---|---|
@@ -69,6 +69,12 @@ The rules pages inside the game never mention any of this. **If you want to play
 
 `stats-system.js` holds the whole run: your name, how far you've got, and your attempts and time for each challenge. Every page asks it which page the player is allowed to be on, so the locking rules live in one place instead of nine.
 
+### The leaderboard
+
+A small Supabase database holds everyone's best run. Browsers can read the board but can't write to it. Instead, the game reports each challenge as it's beaten, and the database keeps its own clock and attempt count. It refuses skipped challenges, attempts that go down and runs that are impossibly fast. The final score comes from the database's record, not the browser's. If Supabase can't be reached, the game quietly uses the scores saved on the device.
+
+The game runs in the player's browser, so a determined cheat could still fake a whole run, one step at a time. Anyone who cheats at a game about luck has bigger problems.
+
 ### Popups
 
 `popup-system.js` gives every game the same two calls:
@@ -94,7 +100,7 @@ They use the browser's own `<dialog>`, so the game behind really is out of reach
 
 ### Privacy
 
-There are no accounts, cookies or trackers. Your name, progress and scores stay in your own browser. The only outside request is for the fonts, from Google Fonts.
+There are no accounts, cookies or trackers. Your progress is saved in your own browser. To keep the leaderboard fair, the game also sends your nickname, a random id, and how far you've got to the database as you play. Only finished runs are shown: nickname, attempts, time and date. The only other outside request is for the fonts, from Google Fonts.
 
 ---
 
@@ -121,9 +127,11 @@ assets/js/
   popup-system.js          Dealer, give-up and win popups
   icons.js                 Every icon and slot symbol
   audio-system.js          Generated sounds
-  leaderboard.js           Top 10
+  leaderboard.js           Shared top 10, with a local fallback
   shader-background.js     WebGL background
   <challenge>.js           One file per challenge
+
+supabase/leaderboard.sql   The leaderboard's tables, rules and functions
 ```
 
 ## Run it yourself
@@ -136,7 +144,7 @@ Open `index.html` in a browser. That's all. The live version is this exact folde
 
 ## What's next
 
-- A shared online leaderboard, so friends can lose to each other. For now each device keeps its own.
+- More ways for the dealer to be disappointed in you.
 
 ---
 

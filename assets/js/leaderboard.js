@@ -1,11 +1,17 @@
 /* ==========================================
-   LEADERBOARD - top 10 runs saved in this browser
+   LEADERBOARD - one shared top 10, stored in Supabase
+   Falls back to the runs saved in this browser if that can't be reached
    Fewest attempts wins; ties go to the faster time
    ========================================== */
 (function() {
   'use strict';
 
   const KEY = 'leaderboard';
+
+  // Both are meant to be public: supabase/leaderboard.sql decides what they can do.
+  // Leave them empty and the game simply uses the local board.
+  const SUPABASE_URL = 'https://zvdzwzhdzvgjysdctvjp.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SJ6vHlGG-qrEQQI3uFScfQ_5K6INcqc';
 
   function compare(a, b) {
     return a.totalAttempts - b.totalAttempts || a.timePlayed - b.timePlayed;
@@ -20,7 +26,73 @@
     }
   }
 
+  let saving = Promise.resolve();
+
+  async function callSupabase(path, body) {
+    const response = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+      keepalive: Boolean(body), // finishes even if the player moves to the next page
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error('Leaderboard answered ' + response.status);
+    return response.json();
+  }
+
+  // A random id for this browser, so a player can only ever improve their own score
+  function getPlayerId() {
+    const saved = localStorage.getItem('playerId');
+    if (saved) return saved;
+    const id = crypto.randomUUID();
+    localStorage.setItem('playerId', id);
+    return id;
+  }
+
   window.GameLeaderboard = {
+    // The shared top 10, or null if it can't be reached
+    async getSharedTop10() {
+      if (!SUPABASE_URL) return null;
+      try {
+        const rows = await callSupabase('scores?select=name,attempts,seconds,created_at&order=attempts,seconds,created_at&limit=10');
+        return rows.map(row => ({
+          name: row.name, totalAttempts: row.attempts, timePlayed: row.seconds, timestamp: row.created_at
+        }));
+      } catch (error) {
+        console.warn('Shared leaderboard unavailable:', error);
+        return null;
+      }
+    },
+
+    // Tells the server how far this run is. It keeps its own clock and count, so
+    // editing the numbers in the browser doesn't change the score.
+    saveProgress() {
+      const run = JSON.parse(localStorage.getItem('currentRun'));
+      if (!SUPABASE_URL || !run || !run.id) return saving;
+      const step = {
+        p_run: run.id, p_player: getPlayerId(), p_name: run.playerName,
+        p_unlocked: window.PlayerStats.getUnlocked(), p_attempts: window.PlayerStats.getTotalAttempts()
+      };
+      // One at a time, so steps arrive in order
+      saving = saving.then(() => callSupabase('rpc/save_progress', step))
+        .catch(error => console.warn('Progress not shared:', error));
+      return saving;
+    },
+
+    // Ranks a finished run. Returns { place, best_attempts, best_seconds }, or null.
+    // Asking twice changes nothing, so a refresh is safe.
+    async submitShared() {
+      const run = JSON.parse(localStorage.getItem('currentRun'));
+      if (!SUPABASE_URL || !run || !run.id) return null;
+      try {
+        await this.saveProgress();
+        return await callSupabase('rpc/submit_score', { p_run: run.id });
+      } catch (error) {
+        console.warn('Score not shared:', error);
+        return null;
+      }
+    },
+
     getTop10() {
       return load().slice(0, 10);
     },
@@ -46,4 +118,6 @@
       return div.innerHTML;
     }
   };
+
+  if (window.PlayerStats && window.PlayerStats.hasRun()) window.GameLeaderboard.saveProgress();
 })();

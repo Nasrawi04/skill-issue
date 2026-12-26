@@ -16,13 +16,27 @@
 
   const finishedAt = JSON.parse(localStorage.getItem('currentRun')).completionTime;
 
-  const board = window.GameLeaderboard.getTop10();
-  // Where THIS run stands against everyone else, even if the player once did better
-  const place = 1 + board.filter(e => e.name !== name && (e.totalAttempts < run.totalAttempts ||
-    (e.totalAttempts === run.totalAttempts && e.timePlayed < run.timePlayed))).length;
-  const inTop10 = place <= 10;
-  const best = board.find(e => e.name === name);
-  const didBetterBefore = Boolean(best) && best.totalAttempts < run.totalAttempts;
+  // Filled in by findPlace(): the board, where THIS run stands on it, and the player's best
+  let shared = false, board = [], place = 1, best = run;
+
+  async function findPlace() {
+    const result = await window.GameLeaderboard.submitShared();
+    const sharedBoard = result && await window.GameLeaderboard.getSharedTop10();
+    if (sharedBoard) {
+      shared = true;
+      board = sharedBoard;
+      place = result.place;
+      best = { name: name, totalAttempts: result.best_attempts, timePlayed: result.best_seconds };
+      return;
+    }
+    board = window.GameLeaderboard.getTop10();
+    best = board.find(e => e.name === name) || run;
+    place = 1 + board.filter(e => e.name !== name && (e.totalAttempts < run.totalAttempts ||
+      (e.totalAttempts === run.totalAttempts && e.timePlayed < run.timePlayed))).length;
+  }
+
+  const isMine = entry => entry.name === best.name.trim() &&
+    entry.totalAttempts === best.totalAttempts && entry.timePlayed === best.timePlayed;
 
   function formatTime(seconds) {
     const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60, s = seconds % 60;
@@ -30,8 +44,8 @@
   }
 
   function getVerdict() {
-    if (!inTop10) return 'You won, ' + name + '. But does it really matter? Ten people did it better, and not one of them is wondering who you are.';
-    if (didBetterBefore) return 'You won again, ' + name + ', and you were worse at it. ' + best.totalAttempts + ' attempts last time. I did not think you could go backwards from there.';
+    if (place > 10) return 'You won, ' + name + '. But does it really matter? ' + (place - 1) + ' people did it better, and not one of them is wondering who you are.';
+    if (best.totalAttempts < run.totalAttempts) return 'You won again, ' + name + ', and you were worse at it. ' + best.totalAttempts + ' attempts last time. I did not think you could go backwards from there.';
     if (place === 1) return 'First place. I checked the numbers twice, ' + name + '. Nobody here has suffered more efficiently. Well played, and I will deny saying that.';
     if (place <= 3) return 'Top three, ' + name + '. I came here to insult you and I have nothing prepared. Take the compliment and leave quickly.';
     return 'Number ' + place + ', ' + name + '. A real place on a real board. I am almost proud, and I would like it to stop.';
@@ -72,7 +86,7 @@
   function showBoard() {
     board.forEach((entry, index) => {
       const li = document.createElement('li');
-      if (entry.name === name) li.className = 'you';
+      if (isMine(entry)) li.className = 'you';
       const rank = document.createElement('span'), who = document.createElement('b'), score = document.createElement('span');
       rank.textContent = '#' + (index + 1);
       who.textContent = entry.name;
@@ -238,7 +252,7 @@
     text('has survived all nine challenges by luck, stubbornness', MID, 584, 500, 27, PLAIN, INK);
     text('and absolutely no skill whatsoever.', MID, 622, 500, 27, PLAIN, INK);
     text(run.totalAttempts + ' attempts  \u2022  ' + formatTime(run.timePlayed) + ' wasted', MID, 698, 700, 44, SERIF, INK);
-    text(inTop10 ? 'Rank #' + place + ' on this device' : 'Not in the top 10. It has been noted.', MID, 740, 500, 25, PLAIN, GOLD);
+    text(place > 10 ? 'Rank #' + place + '. Not in the top 10. It has been noted.' : 'Rank #' + place + (shared ? ' in the world' : ' on this device'), MID, 740, 500, 25, PLAIN, GOLD);
 
     drawSeal(c, MID, 905, logo);
 
@@ -263,13 +277,17 @@
     });
   });
 
-  byId('winRank').textContent = inTop10 ? 'Rank #' + place : 'Outside the top 10';
-  byId('winRank').classList.toggle('unranked', !inTop10);
   byId('verdictFace').innerHTML = DEALER_FACE;
-  byId('verdictText').textContent = getVerdict();
   showName();
   showStats();
-  showBoard();
   dropSuits();
-  drawCertificate();
+
+  findPlace().then(() => {
+    byId('winRank').textContent = 'Rank #' + place;
+    byId('winRank').classList.toggle('unranked', place > 10);
+    byId('verdictText').textContent = getVerdict();
+    byId('boardNote').textContent = shared ? 'The best runs from everyone who has played.' : 'The best runs on this device.';
+    showBoard();
+    return drawCertificate();
+  }).then(() => { byId('downloadBtn').disabled = false; });
 })();

@@ -178,6 +178,7 @@ function showGiveUpPopup(losses, dismissFn) {
 // The win is saved before the popup opens, so quitting here never loses it
 function showWinPopup(title, message, nextUrl, fromDealer) {
   window.PlayerStats.passChallenge();
+  window.GameLeaderboard.saveProgress();
   GlobalAudio.play('win');
   askPlayer(title, message,
     { label: 'Continue', action: goTo(nextUrl) },

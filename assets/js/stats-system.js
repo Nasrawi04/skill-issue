@@ -61,7 +61,7 @@
         .filter(key => key.startsWith('attempts_'))
         .concat(['playerStats', 'stats', 'startTime', 'challengeStartTime', 'totalAttempts'])
         .forEach(key => localStorage.removeItem(key));
-      saveRun({ playerName: playerName, startTime: Date.now(), completionTime: null, unlocked: 0, attempts: {}, times: {} });
+      saveRun({ id: crypto.randomUUID && crypto.randomUUID(), playerName: playerName, startTime: Date.now(), completionTime: null, unlocked: 0, attempts: {}, times: {} });
     },
 
     hasRun() {
