@@ -58,9 +58,10 @@
         <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d9ac45"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
         <path fill="url(#gold)" d="M62.11,53.93c22.582-3.125,22.304-23.471,18.152-29.929-4.166-6.444-10.36-2.153-10.36-2.153v-4.166H30.099v4.166s-6.194-4.291-10.36,2.153c-4.152,6.458-4.43,26.804,18.152,29.929l5.236,7.777v8.249s-.944,4.597-4.833,4.986c-3.903,.389-7.791,4.028-7.791,7.374h38.997c0-3.347-3.889-6.986-7.791-7.374-3.889-.389-4.833-4.986-4.833-4.986v-8.249l5.236-7.777Zm7.388-24.818s2.833-3.097,5.111-1.347c2.292,1.75,2.292,15.86-8.999,18.138l3.889-16.791Zm-44.108-1.347c2.278-1.75,5.111,1.347,5.111,1.347l3.889,16.791c-11.291-2.278-11.291-16.388-8.999-18.138Z"/>
       </svg>
-      <p class="win-small">Against all odds, and all advice</p>
+      <p class="win-small" data-lucky="Against all odds, including the 1 in 52">Against all odds, except the 1 in 52</p>
       <h1 id="winName"></h1>
-      <p class="win-beat">beat all nine challenges</p>
+      <p class="win-beat" data-lucky="beat all nine challenges">beat all nine challenges*</p>
+      <p class="win-asterisk" data-lucky="">*Eight. We all saw which card you picked.</p>
       <p class="win-rank" id="winRank">Checking your rank</p>
     </section>
 
@@ -70,12 +71,13 @@
     </section>
 
     <section class="win-panel">
-      <h2>The damage</h2>
+      <h2 data-lucky="Your perfect run">The damage</h2>
       <dl class="win-stats">
         <div><dt>Attempts</dt><dd id="totalAttempts"></dd></div>
-        <div><dt>Time wasted</dt><dd id="timePlayed"></dd></div>
+        <div><dt data-lucky="Time">Time wasted</dt><dd id="timePlayed"></dd></div>
         <div><dt>Success rate</dt><dd id="successRate"></dd></div>
       </dl>
+      <p class="win-clock-note" data-lucky="">Your clock keeps breaking. It saw which card you picked.</p>
       <details><summary>See every challenge</summary>
         <table><thead><tr><th>Challenge</th><th>Attempts</th><th>Time</th></tr></thead><tbody id="breakdown"></tbody></table>
       </details>
@@ -83,7 +85,7 @@
 
     <section class="win-panel">
       <h2>Your certificate</h2>
-      <p>Official proof, recognised by nobody. Send it to a friend who quit.</p>
+      <p data-lucky="Real proof. Out of everyone who tries, about 1 in 52 gets this version.">Official proof, recognised by nobody. Send it to a friend who quit.</p>
       <canvas id="certificate" width="1600" height="1131" role="img" aria-label="Your certificate"></canvas>
       <button class="btn-primary" id="downloadBtn" type="button" disabled>Download certificate</button>
     </section>

@@ -8,6 +8,7 @@
   const byId = id => document.getElementById(id);
   const name = stats.getPlayerName() || 'Champion';
   const isNewWin = stats.markComplete();
+  const lucky = !stats.didMissCard(); // found the 1 in 52, so nothing on this page mocks them
   const run = { name: name, totalAttempts: stats.getTotalAttempts(), timePlayed: stats.getTimePlayed() };
 
   if (isNewWin) {
@@ -44,6 +45,11 @@
   }
 
   function getVerdict() {
+    if (lucky) return name + ', you had one guess out of fifty-two cards and you found it. Then you beat everything else. I had a whole speech of insults ready and I am throwing it away. Congratulations. You earned this one.';
+    return getRoast() + ' Also, the card. One guess, and you pointed at the wrong one. I was there.';
+  }
+
+  function getRoast() {
     if (place > 10) return 'You won, ' + name + '. But does it really matter? ' + (place - 1) + ' people did it better, and not one of them is wondering who you are.';
     if (best.totalAttempts < run.totalAttempts) return 'You won again, ' + name + ', and you were worse at it. ' + best.totalAttempts + ' attempts last time. I did not think you could go backwards from there.';
     if (place === 1) return 'First place. I checked the numbers twice, ' + name + '. Nobody here has suffered more efficiently. Well played, and I will deny saying that.';
@@ -81,6 +87,21 @@
       [challenge.name, stats.getAttempts(challenge.page), formatTime(stats.getChallengeTime(challenge.page))]
         .forEach(value => { row.insertCell().textContent = value; });
     });
+  }
+
+  // Their clock "breaks" every few seconds, then goes back to the real time
+  function breakClock() {
+    const clock = byId('timePlayed');
+    const nonsense = ['99h 99m 99s', 'too long', '-4m 12s', '3 business days', '1 in 52', 'ask the card'];
+    let turn = 0;
+    setInterval(() => {
+      clock.textContent = nonsense[turn++ % nonsense.length];
+      clock.classList.add('glitching');
+      setTimeout(() => {
+        clock.textContent = formatTime(run.timePlayed);
+        clock.classList.remove('glitching');
+      }, 1100);
+    }, 4000);
   }
 
   function showBoard() {
@@ -187,7 +208,7 @@
     c.lineWidth = 2;
     [112, 82].forEach(radius => { c.beginPath(); c.arc(0, 0, radius, 0, Math.PI * 2); c.stroke(); });
 
-    const words = 'SKILL ISSUE: THE GAME  \u2022  OFFICIALLY UNIMPRESSED  \u2022  ';
+    const words = 'SKILL ISSUE: THE GAME  \u2022  OFFICIALLY ' + (lucky ? 'IMPRESSED' : 'UNIMPRESSED') + '  \u2022  ';
     c.fillStyle = '#5a3f0d';
     c.font = '700 16px "Space Grotesk", sans-serif';
     Array.from(words).forEach((letter, i) => {
@@ -238,8 +259,8 @@
     drawBorder(c, W, H);
 
     text('SKILL ISSUE: THE GAME', MID, 178, 700, 26, PLAIN, GOLD);
-    text('Certificate of Questionable Achievement', MID, 268, 700, 62, SERIF, INK);
-    text('This certifies, with great reluctance, that', MID, 352, 500, 27, PLAIN, INK);
+    text(lucky ? 'Certificate of Genuine Achievement' : 'Certificate of Questionable Achievement', MID, 268, 700, 62, SERIF, INK);
+    text(lucky ? 'This certifies, with real respect, that' : 'This certifies, with great reluctance, that', MID, 352, 500, 27, PLAIN, INK);
     // Script fonts have no letters for some alphabets, so those names use the serif instead
     const script = /^[\u0020-\u024F]+$/.test(name);
     text(name, MID, 482, 400, script ? 132 : 100, script ? SCRIPT : SERIF, '#17694a', 1160);
@@ -249,14 +270,14 @@
     c.moveTo(MID - 420, 520);
     c.lineTo(MID + 420, 520);
     c.stroke();
-    text('has survived all nine challenges by luck, stubbornness', MID, 584, 500, 27, PLAIN, INK);
-    text('and absolutely no skill whatsoever.', MID, 622, 500, 27, PLAIN, INK);
-    text(run.totalAttempts + ' attempts  \u2022  ' + formatTime(run.timePlayed) + ' wasted', MID, 698, 700, 44, SERIF, INK);
-    text(place > 10 ? 'Rank #' + place + '. Not in the top 10. It has been noted.' : 'Rank #' + place + (shared ? ' in the world' : ' on this device'), MID, 740, 500, 25, PLAIN, GOLD);
+    text(lucky ? 'has beaten all nine challenges, and found the one right card' : 'has survived eight challenges by luck and stubbornness, and', MID, 584, 500, 27, PLAIN, INK);
+    text(lucky ? 'out of fifty-two on the only guess allowed.' : 'pointed at the wrong card in front of everyone.', MID, 622, 500, 27, PLAIN, INK);
+    text(run.totalAttempts + ' attempts  \u2022  ' + formatTime(run.timePlayed) + (lucky ? '' : ' wasted'), MID, 698, 700, 44, SERIF, INK);
+    text(place > 10 && lucky ? 'Rank #' + place : place > 10 ? 'Rank #' + place + '. Not in the top 10. It has been noted.' : 'Rank #' + place + (shared ? ' in the world' : ' on this device'), MID, 740, 500, 25, PLAIN, GOLD);
 
     drawSeal(c, MID, 905, logo);
 
-    [[370, 'The Dealer', 'Signed, unwillingly', SCRIPT, 62], [W - 370, new Date(finishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 'Date of the incident', SERIF, 34]]
+    [[370, 'The Dealer', lucky ? 'Signed, gladly' : 'Signed, unwillingly', SCRIPT, 62], [W - 370, new Date(finishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), lucky ? 'Date of the miracle' : 'Date of the incident', SERIF, 34]]
       .forEach(([x, value, label, family, size]) => {
         text(value, x, 930, 400, size, family, INK, 330);
         c.beginPath();
@@ -277,6 +298,8 @@
     });
   });
 
+  if (lucky) document.querySelectorAll('[data-lucky]').forEach(el => { el.textContent = el.dataset.lucky; });
+  else breakClock();
   byId('verdictFace').innerHTML = DEALER_FACE;
   showName();
   showStats();

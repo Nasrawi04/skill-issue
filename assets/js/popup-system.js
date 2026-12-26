@@ -22,12 +22,6 @@ var DEALER_LINES = {
     'The machine felt that one. It is embarrassed for both of us.',
     'You pulled the lever beautifully. Shame about everything after that.'
   ],
-  deck: [
-    'Fifty-two cards, {name}. You found one of the fifty-one wrong ones.',
-    'I watched you think about it. That was the saddest part.',
-    'You had a feeling about that card, didn\'t you? The card did not.',
-    'Shall I shuffle? It will not help, but it passes the time.'
-  ],
   blackjack: [
     'Thank you for your donation, {name}. The house appreciates it.',
     'I have seen people play this well. Not today, obviously.',

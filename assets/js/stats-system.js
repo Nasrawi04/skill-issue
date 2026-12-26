@@ -134,6 +134,21 @@
       saveRun(run);
     },
 
+    // The 1 in 52 card gets one guess. Missing it still opens the next challenge,
+    // but the champion page will bring it up.
+    missCard() {
+      const run = loadRun();
+      if (!run || run.completionTime) return;
+      run.missedCard = true;
+      saveRun(run);
+      this.passChallenge();
+    },
+
+    didMissCard() {
+      const run = loadRun();
+      return Boolean(run && run.missedCard);
+    },
+
     // The "1 hour" wait is over, so Challenge 3 opens
     finishJackpotWait() {
       const run = loadRun();

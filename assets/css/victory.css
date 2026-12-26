@@ -19,6 +19,10 @@
 }
 @keyframes reelStop { from { transform: rotateX(-720deg) translateY(-60px); opacity: 0; } }
 .win-beat { margin: 1.1rem 0 0; font: 700 clamp(1.2rem, 4vw, 1.8rem) var(--font-heading); }
+.win-asterisk { margin: 0.4rem 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.75); }
+.win-page [data-lucky]:empty { display: none; }
+.win-clock-note { margin: 0 0 0.5rem; color: #ffb3ab; }
+#timePlayed.glitching { color: #7df9ff; text-shadow: 3px 0 #ff2d55, -3px 0 #ffd65a; }
 .win-rank { display: inline-block; margin: 1.25rem 0 0; padding: 0.5rem 1.2rem; border-radius: 999px; font: 700 1rem var(--font-heading); color: #231703; background: linear-gradient(100deg, #d9ac45, #fff1b8, #d9ac45); }
 .win-rank.unranked { color: #fff; background: #3a3d52; }
 .win-verdict { display: flex; gap: 1.5rem; align-items: center; padding: 1.5rem; text-align: left; background: var(--felt); border: 2px solid var(--gold); border-radius: 24px; box-shadow: 0 0 0 10px var(--wood); }
