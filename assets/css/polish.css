@@ -199,6 +199,11 @@ button, input, select, textarea { font-family: inherit; }
 .dealer-timer { height: 5px; border-radius: 3px; background: rgba(0, 0, 0, 0.4); overflow: hidden; }
 .dealer-timer span { display: block; height: 100%; background: var(--gold); transform-origin: left; animation: dealerTimer 5s linear forwards; }
 @keyframes dealerTimer { to { transform: scaleX(0); } }
+.rename-form { margin-top: 1rem; text-align: left; }
+.rename-form label { font: 700 1rem var(--font-heading); }
+.rename-form input { width: 100%; margin-top: 0.4rem; padding: 0.8rem 1rem; font-size: 1.05rem; color: #fff; background: rgba(3, 18, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 10px; }
+.rename-form input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rename-error { min-height: 1.5em; margin: 0.4rem 0; font-weight: 600; color: #ffb3ab; }
 .wrong-cards { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; }
 .wrong-cards figure { margin: 0; text-align: center; font-size: 0.9rem; }
 .mini-card { display: grid; place-content: center; width: 74px; height: 104px; margin: 0 auto 0.4rem; font: 700 1.7rem/1.1 var(--font-heading); color: #17181c; background: linear-gradient(160deg, #fff, #ece9e1); border-radius: 9px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }

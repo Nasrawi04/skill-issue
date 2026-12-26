@@ -27,6 +27,77 @@ create table if not exists public.runs (
   finished_at   timestamptz
 );
 
+-- Hidden scores stay off the board until the player picks another name.
+-- To take a name down by hand, set hidden to true in the Table Editor.
+alter table public.scores add column if not exists hidden boolean not null default false;
+
+-- Names nobody may use. The words are not in this public file: add them in the Table Editor.
+create table if not exists public.blocked_words (
+  word     text primary key check (word = lower(word) and word ~ '^[[:alpha:]]+$'),
+  anywhere boolean not null default false   -- true: also blocked inside longer words
+);
+alter table public.blocked_words enable row level security;
+revoke all on public.blocked_words from anon, authenticated;
+
+-- Sees through capitals, accents, look-alike letters and numbers used as letters
+create or replace function public.fold_name(p_name text, p_one text)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select translate(
+    regexp_replace(lower(normalize(p_name, NFKD)), U&'[\0300-\036F\064B-\065F\0640\200B-\200F\2060\FEFF]', '', 'g'),
+    '013456789@$!|' || U&'\0430\0435\043E\0440\0441\0443\0445\0456\043A',
+    'o' || p_one || 'easgtbgasii' || 'aeopcyxik');
+$$;
+
+create or replace function public.is_clean_name(p_name text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  -- "word" becomes w+o+r+d+, so stretching letters doesn't help. A double letter must stay double.
+  with words as (
+    select anywhere, regexp_replace(word, '((.)\2*)', '\1+', 'g') as pattern from public.blocked_words
+  ), patterns as (
+    select string_agg(pattern, '|') as whole,
+           coalesce(string_agg(pattern, '|') filter (where anywhere), '$^') as inside
+    from words
+  ), versions(folded) as (
+    -- 1 can stand for i or l, a capital I can pass for an l, and numbers may just be padding ("word123")
+    values (public.fold_name(left(p_name, 100), 'i')),
+           (public.fold_name(translate(left(p_name, 100), 'I', 'l'), 'l')),
+           (public.fold_name(regexp_replace(left(p_name, 100), '[0-9]+', ' ', 'g'), 'i'))
+  )
+  select not exists (
+    select 1
+    from versions v, patterns p, lateral (select regexp_replace(v.folded, '[^[:alpha:]]+', '', 'g') as letters) l
+    where p.whole is not null
+      and (l.letters ~ ('^(' || p.whole || ')$')
+        or v.folded ~ ('(^|[^[:alpha:]])(' || p.whole || ')([^[:alpha:]]|$)')
+        or l.letters ~ ('(' || p.inside || ')'))
+  );
+$$;
+
+-- Adding a word also takes down any names already using it
+create or replace function public.hide_blocked_names()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  update public.scores set hidden = true where not hidden and not public.is_clean_name(name);
+  return null;
+end;
+$$;
+drop trigger if exists hide_blocked_names on public.blocked_words;
+create trigger hide_blocked_names after insert or update on public.blocked_words
+  for each statement execute function public.hide_blocked_names();
+
 -- Anyone may read the board, but not player_id. Nobody may touch either table directly.
 alter table public.scores enable row level security;
 alter table public.runs enable row level security;
@@ -34,7 +105,7 @@ revoke all on public.scores, public.runs from anon, authenticated;
 grant select (name, attempts, seconds, created_at) on public.scores to anon, authenticated;
 
 drop policy if exists "Anyone can read the board" on public.scores;
-create policy "Anyone can read the board" on public.scores for select to anon, authenticated using (true);
+create policy "Anyone can read the board" on public.scores for select to anon, authenticated using (not hidden);
 
 -- The first version took the score straight from the browser
 drop function if exists public.submit_score(uuid, text, integer, integer);
@@ -84,6 +155,43 @@ begin
 end;
 $$;
 
+create or replace function public.needs_new_name(p_player uuid, p_name text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select not public.is_clean_name(p_name)
+      or exists (select 1 from public.scores where player_id = p_player and lower(name) = lower(p_name) and hidden);
+$$;
+
+-- Only for a finished run whose name was refused, so one run can't fill the board under many names
+create or replace function public.rename_run(p_run uuid, p_player uuid, p_name text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_run  public.runs;
+  v_name text := btrim(regexp_replace(p_name, '[[:cntrl:][:space:]]+', ' ', 'g'));
+begin
+  select * into v_run from public.runs where id = p_run and player_id = p_player and finished_at is not null for update;
+  if not found or not public.needs_new_name(p_player, v_run.name) then return false; end if;
+  if v_name is null or char_length(v_name) not between 1 and 30 or public.needs_new_name(p_player, v_name) then return false; end if;
+
+  update public.runs set name = v_name where id = p_run;
+  if exists (select 1 from public.scores where player_id = p_player and lower(name) = lower(v_name)) then
+    delete from public.scores where player_id = p_player and lower(name) = lower(v_run.name) and hidden;
+  else
+    update public.scores set name = v_name, hidden = false
+    where player_id = p_player and lower(name) = lower(v_run.name) and hidden;
+  end if;
+  return true;
+end;
+$$;
+
 -- Turns a finished run into a score, using only what the server recorded.
 -- Keeps the player's best and says where THIS run stands. Safe to call twice.
 create or replace function public.submit_score(p_run uuid)
@@ -103,6 +211,11 @@ begin
   returning * into v_run;
   if not found then return null; end if;
 
+  -- The clock has stopped, but a horrible name has to go before it is ranked
+  if public.needs_new_name(v_run.player_id, v_run.name) then
+    return json_build_object('rename', true);
+  end if;
+
   v_seconds := floor(extract(epoch from v_run.finished_at - v_run.started_at));
 
   insert into public.scores as s (player_id, name, attempts, seconds)
@@ -115,7 +228,7 @@ begin
   where player_id = v_run.player_id and lower(name) = lower(v_run.name);
 
   select 1 + count(*) into v_place from public.scores
-  where id <> v_best.id and (attempts, seconds) < (v_run.attempts, v_seconds);
+  where not hidden and id <> v_best.id and (attempts, seconds) < (v_run.attempts, v_seconds);
 
   return json_build_object('place', v_place, 'best_attempts', v_best.attempts, 'best_seconds', v_best.seconds);
 end;
@@ -125,3 +238,7 @@ revoke all on function public.save_progress(uuid, uuid, text, integer, integer) 
 revoke all on function public.submit_score(uuid) from public, anon, authenticated;
 grant execute on function public.save_progress(uuid, uuid, text, integer, integer) to anon, authenticated;
 grant execute on function public.submit_score(uuid) to anon, authenticated;
+
+revoke all on function public.fold_name(text, text), public.hide_blocked_names(), public.needs_new_name(uuid, text),
+  public.is_clean_name(text), public.rename_run(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.is_clean_name(text), public.rename_run(uuid, uuid, text) to anon, authenticated;

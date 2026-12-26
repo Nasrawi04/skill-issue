@@ -22,6 +22,7 @@
 
   async function findPlace() {
     const result = await window.GameLeaderboard.submitShared();
+    if (result && result.rename) return askNewName();
     const sharedBoard = result && await window.GameLeaderboard.getSharedTop10();
     if (sharedBoard) {
       shared = true;
@@ -34,6 +35,39 @@
     best = board.find(e => e.name === name) || run;
     place = 1 + board.filter(e => e.name !== name && (e.totalAttempts < run.totalAttempts ||
       (e.totalAttempts === run.totalAttempts && e.timePlayed < run.timePlayed))).length;
+  }
+
+  // Never resolves: once the name is changed, the page starts over with it
+  function askNewName() {
+    return new Promise(() => {
+      const dialog = openPopup(`
+        <h2 class="dealer-title">That name is not going on my wall.</h2>
+        <p class="dealer-message">You won, and your score is safe. But everybody reads this board, so pick a name you could say in front of your grandmother.</p>
+        <form class="rename-form">
+          <label for="newName">New nickname</label>
+          <input id="newName" type="text" maxlength="30" autocomplete="off" required>
+          <p class="rename-error" role="alert"></p>
+          <div class="dealer-actions"><button type="submit" class="dealer-yes">Put this one up</button></div>
+        </form>`);
+      const input = dialog.querySelector('input');
+      const error = dialog.querySelector('.rename-error');
+      const button = dialog.querySelector('button');
+      dialog.querySelector('form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const newName = input.value.trim().replace(/\s+/g, ' ');
+        if (!newName) return;
+        button.disabled = true;
+        error.textContent = '';
+        try {
+          if (await window.GameLeaderboard.rename(newName)) return location.reload();
+          error.textContent = 'Also no. Try being nice, just this once.';
+        } catch (problem) {
+          error.textContent = 'The board is not answering. Try again in a moment.';
+        }
+        button.disabled = false;
+        input.focus();
+      });
+    });
   }
 
   const isMine = entry => entry.name === best.name.trim() &&

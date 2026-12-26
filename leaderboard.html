@@ -72,6 +72,8 @@
             <span id="boardTitle">Asking who survived...</span>
           </h3>
 
+          <p id="renameNote" style="display: none; text-align: center; font-weight: 600; margin-bottom: 1.25rem;">Your score is missing because of your nickname. You know what you did. <a href="victory.html" style="color: #f3dd9a;">Pick a better one</a></p>
+
           <div id="leaderboardList" style="max-width: 800px; margin: 0 auto;">
             <!-- Leaderboard entries will be inserted here -->
           </div>
@@ -118,6 +120,9 @@
   <script>
     // Load and display leaderboard
     async function loadLeaderboard() {
+      window.GameLeaderboard.needsNewName().then(needed => {
+        if (needed) document.getElementById('renameNote').style.display = 'block';
+      });
       const shared = await window.GameLeaderboard.getSharedTop10();
       const leaderboardData = shared || window.GameLeaderboard.getTop10();
       document.getElementById('boardTitle').textContent = shared ? 'Best runs from everyone' : 'Best runs on this device';

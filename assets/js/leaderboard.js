@@ -79,7 +79,44 @@
       return saving;
     },
 
-    // Ranks a finished run. Returns { place, best_attempts, best_seconds }, or null.
+    // The word list lives in the database. If it can't be reached the player may start,
+    // and submitShared() catches the name at the end instead.
+    async isNameAllowed(name) {
+      if (!SUPABASE_URL) return true;
+      try {
+        return await callSupabase('rpc/is_clean_name', { p_name: name });
+      } catch (error) {
+        console.warn('Name not checked:', error);
+        return true;
+      }
+    },
+
+    // Swaps a refused name on a finished run. False means the new one is no better.
+    async rename(name) {
+      const run = JSON.parse(localStorage.getItem('currentRun'));
+      const done = await callSupabase('rpc/rename_run', { p_run: run.id, p_player: getPlayerId(), p_name: name });
+      if (!done) return false;
+      const leaders = load().filter(p => p.name !== name);
+      leaders.forEach(p => { if (p.name === run.playerName) p.name = name; });
+      localStorage.setItem(KEY, JSON.stringify(leaders));
+      window.PlayerStats.renamePlayer(name);
+      return true;
+    },
+
+    // Did this browser finish a run that is being kept off the board because of its name?
+    async needsNewName() {
+      try {
+        const run = JSON.parse(localStorage.getItem('currentRun'));
+        if (!SUPABASE_URL || !run || !run.id || !run.completionTime) return false;
+        const result = await callSupabase('rpc/submit_score', { p_run: run.id });
+        return Boolean(result && result.rename);
+      } catch (error) {
+        return false;
+      }
+    },
+
+    // Ranks a finished run. Returns { place, best_attempts, best_seconds },
+    // { rename: true } if the name has to change first, or null.
     // Asking twice changes nothing, so a refresh is safe.
     async submitShared() {
       const run = JSON.parse(localStorage.getItem('currentRun'));

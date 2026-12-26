@@ -73,6 +73,15 @@
       return run ? run.playerName : '';
     },
 
+    // Only used when the leaderboard refuses the old name
+    renamePlayer(name) {
+      const run = loadRun();
+      if (!run) return;
+      run.playerName = name;
+      saveRun(run);
+      localStorage.setItem('userName', name);
+    },
+
     // Count one try at the challenge on this page. Finished runs are frozen.
     addAttempt() {
       const run = loadRun();

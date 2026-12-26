@@ -370,8 +370,8 @@
           </div>
           <span class="char-counter" style="margin-top: 0.5rem; display: block;"><span id="charCount">0</span>/30</span>
           
-          <div id="errorMessage" class="error-message" style="display: none;">
-            <i data-icon="alert"></i> Hold up! We need SOME kind of nickname. Even "Bob" would work. Try again.
+          <div id="errorMessage" class="error-message" role="alert" style="display: none;">
+            <i data-icon="alert"></i> <span id="errorText"></span>
           </div>
           
           <button id="startButton" class="btn-primary" onclick="submitName()" style="margin-top: var(--spacing-md);">
@@ -475,11 +475,27 @@
     creepyBtn.addEventListener('click', giveUp);
 
     // Submit name
-    function submitName() {
+    async function submitName() {
       const name = nameInput.value.trim();
       const errorMsg = document.getElementById('errorMessage');
-      
+      const btn = document.getElementById('startButton');
+      if (btn.disabled) return;
+
+      let problem = '';
       if (name === '') {
+        problem = 'Hold up! We need SOME kind of nickname. Even "Bob" would work. Try again.';
+      } else {
+        btn.disabled = true;
+        btn.textContent = 'Judging your nickname...';
+        if (!await window.GameLeaderboard.isNameAllowed(name)) {
+          problem = 'Absolutely not. Your friends will see this. So will their mums. Pick another one.';
+        }
+        btn.disabled = false;
+        btn.textContent = 'Begin My Journey Into Chaos';
+      }
+
+      if (problem) {
+        document.getElementById('errorText').textContent = problem;
         errorMsg.style.display = 'block';
         nameInput.style.borderColor = '#ef4444';
         document.getElementById('nameContainer').style.borderColor = '#ef4444';
@@ -502,7 +518,6 @@
       window.PlayerStats.startRun(name);
       
       // Button loading state
-      const btn = document.getElementById('startButton');
       btn.textContent = 'Launching You Into The Abyss...';
       btn.disabled = true;
       

@@ -1,1 +1,4 @@
 .DS_Store
+
+# The nickname word list stays private
+supabase/blocked-words.sql

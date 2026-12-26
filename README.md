@@ -72,7 +72,7 @@ The rules pages inside the game never mention any of this. **If you want to play
 
 ### The leaderboard
 
-A small Supabase database holds everyone's best run. Browsers can read the board but can't write to it. Instead, the game reports each challenge as it's beaten, and the database keeps its own clock and attempt count. It refuses skipped challenges, attempts that go down and runs that are impossibly fast. The final score comes from the database's record, not the browser's. If Supabase can't be reached, the game quietly uses the scores saved on the device.
+A small Supabase database holds everyone's best run. Browsers can read the board but can't write to it. Instead, the game reports each challenge as it's beaten, and the database keeps its own clock and attempt count. It refuses skipped challenges, attempts that go down and runs that are impossibly fast. The final score comes from the database's record, not the browser's. It also checks nicknames against a private word list, seeing through tricks like numbers for letters. A bad name is refused at the start, and one that slips through has to be changed before its score appears. If Supabase can't be reached, the game quietly uses the scores saved on the device.
 
 The game runs in the player's browser, so a determined cheat could still fake a whole run, one step at a time. Anyone who cheats at a game about luck has bigger problems.
 
