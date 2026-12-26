@@ -21,12 +21,19 @@ const GlobalAudio = {
   unlock() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!this.context && AudioContext) this.context = new AudioContext();
-    if (this.context && this.context.state === 'suspended') this.context.resume();
+    if (!this.context) return;
+    if (this.context.state === 'running') this.startMusic();
+    else this.context.resume().then(() => this.startMusic()).catch(() => {}); // not a real tap yet
+  },
+
+  startMusic() {
+    if (window.GameMusic) window.GameMusic.start();
   },
 
   play(name) {
     const ctx = this.context;
     if (this.isMuted || !ctx || ctx.state !== 'running') return;
+    if (window.GameMusic && ['win', 'lose', 'good', 'bad'].includes(name)) window.GameMusic.duck();
     this.sounds[name].forEach(([frequency, delay, length, volume, wave]) => {
       const start = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
@@ -44,12 +51,15 @@ const GlobalAudio = {
   toggleMute() {
     this.isMuted = !this.isMuted;
     localStorage.setItem('audioMuted', String(this.isMuted));
+    if (!window.GameMusic) return;
+    if (this.isMuted) window.GameMusic.stop();
+    else window.GameMusic.start();
   }
 };
 window.GlobalAudio = GlobalAudio;
 
-document.addEventListener('pointerdown', () => GlobalAudio.unlock(), true);
-document.addEventListener('keydown', () => GlobalAudio.unlock(), true);
+// Phones only count the end of a tap, so pointerdown alone is not enough
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(type => document.addEventListener(type, () => GlobalAudio.unlock(), true));
 
 // Show the saved mute choice on the floating button
 document.addEventListener('DOMContentLoaded', () => {
