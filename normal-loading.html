@@ -52,74 +52,63 @@
     <div class="wait-machine">
       <div class="slot-bulbs" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div>
       <h1>No jackpot for you</h1>
-      <div class="wait-clock"><i data-icon="hourglass" class="hourglass-turn"></i><span id="countdown">00:00:00</span></div>
+      <div class="wait-clock"><i data-icon="hourglass" class="hourglass-turn"></i><span id="countdown">00:00:05</span></div>
       <div class="wait-track"><div id="progressBar"></div></div>
-      <p class="wait-message" id="loadingMessage">Well, at least you tried. The slots weren't impressed though.</p>
+      <p class="wait-message" id="loadingMessage" role="status">Just 5 seconds. Easy.</p>
     </div>
   </main>
 
   <script>
-    // Get loading time from URL parameter
-    const urlParams = new URLSearchParams(window.location.search);
-    const totalSeconds = Math.min(Math.max(parseInt(urlParams.get('seconds')) || 5, 1), 30);
-
-    const countdownEl = document.getElementById('countdown');
-    const loadingMessageEl = document.getElementById('loadingMessage');
-    const progressBar = document.getElementById('progressBar');
-
-    // Trolling messages about not hitting jackpot
-    const trollMessages = [
-      "Well, at least you tried. The slots weren't impressed though.",
-      "Fun fact: The jackpot was RIGHT there... but you didn't hit it.",
-      "The slots are laughing at you right now. Don't worry, we all are.",
-      "Maybe next time? (Spoiler: probably not)",
-      "You know what they say: practice makes perfect... or does it?"
+    // They were promised 5 seconds. The clock breaks twice, so it is really 20.
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const STEPS = [
+      // for: how long the step lasts, from: what the clock counts down from, bar: progress start and end
+      { for: 5, from: 5, bar: [0, 97], say: 'Just 5 seconds. Easy.' },
+      { for: 1.5, glitch: true, say: pick(['Oh no. Wait.', 'Hang on. That was too fast.', 'Uh oh. Who touched the clock?']) },
+      { for: 5, from: 7, bar: [40, 90], say: pick(['Sorry, we have to wait longer. The machine miscounted.', 'We found some extra seconds. They are yours now.', 'You looked too happy, so we added more.']) },
+      { for: 1.5, glitch: true, say: pick(['Oh, come on. Again?!', 'It is doing it again.', 'Please stop looking at it. You make it nervous.']) },
+      { for: 6, from: 6, bar: [15, 100], say: pick(['Okay. This time for real. Probably.', 'Last one. The dealer pinky promised.', 'Nearly there. We have said that before.']) },
+      { for: 1, from: 0, bar: [100, 100], say: 'Fine. Go lose again.' }
     ];
 
-    let remainingSeconds = totalSeconds;
-    let currentMessageIndex = 0;
+    const clock = document.getElementById('countdown');
+    const message = document.getElementById('loadingMessage');
+    const bar = document.getElementById('progressBar');
+    const machine = document.querySelector('.wait-machine');
     const startTime = Date.now();
+    let current = -1;
 
-    // Format seconds as HH:MM:SS
-    function formatTime(seconds) {
-      const hours = Math.floor(seconds / 3600);
-      const minutes = Math.floor((seconds % 3600) / 60);
-      const secs = seconds % 60;
-      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    const twoDigits = n => String(n).padStart(2, '0');
+    const randomPair = () => twoDigits(Math.floor(Math.random() * 100));
+
+    function tick() {
+      let elapsed = (Date.now() - startTime) / 1000;
+      let index = 0;
+      while (index < STEPS.length && elapsed >= STEPS[index].for) elapsed -= STEPS[index++].for;
+
+      if (index === STEPS.length) {
+        clearInterval(timer);
+        sessionStorage.removeItem('slotWait');
+        window.location.replace('jackpot-nope.html');
+        return;
+      }
+
+      const step = STEPS[index];
+      if (index !== current) {
+        current = index;
+        message.textContent = step.say;
+        machine.classList.toggle('glitching', Boolean(step.glitch));
+        if (step.glitch) GlobalAudio.play('bad');
+      }
+      if (step.glitch) {
+        clock.textContent = [randomPair(), randomPair(), randomPair()].join(':');
+        bar.style.width = Math.random() * 100 + '%';
+      } else {
+        clock.textContent = '00:00:' + twoDigits(Math.max(0, Math.ceil(step.from - elapsed)));
+        bar.style.width = step.bar[0] + (step.bar[1] - step.bar[0]) * elapsed / step.for + '%';
+      }
     }
-
-    // Update countdown display
-    countdownEl.textContent = formatTime(remainingSeconds);
-
-    const interval = setInterval(() => {
-      const elapsed = (Date.now() - startTime) / 1000;
-      const progress = Math.min((elapsed / totalSeconds) * 100, 100);
-      
-      remainingSeconds = Math.max(0, totalSeconds - Math.floor(elapsed));
-
-      // Update countdown
-      countdownEl.textContent = formatTime(remainingSeconds);
-      
-      // Update progress bar
-      progressBar.style.width = progress + '%';
-      
-      // Update message every 20% of progress
-      const messageIndex = Math.min(Math.floor(progress / 20), trollMessages.length - 1);
-      
-      if (messageIndex !== currentMessageIndex) {
-        currentMessageIndex = messageIndex;
-        loadingMessageEl.textContent = trollMessages[messageIndex];
-      }
-
-      if (progress >= 100) {
-        clearInterval(interval);
-        progressBar.style.width = '100%';
-        loadingMessageEl.textContent = 'Finally! Let\'s see if you do better this time...';
-        setTimeout(() => {
-          window.location.href = 'jackpot-nope.html';
-        }, 1500);
-      }
-    }, 100);
+    const timer = setInterval(tick, 80);
   </script>
 
   <!-- PROFESSIONAL FOOTER -->

@@ -1,20 +1,16 @@
 // Jackpot? Ha, Nope — Slot Machine
+
+// Leaving or pressing Back doesn't get anyone out of the wait after a loss
+window.addEventListener('pageshow', () => {
+  if (sessionStorage.getItem('slotWait')) window.location.replace('normal-loading.html');
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const userName = localStorage.getItem('userName') || 'Champion';
   document.getElementById('displayName').textContent = userName;
 });
 
 const symbols = ['cherry', 'lemon', 'star', 'diamond', 'seven', 'bell', 'clover', 'bar'];
-const loadingTimes = [
-  { time: 5, label: '5 seconds', weight: 20 },
-  { time: 8, label: '8 seconds', weight: 25 },
-  { time: 10, label: '10 seconds', weight: 20 },
-  { time: 15, label: '15 seconds', weight: 15 },
-  { time: 20, label: '20 seconds', weight: 10 },
-  { time: 25, label: '25 seconds', weight: 7 },
-  { time: 30, label: '30 seconds', weight: 3 }
-];
-
 const spinningMessages = [
   "Wheeee! Look at those symbols go!",
   "Could this be… your lucky day? Or not.",
@@ -32,16 +28,6 @@ let spinning = false;
 
 function getRandomSymbol() {
   return symbols[Math.floor(Math.random() * symbols.length)];
-}
-
-function getWeightedLoadingTime() {
-  const totalWeight = loadingTimes.reduce((sum, t) => sum + t.weight, 0);
-  let random = Math.random() * totalWeight;
-  for (let timeObj of loadingTimes) {
-    random -= timeObj.weight;
-    if (random <= 0) return timeObj;
-  }
-  return loadingTimes[loadingTimes.length - 1];
 }
 
 // Each reel is a strip of symbols. --pos is the symbol sitting on the pay line.
@@ -98,13 +84,11 @@ async function pullLever() {
   const randomMsg = spinningMessages[Math.floor(Math.random() * spinningMessages.length)];
   updateSlotCommentary(randomMsg);
 
-  const isRiggedJackpot = Math.random() < 0.8;
-
-  let finalSymbols;
-  if (isRiggedJackpot) {
-    const jackpotSymbol = symbols[Math.floor(Math.random() * symbols.length)];
-    finalSymbols = [jackpotSymbol, jackpotSymbol, jackpotSymbol];
-  } else {
+  const isJackpot = Math.random() < 0.5;
+  const first = getRandomSymbol();
+  let finalSymbols = [first, first, first];
+  // A losing spin must never line up by luck
+  while (!isJackpot && finalSymbols[0] === finalSymbols[1] && finalSymbols[1] === finalSymbols[2]) {
     finalSymbols = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
   }
 
@@ -116,11 +100,11 @@ async function pullLever() {
 
   machine.classList.remove('spinning');
 
-  const isJackpot = finalSymbols[0] === finalSymbols[1] && finalSymbols[1] === finalSymbols[2];
-
   if (isJackpot) {
     machine.classList.add('won');
     sessionStorage.setItem('jackpotSymbol', finalSymbols[0]); // shown on the waiting screen
+  } else {
+    sessionStorage.setItem('slotWait', '1');
   }
 
   setTimeout(() => {
@@ -138,12 +122,12 @@ async function pullLever() {
       }, 3000);
       }, 4000);
     } else {
-      const timeObj = getWeightedLoadingTime();
+      // The 5 seconds is a lie: see normal-loading.html
       payoutDisplay.innerHTML = `
         <div class="big bad">No jackpot</div>
-        <p>You'll be waiting ${timeObj.time} seconds. The odds won't get any better.</p>`;
+        <p>Relax. You only have to wait 5 seconds.</p>`;
       setTimeout(() => {
-        handleLoss('slots', () => { window.location.href = 'normal-loading.html?seconds=' + timeObj.time; });
+        handleLoss('slots', () => { window.location.href = 'normal-loading.html'; });
       }, 3000);
     }
   }, 500);

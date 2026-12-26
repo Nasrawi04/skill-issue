@@ -52,9 +52,9 @@ The rules pages inside the game never mention any of this. **If you want to play
 
 <br>
 
-- **The slot machine wants you to win.** The odds shown on the page are tiny, but 80% of spins are forced to be a jackpot, and a few of the rest match by luck. That's the trap: the prize is a waiting screen that says **1 HOUR**.
+- **Winning on the slots is a trap.** The odds shown on the page are not the real ones, and the prize is a waiting screen that says **1 HOUR**.
 - **The hour is really 30 seconds.** The clock counts down normally while the messages get less and less sure of themselves, then it admits the joke and lets you through. Refreshing doesn't help: you go straight back to the waiting screen.
-- **Losing on the slots is actually quicker.** You wait 5 to 30 seconds before the next spin.
+- **Losing on the slots is a trap too.** You are promised a 5 second wait. The clock has other plans, and refreshing or going back doesn't get you out of it.
 - **Roulette is the last challenge, and losing sends you back to Challenge 4.** Challenges 5 to 9 lock again. The rules only say "you will find out".
 - **Green on the roulette wheel is a free respin**, the only kind thing in the game.
 - **Everything else is honest.** The cards, dice, coin, horses and wheel are plain random numbers. It only feels personal.
