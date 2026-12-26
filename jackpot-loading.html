@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    body {
+      overflow-y: auto;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    main {
+      min-height: calc(100vh - 180px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: -60px;
+    }
+
+    .loading-container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .jackpot-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #ffffff;
+      text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+      animation: pulse 1s ease-in-out infinite;
+      margin-bottom: var(--spacing-xl);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .countdown-clock {
+      font-size: clamp(3rem, 8vw, 5rem);
+      color: #ef4444;
+      font-weight: 900;
+      margin: var(--spacing-xl) 0;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+      font-family: 'Orbitron', monospace;
+      line-height: 1;
+    }
+
+    .troll-message {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: rgba(255,255,255,0.7);
+      margin: var(--spacing-xl) 0;
+      min-height: 60px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules-21-reasons.html">Rules</a></li>
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  
+
+
+  <main>
+    <div class="loading-container">
+      <div class="jackpot-title">
+        🎰 JACKPOT! 🎰
+      </div>
+
+      <div class="countdown-clock" id="countdownClock">
+        1:00:00
+      </div>
+
+      <div class="troll-message" id="trollMessage">
+        1 HOUR remaining?! Yeah… this might take a lifetime… 😬
+      </div>
+    </div>
+  </main>
+
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script>
+    const trollMessages = [
+      "1 HOUR remaining?! Yeah… this might take a lifetime…",
+      "We hope you didn't have any plans today…",
+      "This would be a great time to rethink your life choices…",
+      "Maybe grab a coffee… or three…",
+      "Actually… maybe take a nap. This is gonna be a while…",
+      "Still here? Wow, you're really committed!",
+      "You could close the tab… but we know you won't…",
+      "Okay… this is starting to feel awkward…",
+      "Alright… we might've exaggerated a little…",
+      "Did you really think we'd waste an hour? Come on…"
+    ];
+
+    const totalSeconds = 30;
+    const startTime = Date.now();
+    let messageIndex = 0;
+
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min((elapsed / (totalSeconds * 1000)) * 100, 100);
+
+      // Update countdown clock - drops from 1:00:00 to 0:59:30
+      const fakeSecondsElapsed = Math.floor(elapsed / 1000);
+      const fakeTimeRemaining = Math.max(3570, 3600 - fakeSecondsElapsed);
+      
+      const fakeHours = Math.floor(fakeTimeRemaining / 3600);
+      const fakeMinutes = Math.floor((fakeTimeRemaining % 3600) / 60);
+      const fakeSeconds = fakeTimeRemaining % 60;
+      
+      document.getElementById('countdownClock').textContent = 
+        `${fakeHours}:${String(fakeMinutes).padStart(2, '0')}:${String(fakeSeconds).padStart(2, '0')}`;
+
+      // Update troll messages every 3 seconds (10 messages = 30 seconds total)
+      const messageInterval = 3000;
+      const currentMessageIndex = Math.min(Math.floor(elapsed / messageInterval), trollMessages.length - 1);
+      if (currentMessageIndex !== messageIndex) {
+        messageIndex = currentMessageIndex;
+        document.getElementById('trollMessage').textContent = trollMessages[messageIndex];
+      }
+
+      // When complete
+      if (progress >= 100) {
+        clearInterval(interval);
+        
+        document.getElementById('countdownClock').textContent = '0:59:30';
+        document.getElementById('trollMessage').innerHTML = 
+          '<span style="font-size: 1.8rem; color: #ffffff; font-weight: 900;">HAHA GOTCHA! 😈</span><br>' +
+          '<span style="font-size: 1.3rem;">We were never going to make you wait a full hour...<br>But you believed it for a second, didn\'t you? Priceless.</span>';
+        
+        setTimeout(() => {
+          window.location.href = 'deck-of-disappointment.html';
+        }, 5000);
+      }
+    }, 100);
+  </script>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+<script src="assets/js/shader-background.js"></script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  
+  // Set initial position on active link
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    // No transition on first load
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  
+  // Hover: slide to hovered item
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  
+  // Mouse leave nav: return to active
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script>
+(function(){
+  var t=document.title;
+  document.addEventListener("visibilitychange",function(){
+    document.title=document.hidden?"Come back :(":t;
+  });
+})();
+</script>
+</body>
+</html>

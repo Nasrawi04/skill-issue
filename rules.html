@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    .rules-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem 2rem 3rem;
+    }
+
+    /* Page header */
+    .rules-header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+    }
+    .rules-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .rules-title {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+    .rules-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Section divider */
+    .rules-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+      margin: 2.5rem auto;
+    }
+
+    /* How it works */
+    .rules-how {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .rules-how p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin: 0 0 1rem 0;
+    }
+    .rules-how p:last-child { margin-bottom: 0; }
+    .rules-how strong { color: rgba(255,255,255,0.9); }
+    .rules-how .callout {
+      margin-top: 1.2rem;
+      padding: 1rem 1.5rem;
+      border-left: 3px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* Challenge cards - glass with blur hover */
+    .rules-section-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .challenge-rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .challenge-rule {
+      position: relative;
+      padding: 1.5rem 2rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1), 
+                  filter 400ms cubic-bezier(0.23, 1, 0.32, 1),
+                  background 400ms ease,
+                  border-color 400ms ease,
+                  box-shadow 400ms ease;
+      cursor: default;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .challenge-rule:hover {
+      transform: scale(1.03);
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    .challenge-rules-list:hover > .challenge-rule:not(:hover) {
+      filter: blur(3px);
+      transform: scale(0.97);
+      opacity: 0.6;
+    }
+
+    .challenge-rule .rule-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Space Grotesk', sans-serif;
+      margin-top: 2px;
+      transition: all 400ms ease;
+    }
+
+    .challenge-rule:hover .rule-num {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.3);
+      color: #ffffff;
+    }
+
+    .rule-content {
+      flex: 1;
+    }
+
+    .challenge-rule h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 0.5rem 0;
+      font-family: 'Space Grotesk', sans-serif;
+      transition: color 400ms ease;
+    }
+    .challenge-rule p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin: 0 0 0.3rem 0;
+    }
+    .challenge-rule p:last-child { margin-bottom: 0; }
+    .challenge-rule .rule-punch {
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      margin-top: 0.4rem;
+    }
+
+    /* Notes section */
+    .rules-notes {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin-top: 2.5rem;
+    }
+    .rules-notes .note-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+    .rules-notes .note-item:last-child { border-bottom: none; }
+    .rules-notes .note-item strong { color: rgba(255,255,255,0.85); }
+
+    /* Odds section */
+    .rules-odds {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding: 2.5rem 2rem;
+    }
+    .odds-number {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 2px;
+      margin: 1rem 0;
+    }
+    .odds-context {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .odds-taunt {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+      margin-top: 1rem;
+    }
+
+    /* CTA */
+    .rules-cta {
+      text-align: center;
+      margin-top: 3rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules.html" class="active">Rules</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main>
+    <div class="rules-container">
+
+      <!-- Header -->
+      <div class="rules-header">
+        <div class="rules-label">Skill Issue: The Game</div>
+        <h2 class="rules-title">The Rules</h2>
+        <p class="rules-subtitle">Nine carefully designed nightmares stand between you and victory. Each one exists to test your luck, your patience, and how quickly your confidence falls apart.<br><br>Only the extremely lucky — or the extremely delusional — make it to the end.</p>
+      </div>
+
+      <div class="rules-divider"></div>
+
+      <!-- How It Works -->
+      <div class="rules-how">
+        <p>You must complete <strong>all 9 challenges in strict sequence</strong>.<br>No skipping. No shortcuts. No mercy.</p>
+        <p>Win a challenge and you move forward. Simple.</p>
+        <p>Lose a normal challenge and you repeat it until you finally get it right. Eventually. Maybe.</p>
+        <div class="callout">But lose <strong>All In. All Gone.</strong> and the game sends you straight back to <strong>21 Reasons You're Broke</strong>. No warning. No sympathy. Just consequences.</div>
+      </div>
+
+      <div class="rules-divider"></div>
+
+      <!-- The 9 Challenges -->
+      <h3 style="font-size: 1.8rem; font-weight: 800; color: #ffffff; text-align: center; margin-bottom: 2rem; font-family: 'Space Grotesk', sans-serif;">The 9 Challenges</h3>
+
+      <div class="challenge-rules-list">
+
+      <div class="challenge-rule">
+        <div class="rule-num">1</div>
+        <div class="rule-content">
+        <h4>The Password That Wasn't</h4>
+        <p>Type exactly what it says. No creativity. No shortcuts.</p>
+        <p>Most players fail because they think they're smarter than the prompt.</p>
+        <p class="rule-punch">They're not.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">2</div>
+        <div class="rule-content">
+        <h4>Jackpot? Ha, Nope</h4>
+        <p>Pull the lever. Watch the reels spin.</p>
+        <p>Match three symbols to advance. Hit the jackpot and enjoy your mandatory timeout.</p>
+        <p class="rule-punch">The machine doesn't just run on chance — it runs on your disappointment.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">3</div>
+        <div class="rule-content">
+        <h4>Deck of Disappointment</h4>
+        <p>Pick one card out of 52.</p>
+        <p>One correct guess instantly wins you the entire game. One wrong guess and everything falls apart.</p>
+        <p class="rule-punch">The odds are terrible. The confidence is worse.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">4</div>
+        <div class="rule-content">
+        <h4>21 Reasons You're Broke</h4>
+        <p>Classic Blackjack. You vs the dealer. Get closer to 21 without going over.</p>
+        <p class="rule-punch">The problem? The dealer isn't just playing — he's enjoying this.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">5</div>
+        <div class="rule-content">
+        <h4>Bet & Nay-ver Win</h4>
+        <p>Pick a horse. Watch the race. One wins. The rest don't.</p>
+        <p class="rule-punch">Yours probably won't either. But it will look promising… right up until it doesn't.</p>
+        </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">6</div>
+        <div class="rule-content">
+        <h4>Five Card Funeral</h4>
+        <p>Guess higher or lower. Get 5 correct in a row to pass. One mistake resets everything.</p>
+        <p class="rule-punch">Most players make it to four. That's where it usually ends.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">7</div>
+        <div class="rule-content">
+        <h4>Just Roll Again</h4>
+        <p>Roll two dice. Get doubles to pass. Simple. Clean. Fair.</p>
+        <p class="rule-punch">Until you realize how long "eventually" can feel.</p>
+      </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">8</div>
+        <div class="rule-content">
+        <h4>Flip &amp; Flop</h4>
+        <p>Heads or tails. Get it right multiple times in a row. That's it. That's the game.</p>
+        <p class="rule-punch">It's supposed to be 50/50. It won't feel like it.</p>
+        </div>
+      </div>
+
+      <div class="challenge-rule">
+        <div class="rule-num">9</div>
+        <div class="rule-content">
+        <h4>All In. All Gone.</h4>
+        <p>Red or Black. One spin. Win, and you're done. Lose, and you're sent back to <strong>21 Reasons You're Broke</strong>.</p>
+        <p>All your progress? Gone.</p>
+        <p class="rule-punch">The wheel doesn't care. Neither do we.</p>
+        </div>
+      </div>
+
+      </div>
+
+      <div class="rules-divider"></div>
+
+      <!-- Important Notes -->
+      <div class="rules-section-title">Important Notes</div>
+
+      <div class="rules-notes">
+        <div class="note-item">There is <strong>no saving progress</strong>. Refresh, close the tab, or hesitate too long — it's all gone. We consider this a feature.</div>
+        <div class="note-item">Most failures are gentle. You just try again. Over and over.</div>
+        <div class="note-item">Lose <strong>All In. All Gone.</strong> and you go backwards. Not by a little. By a lot.</div>
+        <div class="note-item">Win <strong>Deck of Disappointment</strong> and you instantly beat the entire game. Yes, really. No, you won't.</div>
+        <div class="note-item">Every failure is tracked. Quietly. Constantly. You don't see it. We do.</div>
+        <div class="note-item">Some challenges are skill-based. Others are not. You won't always know which is which.</div>
+        <div class="note-item">Patience isn't optional. You will be here longer than you expect.</div>
+        <div class="note-item">Statistically speaking, you are not finishing this. But it's fun watching you try.</div>
+      </div>
+
+      <div class="rules-divider"></div>
+
+      <!-- The Odds -->
+      <div class="rules-odds">
+        <p class="odds-context">Your chance of beating all 9 challenges on your first attempt:</p>
+        <div class="odds-number">0.00000000397%</div>
+        <p class="odds-context">That's roughly <strong style="color:#ffffff;">1 in 25 billion</strong>.</p>
+        <p class="odds-taunt">We calculated it just so you'd know exactly how unrealistic your confidence is.</p>
+      </div>
+
+      <!-- CTA -->
+      <div class="rules-cta">
+        <a href="the-name-game.html" class="btn-primary" style="font-size: 1.4rem; padding: 0.8em 2em;">
+          Begin the Challenge
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=["Almost there? Almost isn't enough.","Every choice you make is wrong.","You exist. That's already tragic.","Luck doesn't notice you. It avoids you.","Try harder. You still won't succeed.","Everything you touch turns into failure.","You think you're clever? Cute, but wrong.","Keep going. Pain looks good on you.","You're not unlucky. You're irrelevant.","Hope dies faster than your progress.","The universe doesn't care about your skill.","Your luck expired before the start.","Keep trying. The game finds it amusing."];
+    var el=document.getElementById("footer-line");var last=-1;
+    function pick(){var i;do{i=Math.floor(Math.random()*lines.length);}while(i===last&&lines.length>1);last=i;return lines[i];}
+    function show(first){if(!first)el.style.opacity=0;setTimeout(function(){el.textContent=pick();el.style.opacity=1;},first?50:800);}
+    show(true);setInterval(function(){show(false);},6000);
+  })();
+  </script>
+
+  <script src="assets/js/mobile-nav.js"></script>
+  <script src="assets/js/shader-background.js"></script>
+  <script src="assets/js/scroll-animate.js"></script>
+  <script>
+  (function(){
+    var nav = document.querySelector('.main-nav ul');
+    if(!nav) return;
+    var slider = document.createElement('div');
+    slider.className = 'nav-slider';
+    nav.appendChild(slider);
+    function moveSlider(el){ if(!el) return; slider.style.left = el.offsetLeft + 'px'; slider.style.width = el.offsetWidth + 'px'; }
+    var active = nav.querySelector('a.active');
+    if(active){ var li = active.parentElement; slider.style.transition = 'none'; moveSlider(li); setTimeout(function(){ slider.style.transition = ''; }, 50); }
+    var links = nav.querySelectorAll('li');
+    links.forEach(function(li){ li.addEventListener('mouseenter', function(){ moveSlider(li); }); });
+    nav.addEventListener('mouseleave', function(){ var act = nav.querySelector('a.active'); if(act) moveSlider(act.parentElement); });
+  })();
+  </script>
+  <script>
+  (function(){var t=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?"Come back :(":t;});})();
+  </script>
+</body>
+</html>

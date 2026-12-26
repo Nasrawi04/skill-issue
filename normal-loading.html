@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    body {
+      overflow-y: auto;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    main {
+      min-height: calc(100vh - 250px);
+      padding: var(--spacing-xl) var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loading-container {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: var(--spacing-xl);
+      width: 100%;
+    }
+
+    .loading-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: var(--spacing-lg);
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .countdown-display {
+      font-size: clamp(3.5rem, 9vw, 6rem);
+      font-weight: 900;
+      color: #4da6ff;
+      text-shadow: 0 0 50px rgba(77, 166, 255, 0.8);
+      margin: var(--spacing-xl) 0;
+      font-family: 'Orbitron', monospace;
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+
+    .progress-container {
+      width: 100%;
+      max-width: 600px;
+      height: 40px;
+      background: rgba(30, 58, 95, 0.4);
+      border-radius: 20px;
+      margin: var(--spacing-xl) auto;
+      overflow: hidden;
+      border: 2px solid rgba(77, 166, 255, 0.3);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
+      border-radius: 18px;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 20px rgba(77, 166, 255, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .loading-message {
+      text-align: center;
+      margin-top: var(--spacing-xl);
+      color: rgba(255,255,255,0.7);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      min-height: 80px;
+      line-height: 1.6;
+      font-weight: 600;
+      padding: 0 var(--spacing-md);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .troll-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--accent-red);
+      margin-top: var(--spacing-md);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rules-deck-of-disappointment.html">Rules</a></li>
+      
+      
+      
+    </ul>
+  </nav>
+    </div>
+  </header>
+  
+  
+
+  <!-- Mobile Nav Backdrop -->
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main>
+    <div class="loading-container">
+      <h1 class="loading-title">⏳ Loading Next Challenge</h1>
+      
+      <p class="troll-subtitle">No Jackpot For You! 🎰</p>
+      
+      <div class="countdown-display" id="countdown">00:00:00</div>
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-text" id="progressText">0%</div>
+      </div>
+      
+      <p id="loadingMessage" class="loading-message">
+        Well, at least you tried. The slots weren't impressed though.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Get loading time from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const totalSeconds = parseInt(urlParams.get('seconds')) || 5;
+
+    const countdownEl = document.getElementById('countdown');
+    const loadingMessageEl = document.getElementById('loadingMessage');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    // Trolling messages about not hitting jackpot
+    const trollMessages = [
+      "Well, at least you tried. The slots weren't impressed though.",
+      "Fun fact: The jackpot was RIGHT there... but you didn't hit it.",
+      "The slots are laughing at you right now. Don't worry, we all are.",
+      "Maybe next time? (Spoiler: probably not)",
+      "You know what they say: practice makes perfect... or does it?"
+    ];
+
+    let remainingSeconds = totalSeconds;
+    let currentMessageIndex = 0;
+    const startTime = Date.now();
+
+    // Format seconds as HH:MM:SS
+    function formatTime(seconds) {
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // Update countdown display
+    countdownEl.textContent = formatTime(remainingSeconds);
+
+    const interval = setInterval(() => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const progress = Math.min((elapsed / totalSeconds) * 100, 100);
+      
+      remainingSeconds = Math.max(0, totalSeconds - Math.floor(elapsed));
+
+      // Update countdown
+      countdownEl.textContent = formatTime(remainingSeconds);
+      
+      // Update progress bar
+      progressBar.style.width = progress + '%';
+      progressText.textContent = Math.floor(progress) + '%';
+      
+      // Update message every 20% of progress
+      const messageIndex = Math.min(Math.floor(progress / 20), trollMessages.length - 1);
+      
+      if (messageIndex !== currentMessageIndex) {
+        currentMessageIndex = messageIndex;
+        loadingMessageEl.style.animation = 'none';
+        setTimeout(() => {
+          loadingMessageEl.textContent = trollMessages[messageIndex];
+          loadingMessageEl.style.animation = 'fadeIn 0.5s ease';
+        }, 50);
+      }
+
+      if (progress >= 100) {
+        clearInterval(interval);
+        progressBar.style.width = '100%';
+        progressText.textContent = '100%';
+        loadingMessageEl.innerHTML = '<span style="color: #ffffff; font-size: 1.6rem;">Finally! Let\'s see if you do better at the next challenge... 💪</span>';
+        setTimeout(() => {
+          window.location.href = 'deck-of-disappointment.html';
+        }, 1500);
+      }
+    }, 100);
+  </script>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+  <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
+<div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  
+  // Set initial position on active link
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    // No transition on first load
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  
+  // Hover: slide to hovered item
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  
+  // Mouse leave nav: return to active
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script>
+(function(){
+  var t=document.title;
+  document.addEventListener("visibilitychange",function(){
+    document.title=document.hidden?"Come back :(":t;
+  });
+})();
+</script>
+</body>
+</html>

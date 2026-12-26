@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All In. All Gone. — Rules | Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    .rules-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem 2rem 3rem;
+    }
+    .rules-header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+    }
+    .rules-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .rules-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.8rem;
+      letter-spacing: -1px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .rules-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .rules-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+      margin: 2.5rem auto;
+    }
+    .rules-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .rules-box-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .rules-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .rules-box ul li {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .rules-box ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+    .rules-box ul li strong {
+      color: rgba(255,255,255,0.9);
+    }
+    .odds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 560px) { .odds-grid { grid-template-columns: 1fr; } }
+    .odds-cell {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      text-align: center;
+    }
+    .odds-cell .odds-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 0.5rem;
+    }
+    .odds-cell .odds-value {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 1px;
+    }
+    .odds-cell .odds-sub {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.3rem;
+    }
+    .rules-cta {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+        <div class="logo-text">
+          <span class="logo-title">Skill Issue: The Game</span>
+          <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+        </div>
+      </div>
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="all-gone.html">← Roulette</a></li>
+          <li><a href="rules-all-gone.html" class="active">Rules</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+  <main>
+    <div class="rules-container">
+
+      <div class="rules-header">
+        <div class="rules-label">Challenge Rules</div>
+        <h2 class="rules-title">All In. All Gone.</h2>
+        <p class="rules-subtitle">One decision. Everything resets.</p>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-box-heading">The Challenge</div>
+        <ul><li>European Roulette. Choose <strong>red</strong> or <strong>black</strong>.</li>
+<li>The wheel spins once. Result is final.</li>
+<li><strong>Win</strong> — advance to victory.</li>
+<li><strong>Lose</strong> — sent back to Challenge 4. All progress from there is gone.</li>
+<li>Green (0) — free respin.</li></ul>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-box-heading">How It Actually Works</div>
+        <ul><li>37 total pockets: 18 red, 18 black, 1 green.</li>
+<li>Green triggers a respin — not a loss.</li>
+<li>Losing sends you back to 21 Reasons You're Broke.</li>
+<li>No control after selection — outcome is immediate.</li>
+<li>Spin result is predetermined the moment you confirm.</li></ul>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-box-heading">The Odds</div>
+        <div class="odds-grid"><div class="odds-cell">
+        <div class="odds-label">Win</div>
+        <div class="odds-value">48.6%</div>
+        <div class="odds-sub">18 of 37 pockets</div>
+      </div>
+<div class="odds-cell">
+        <div class="odds-label">Lose</div>
+        <div class="odds-value">48.6%</div>
+        <div class="odds-sub">18 of 37 pockets</div>
+      </div>
+<div class="odds-cell">
+        <div class="odds-label">Green Respin</div>
+        <div class="odds-value">2.7%</div>
+        <div class="odds-sub">1 of 37</div>
+      </div>
+<div class="odds-cell"><div class="odds-label">Expected Spins</div><div class="odds-value">2–3</div><div class="odds-sub">average</div></div></div>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-box-heading">Reality Notes</div>
+        <ul><li>This is statistically close to a coin flip — the penalty makes it feel worse than it is.</li>
+<li>The punishment amplifies perceived unfairness.</li>
+<li>Pressure from previous challenges affects this decision more than odds do.</li>
+<li>This is the only challenge that removes progress you already earned.</li></ul>
+      </div>
+
+      <div class="rules-cta">
+        <button class="btn-primary" onclick="history.back()" style="font-size:1.1rem; padding:0.8em 2.5em; cursor:pointer;">← Back</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="game-footer">
+    <div id="footer-header"><strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span></div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){ var i; do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1); last=i; return lines[i]; }
+    function show(first){ if(!first) el.style.opacity=0; setTimeout(function(){ el.textContent=pick(); el.style.opacity=1; }, first?50:800); }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker"><svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75"><path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path><path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path></svg></div>
+      <div class="mute-speaker"><svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5"><path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path><path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path></svg></div>
+    </label>
+  </div>
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+  <script src="assets/js/shader-background.js"></script>
+  <script src="assets/js/scroll-animate.js"></script>
+  <script>
+  (function(){
+    var nav = document.querySelector('.main-nav ul');
+    if(!nav) return;
+    var slider = document.createElement('div');
+    slider.className = 'nav-slider';
+    nav.appendChild(slider);
+    function moveSlider(el){ if(!el) return; slider.style.left = el.offsetLeft + 'px'; slider.style.width = el.offsetWidth + 'px'; }
+    var active = nav.querySelector('a.active');
+    if(active){ var li = active.parentElement; slider.style.transition = 'none'; moveSlider(li); setTimeout(function(){ slider.style.transition = ''; }, 50); }
+    var links = nav.querySelectorAll('li');
+    links.forEach(function(li){ li.addEventListener('mouseenter', function(){ moveSlider(li); }); });
+    nav.addEventListener('mouseleave', function(){ var act = nav.querySelector('a.active'); if(act) moveSlider(act.parentElement); });
+  })();
+  </script>
+  <script>(function(){var t=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?"Come back :(":t;});})();</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flip & Flop | Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .coin-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 220px;
+      margin: 1.5rem 0;
+    }
+
+    /* EXACT Uiverse structure */
+    .coin {
+      font-size: 200px;
+      width: 0.1em;
+      height: 1em;
+      background: linear-gradient(#8a9ab5, #4a5a7a);
+      margin: auto;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .coin .side, .coin:before, .coin:after {
+      content: "";
+      position: absolute;
+      width: 1em;
+      height: 1em;
+      overflow: hidden;
+      border-radius: 50%;
+      right: -0.4em;
+      text-align: center;
+      line-height: 1;
+      transform: rotateY(-90deg);
+      -moz-backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .coin .tails, .coin:after {
+      left: -0.4em;
+      right: auto;
+      transform: rotateY(90deg);
+    }
+    .coin:before, .coin:after {
+      background: #7a8daa;
+      border: 5px solid #3a4a6a;
+      box-sizing: border-box;
+      backface-visibility: hidden;
+      transform: rotateY(90deg);
+    }
+    .coin:after {
+      transform: rotateY(-90deg);
+    }
+
+    .coin .side {
+      background: radial-gradient(circle at 38% 35%, #f0f2f5 0%, #d8dde8 45%, #b8c0d0 100%);
+      border: 5px solid #ffffff;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* inner ring handled by .face-circle */
+
+    .coin .side::before {
+      content: none;
+    }
+
+    .coin .side .chip-ring { display: none; }
+
+    /* All 8 notches identical — same element rotated */
+    .coin .side .chip-notch {
+      position: absolute;
+      width: 18%;
+      height: 50%;
+      background: #0a0f2e;
+      border-radius: 0;
+      top: 50%;
+      left: 50%;
+      transform-origin: center bottom;
+      margin-left: -9%;
+      margin-top: -50%;
+    }
+    .chip-notch.n1 { transform: rotate(0deg)   translateY(-52%); }
+    .chip-notch.n2 { transform: rotate(45deg)  translateY(-52%); }
+    .chip-notch.n3 { transform: rotate(90deg)  translateY(-52%); }
+    .chip-notch.n4 { transform: rotate(135deg) translateY(-52%); }
+    .chip-notch.n5 { transform: rotate(180deg) translateY(-52%); }
+    .chip-notch.n6 { transform: rotate(225deg) translateY(-52%); }
+    .chip-notch.n7 { transform: rotate(270deg) translateY(-52%); }
+    .chip-notch.n8 { transform: rotate(315deg) translateY(-52%); }
+
+    /* Dark inner circle — controls circle size independently */
+    .coin .side .face-circle {
+      width: 76%; height: 76%;
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #1a2560 0%, #0a0f2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid rgba(255,255,255,0.15);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5), inset 0 -1px 3px rgba(255,255,255,0.1);
+    }
+
+    /* HEADS - Logo fills the circle */
+    .coin .heads .face-icon {
+      width: 92%; height: 92%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* TAILS - Number */
+    .coin .tails .face-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.38em; font-weight: 700;
+      color: #ffffff; line-height: 1;
+      letter-spacing: 0.05em;
+      text-shadow: 0 1px 6px rgba(255,255,255,0.4);
+    }
+    .svg_back { transform: scaleX(-1); }
+
+    /* Idle: show heads face */
+    .coin { transform: rotateY(90deg); }
+
+    /* Spinning animation - continuous */
+    @keyframes coin-spin {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .coin.spinning {
+      animation: coin-spin 0.4s linear infinite;
+    }
+
+    /* Result */
+    .coin-result { text-align: center; min-height: 2.5rem; margin-top: 0.8rem; }
+    .coin-result-text {
+      font-size: 1.6rem; font-weight: 900;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 4px; text-transform: uppercase;
+      opacity: 0; transition: opacity 0.4s ease;
+      color: rgba(255,255,255,0.85);
+    }
+    .coin-result-text.show { opacity: 1; }
+
+    /* Streak */
+    .streak-dots { display: flex; gap: 16px; justify-content: center; margin: 1.5rem 0; }
+    .streak-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.15); transition: all 0.4s ease;
+    }
+    .streak-dot.filled { background: #22c55e; border-color: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.5); }
+    .streak-dot.failed { background: #ef4444; border-color: #ef4444; }
+
+    /* Buttons */
+    .flip-buttons { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; }
+    .flip-btn {
+      padding: 0.8rem 2.5rem; font-size: 1.1rem; font-weight: 700;
+      border: 2px solid rgba(255,255,255,0.2); border-radius: 50px;
+      background: none; color: rgba(255,255,255,0.7); cursor: inherit;
+      transition: all 0.3s ease; font-family: 'Space Grotesk', sans-serif; letter-spacing: 1px;
+    }
+    .flip-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.7); color: #fff; box-shadow: 0 0 18px rgba(255,255,255,0.1); }
+    .flip-btn:disabled { opacity: 0.3; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+        <div class="logo-text">
+          <span class="logo-title">Skill Issue: The Game</span>
+          <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+        </div>
+      </div>
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules-flip-and-flop.html">Rules</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main>
+    <div class="page-container">
+      <div class="game-title-box"><h2>Challenge 8: Flip &amp; Flop</h2><div class="game-subtitle">Coin Flip</div></div>
+            <!-- INFO CARDS -->
+      <div class="info-cards-row">
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rules</span></div><div class="icard-body"><h4>How to Play</h4><ul><li>Choose heads or tails</li><li>Get 3 correct in a row</li><li>One mistake resets streak</li><li>No progress is saved</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span>Probability</span></div><div class="icard-body"><h4>Your Odds</h4><ul><li>Single flip: 50%</li><li>3 in a row: 12.5%</li><li>Full reset on failure</li><li>Independent outcomes</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Facts</span></div><div class="icard-body"><h4>Reality Check</h4><ul><li>Threat Level: <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></li><li>Time per run: 30–60 seconds</li><li>Feels less fair than it is</li><li>Expected: 10–20 attempts</li></ul></div></div></div>
+      </div>
+<div class="desc-box">
+        <h2>Call It, <span class="highlight-name" id="displayName">Champion</span></h2>
+        <p>It's a coin flip. There's nothing to learn. Nothing to optimize. Just a decision you repeat perfectly three times.</p>
+        <p>The first one is easy. The second one feels fine. The third one is where it falls apart.</p>
+        <p>Not because the odds changed — but because now it actually matters.</p>
+      </div>
+
+      <div class="challenge-container" style="max-width:700px;margin:1rem auto;">
+        <div class="challenge-card-page">
+          <div id="flipCommentary" style="margin:var(--spacing-sm) 0;padding:12px 16px;background:rgba(0,0,0,0.35);border-left:3px solid #fff;border-radius:0 8px 8px 0;font-style:italic;color:#fff;text-align:left;display:flex;align-items:center;font-size:0.9rem;backdrop-filter:blur(8px);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle;margin-right:6px;flex-shrink:0;"><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z"/></svg> Heads or tails. 50/50. How hard can it be?
+          </div>
+          <div class="streak-dots">
+            <div class="streak-dot" id="fdot0"></div>
+            <div class="streak-dot" id="fdot1"></div>
+            <div class="streak-dot" id="fdot2"></div>
+          </div>
+
+          <div class="coin-wrapper">
+            <div class="coin" id="chip">
+              <div class="side heads">
+                <div class="chip-notch n1"></div>
+                <div class="chip-notch n2"></div>
+                <div class="chip-notch n3"></div>
+                <div class="chip-notch n4"></div>
+                <div class="chip-notch n5"></div>
+                <div class="chip-notch n6"></div>
+                <div class="chip-notch n7"></div>
+                <div class="chip-notch n8"></div>
+                <div class="face-circle">
+                  <img src="assets/images/logo.png" class="face-icon" alt="Logo">
+                </div>
+              </div>
+              <div class="side tails svg_back">
+                <div class="chip-notch n1"></div>
+                <div class="chip-notch n2"></div>
+                <div class="chip-notch n3"></div>
+                <div class="chip-notch n4"></div>
+                <div class="chip-notch n5"></div>
+                <div class="chip-notch n6"></div>
+                <div class="chip-notch n7"></div>
+                <div class="chip-notch n8"></div>
+                <div class="face-circle">
+                  <div class="face-number">1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="coin-result"><div class="coin-result-text" id="coinResultLabel"></div></div>
+          <div class="flip-buttons">
+            <button class="flip-btn" id="headsBtn" onclick="flipCoin('heads')">Heads</button>
+            <button class="flip-btn" id="tailsBtn" onclick="flipCoin('tails')">Tails</button>
+          </div>
+          <div id="resultMessage" style="margin-top:var(--spacing-lg);text-align:center;font-size:1.1rem;font-weight:700;min-height:2em;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
+  <script src="assets/js/stats-tracker.js"></script>
+  <script src="assets/js/progress-tracker.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+  <script src="assets/js/shader-background.js"></script>
+  <script src="assets/js/scroll-animate.js"></script>
+  <script src="assets/js/popup-system.js"></script>
+<script src="assets/js/flip-and-flop.js"></script>
+<script>
+document.querySelectorAll(".info-3d-card").forEach(function(card){
+  var inner=card.querySelector(".icard");
+  card.addEventListener("mousemove",function(e){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width;
+    var y=(e.clientY-r.top)/r.height;
+    var rx=(y-0.5)*-14;
+    var ry=(x-0.5)*14;
+    inner.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+  });
+  card.addEventListener("mouseleave",function(){
+    inner.style.transform="rotateX(0) rotateY(0)";
+  });
+});
+</script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script>(function(){var t=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?"Come back :(":t;});})();</script>
+</body>
+</html>

@@ -1,0 +1,1351 @@
+/* ==========================================
+   PAGE-SPECIFIC STYLES
+   Forms, Games, and Interactive Elements
+   ========================================== */
+
+/* ========================================
+   PAGE CONTAINERS
+   ======================================== */
+.page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   INTRO CARDS
+   ======================================== */
+.intro-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin-bottom: var(--spacing-xl);
+}
+
+.intro-card h2 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   CHALLENGE CONTAINERS
+   ======================================== */
+.challenge-container {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-xl) 0;
+}
+
+.challenge-card-page {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(10px);
+  max-width: 700px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease;
+  text-align: center;
+}
+
+.challenge-icon-large {
+  font-size: 5rem;
+  margin-bottom: var(--spacing-lg);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.challenge-card-page h3 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.instruction-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* ========================================
+   FORM ELEMENTS
+   ======================================== */
+.form-group {
+  margin-bottom: var(--spacing-xl);
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: 1.1rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-medium);
+  font-family: var(--font-body);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.char-counter {
+  display: block;
+  text-align: right;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: var(--spacing-xs);
+}
+
+/* ========================================
+   ERROR MESSAGES
+   ======================================== */
+.error-message {
+  background: rgba(239, 68, 68, 0.2);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  color: #ef4444;
+  font-weight: 600;
+  margin: var(--spacing-md) 0;
+  animation: shake 0.5s ease;
+}
+
+.success-message {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  color: #22c55e;
+  font-weight: 600;
+  margin: var(--spacing-md) 0;
+}
+
+/* ========================================
+   FUN FACTS
+   ======================================== */
+.fun-fact {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  text-align: left;
+}
+
+.fun-fact-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--spacing-xs);
+}
+
+.fun-fact-text {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+
+/* ========================================
+   WARNING CARDS
+   ======================================== */
+.warning-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(30, 58, 95, 0.5) 100%);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+  text-align: center;
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+.warning-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.warning-card h4 {
+  color: #ef4444;
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.warning-card p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   WHEEL STYLES
+   ======================================== */
+.wheel-container {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  margin: var(--spacing-xl) auto;
+  padding: var(--spacing-xl) 0;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 35px solid rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+  animation: pointerBounce 1s ease-in-out infinite;
+}
+
+@keyframes pointerBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+.wheel {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 12px solid rgba(52, 73, 94, 0.8);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+              inset 0 5px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.spin-button {
+  margin-top: var(--spacing-xl);
+}
+
+/* ========================================
+   PROGRESS BARS
+   ======================================== */
+.progress-container {
+  width: 100%;
+  margin: var(--spacing-lg) 0;
+}
+
+.progress-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-green) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 15px rgba(77, 166, 255, 0.5);
+}
+
+/* ========================================
+   GAME CARDS (Blackjack, etc.)
+   ======================================== */
+.game-area {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+}
+
+.game-section {
+  margin: var(--spacing-sm) 0;
+}
+
+.game-section h4 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.cards-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 80px;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.card {
+  background: white;
+  width: 90px;
+  height: 130px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: black;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-medium);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card.red {
+  color: #e74c3c;
+}
+
+.card.hidden {
+  background: linear-gradient(135deg, #2980b9 0%, #34495e 100%);
+  color: white;
+  font-size: 3rem;
+}
+
+/* ========================================
+   DICE STYLES
+   ======================================== */
+.dice-container {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  margin: var(--spacing-xl) 0;
+  flex-wrap: wrap;
+}
+
+.dice-wrapper {
+  text-align: center;
+}
+
+.dice {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-xl);
+  transition: transform var(--transition-medium);
+  cursor: pointer;
+}
+
+.dice:hover {
+  transform: scale(1.05);
+}
+
+.dice.rolling {
+  animation: diceRoll 0.6s ease-in-out;
+}
+
+@keyframes diceRoll {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-15deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+}
+
+.dice-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  padding: 15px;
+  gap: 8px;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.dice-label {
+  margin-top: var(--spacing-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Dice face patterns - both naming conventions */
+.die-1 .dice-face, .dice-1 .dice-face { grid-template-areas: ". . ." ". c ." ". . ."; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.die-2 .dice-face, .dice-2 .dice-face { grid-template-areas: "a . ." ". . ." ". . b"; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.die-3 .dice-face, .dice-3 .dice-face { grid-template-areas: "a . ." ". c ." ". . b"; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.die-4 .dice-face, .dice-4 .dice-face { grid-template-areas: "a . b" ". . ." "c . d"; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.die-5 .dice-face, .dice-5 .dice-face { grid-template-areas: "a . b" ". c ." "d . e"; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.die-6 .dice-face, .dice-6 .dice-face { grid-template-areas: "a . b" "c . d" "e . f"; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+
+/* Dice box - dark themed */
+.dice-box {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  transition: transform 0.15s ease;
+}
+
+.dice-box.rolling {
+  animation: diceRoll 0.5s ease-in-out infinite;
+}
+
+.dot:nth-child(1) { grid-area: a; }
+.dot:nth-child(2) { grid-area: b; }
+.dot:nth-child(3) { grid-area: c; }
+.dot:nth-child(4) { grid-area: d; }
+.dot:nth-child(5) { grid-area: e; }
+.dot:nth-child(6) { grid-area: f; }
+
+/* ========================================
+   HORSE RACING STYLES
+   ======================================== */
+.race-track {
+  background: linear-gradient(90deg, var(--color-success) 0%, #16a34a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-xl) 0;
+}
+
+.horse-lane {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  position: relative;
+}
+
+.horse-number {
+  font-size: 1.2rem;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+}
+
+.horse-track-line {
+  flex: 1;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.horse-icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  transition: left 3.5s ease-in-out;
+}
+
+.horse-name {
+  font-size: 1rem;
+  font-weight: 600;
+  min-width: 150px;
+}
+
+.horse-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: var(--spacing-lg) 0;
+}
+
+.horse-btn {
+  padding: 0.5em 1.2em;
+  background: transparent;
+  border: 3px solid #ffffff;
+  border-radius: 0.2em;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: 300ms cubic-bezier(0.83, 0, 0.17, 1);
+  z-index: 1;
+}
+
+.horse-btn::after {
+  content: "";
+  width: 0;
+  height: 800%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: 30deg;
+  background-color: #ffffff;
+  transition: 1000ms cubic-bezier(0.83, 0, 0.17, 1);
+  z-index: -1;
+}
+
+.horse-btn:hover {
+  color: #000000;
+  transform: none;
+}
+
+.horse-btn:hover::after {
+  width: 500%;
+}
+
+.horse-btn.selected {
+  background: rgba(255, 255, 255, 0.08);
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.horse-btn:active {
+  scale: 0.98;
+  filter: brightness(0.9);
+}
+
+/* ========================================
+   ROULETTE STYLES
+   ======================================== */
+.roulette-options {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  margin: var(--spacing-2xl) 0;
+  flex-wrap: wrap;
+}
+
+.roulette-option {
+  width: 280px;
+  height: 180px;
+  border-radius: 0.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: 300ms cubic-bezier(0.83, 0, 0.17, 1);
+  background: transparent;
+  z-index: 1;
+}
+
+.roulette-option::after {
+  content: "";
+  width: 0;
+  height: 800%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: 30deg;
+  transition: 1000ms cubic-bezier(0.83, 0, 0.17, 1);
+  z-index: -1;
+}
+
+.roulette-option.red {
+  border: 4px solid #ef4444;
+  color: #ef4444;
+}
+
+.roulette-option.red::after {
+  background-color: #ef4444;
+}
+
+.roulette-option.black {
+  border: 4px solid #ffffff;
+  color: #ffffff;
+}
+
+.roulette-option.black::after {
+  background-color: #ffffff;
+}
+
+.roulette-option:hover {
+  transform: scale(1.05);
+}
+
+.roulette-option.red:hover {
+  color: #ffffff;
+}
+
+.roulette-option.black:hover {
+  color: #000000;
+}
+
+.roulette-option:hover::after {
+  width: 500%;
+}
+
+.roulette-option:active {
+  scale: 0.98;
+  filter: brightness(0.9);
+}
+
+.spinning-wheel {
+  text-align: center;
+  font-size: 5rem;
+  margin: var(--spacing-2xl) 0;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   RESULTS DISPLAY
+   ======================================== */
+.result-display {
+  text-align: center;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-lg) 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  animation: fadeIn 0.5s ease;
+}
+
+.result-display.win {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid #22c55e;
+  color: #22c55e;
+}
+
+.result-display.lose {
+  background: rgba(239, 68, 68, 0.2);
+  border: 2px solid #ef4444;
+  color: #ef4444;
+}
+
+/* ========================================
+   ATTEMPTS COUNTER
+   ======================================== */
+.attempts-display {
+  text-align: center;
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.attempts-label {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+.attempts-number {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: var(--spacing-xs) 0;
+}
+
+.probability-text {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+@media screen and (max-width: 768px) {
+  .challenge-card-page {
+    padding: var(--spacing-xl);
+  }
+  
+  .challenge-icon-large {
+    font-size: 4rem;
+  }
+  
+  .wheel-container {
+    max-width: 350px;
+  }
+  
+  .cards-container {
+    gap: var(--spacing-xs);
+  }
+  
+  .card {
+    width: 70px;
+    height: 100px;
+    font-size: 1.2rem;
+  }
+  
+  .dice {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .roulette-options {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .roulette-option {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .intro-card,
+  .challenge-card-page,
+  .warning-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .horse-lane {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .horse-name {
+    min-width: auto;
+  }
+}
+/* ==========================================
+   SLOT MACHINE STYLES
+   ========================================== */
+.slot-machine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.jackpot-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #d4af37;
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.slot-machine {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 4px solid #d4af37;
+  border-radius: 20px;
+  padding: 3rem 2rem 2rem;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    inset 0 0 30px rgba(212, 175, 55, 0.1);
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  position: relative;
+}
+
+.slot-display {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.win-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ef4444;
+  transform: translateY(-50%);
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+.slot-reel {
+  width: 100px;
+  height: 240px;
+  background: #0a0a0a;
+  border: 3px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+.slot-reel.spinning {
+  animation: reelSpin 0.1s linear infinite;
+}
+
+@keyframes reelSpin {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-800px); }
+}
+
+.reel-symbol {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #d4af37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  border-bottom: 1px solid #ffffff;
+}
+
+.slot-lever {
+  width: 30px;
+  height: 120px;
+  background: linear-gradient(135deg, #666 0%, #333 100%);
+  border-radius: 15px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.lever-ball {
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at 30% 30%, #ef4444, #dc2626);
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+.result-area {
+  margin-top: 2rem;
+}
+
+.result-display {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.result-display h4 {
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.progress-container {
+  width: 100%;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4da6ff 0%, #2d4059 100%);
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(77, 166, 255, 0.5);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultPopIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .slot-machine {
+    flex-direction: column;
+    padding: 2rem 1rem;
+  }
+  
+  .slot-reel {
+    width: 65px;
+    height: 200px;
+  }
+  
+  .reel-symbol {
+    height: 66px;
+    font-size: 1.2rem;
+  }
+  
+  .slot-lever {
+    width: 25px;
+    height: 100px;
+    margin-top: 1rem;
+  }
+  
+  .lever-ball {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ========================================
+   GAME VISUALS - BLACKJACK, DICE, HORSE
+   ======================================== */
+
+/* Blackjack Card Styling */
+.game-area {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.game-section {
+  margin: var(--spacing-lg) 0;
+}
+
+.cards-container {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 120px;
+  align-items: center;
+}
+
+.card {
+  width: 65px;
+  height: 91px;
+  background: white;
+  border: 2px solid #333;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  animation: cardDeal 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes cardDeal {
+  from {
+    transform: translateY(-50px) rotateY(180deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotateY(0);
+    opacity: 1;
+  }
+}
+
+.attempts-display {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.attempts-label {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+.attempts-number {
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 900;
+  margin-left: var(--spacing-sm);
+}
+
+.probability-text {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: var(--spacing-xs);
+}
+
+/* Dice Styling */
+.dice-container {
+  display: flex;
+  gap: var(--spacing-xl);
+  justify-content: center;
+  margin: var(--spacing-2xl) 0;
+}
+
+.dice {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border: 3px solid #333;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.dice:hover {
+  transform: rotateZ(10deg) scale(1.05);
+}
+
+.dice.rolling {
+  animation: diceRoll 0.1s linear infinite;
+}
+
+@keyframes diceRoll {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  25% { transform: rotateX(90deg) rotateY(90deg); }
+  50% { transform: rotateX(180deg) rotateY(180deg); }
+  75% { transform: rotateX(270deg) rotateY(270deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Horse Racing Styling */
+.race-track {
+  background: linear-gradient(to bottom, 
+    #8B4513 0%, 
+    #A0522D 50%, 
+    #8B4513 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl) 0;
+  position: relative;
+  min-height: 400px;
+}
+
+.race-lane {
+  background: rgba(139, 69, 19, 0.3);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+  height: 80px;
+  position: relative;
+  margin: var(--spacing-sm) 0;
+  display: flex;
+  align-items: center;
+}
+
+.race-lane:last-child {
+  border-bottom: none;
+}
+
+.horse {
+  font-size: 3rem;
+  position: absolute;
+  left: 0;
+  transition: left 0.05s linear;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.finish-line {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 10px,
+    #000 10px,
+    #000 20px
+  );
+  border-left: 2px solid #ffffff;
+}
+
+.lane-number {
+  position: absolute;
+  left: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* ========================================
+   GAME INFO SECTIONS (generated by game-info.js)
+   ======================================== */
+.game-info-section {
+  max-width: 700px;
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-md);
+}
+
+.game-info-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  margin-bottom: var(--spacing-lg);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.game-info-card .info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.game-info-card .info-header:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.game-info-card .info-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.info-expand-icon {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.expandable-card .info-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 var(--spacing-lg);
+}
+
+.expandable-card.expanded .info-content {
+  max-height: 2000px;
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.expandable-card.expanded .info-expand-icon {
+  transform: rotate(180deg);
+}
+
+.game-info-card .info-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.game-info-card .info-meta-item {
+  font-size: 0.9rem;
+}
+
+.game-info-card .meta-label {
+  color: rgba(255,255,255,0.7);
+  margin-right: 6px;
+}
+
+.game-info-card .meta-value {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.game-info-card .info-section {
+  margin-bottom: var(--spacing-md);
+}
+
+.game-info-card .info-section h4 {
+  color: #ffffff;
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+}
+
+.game-info-card .info-section p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-sm);
+}
+
+.game-info-card .info-section ul {
+  color: rgba(255,255,255,0.7);
+  padding-left: 20px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Probability display */
+.prob-display {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  margin-bottom: var(--spacing-md);
+}
+
+.prob-label {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.prob-value {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+.prob-subtext {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.85rem;
+  margin-top: var(--spacing-xs);
+}
+
+.calc-step {
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid rgba(255,255,255,0.15);
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  border-radius: 0 8px 8px 0;
+}
+
+.calc-step p {
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+}
+
+.calc-formula {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: monospace;
+  font-size: 0.95rem;
+  margin: var(--spacing-md) 0;
+}
+
+.comparison-list {
+  list-style: none;
+  padding: 0;
+}
+
+.comparison-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.comparison-list li:last-child {
+  border-bottom: none;
+}
+
+@media screen and (max-width: 768px) {
+  .game-info-section {
+    padding: 0 var(--spacing-sm);
+  }
+  .prob-value {
+    font-size: 2rem;
+  }
+}

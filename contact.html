@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Skill Issue: The Game - Share your gaming experience, connect with the community, and get support for the 7 brutal challenge games">
+  <meta name="keywords" content="contact, feedback, gaming community, challenge support, player experience">
+  <meta name="author" content="Mohammad Nasser">
+  <title>Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main id="main-content" role="main">
+    <h2>Share Your Experience</h2>
+    <p class="intro-text">Survived the challenge? Still stuck on the slot machine? Share your journey, connect with fellow challengers, and join our community of frustrated (but determined) players! 🎮</p>
+
+    <section class="contact-container">
+      
+      <!-- Main Contact Form -->
+      <div class="form-section">
+        <h3>Tell Us Your Story</h3>
+        <form class="contact-form" action="#" method="POST" aria-label="Contact form">
+          
+          <!-- Personal Information -->
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Your Location</label>
+            <input type="text" id="location" name="location" placeholder="City, Country">
+          </div>
+
+          <!-- Challenge Status -->
+          <div class="form-group">
+            <label for="status">Challenge Status <span class="required">*</span></label>
+            <select id="status" name="status" required>
+              <option value="">Select your status...</option>
+              <option value="completed">Completed All 7 Challenges 🏆</option>
+              <option value="stuck-slots">Stuck on Slot Machine 🎰</option>
+              <option value="stuck-dice">Stuck on Dice Game 🎲</option>
+              <option value="stuck-horse">Stuck on Horse Racing 🏇</option>
+              <option value="stuck-roulette">Stuck on Roulette 🎯</option>
+              <option value="gave-up">Gave Up (We understand) 😭</option>
+              <option value="just-started">Just Started 🚀</option>
+            </select>
+          </div>
+
+          <!-- Hardest Challenge -->
+          <div class="form-group">
+            <label for="hardest">Hardest Challenge <span class="required">*</span></label>
+            <select id="hardest" name="hardest" required>
+              <option value="">Which challenge destroyed you?</option>
+              <option value="name">The Name Game (Really?!)</option>
+              <option value="command">The Password That Wasn't</option>
+              <option value="slots">Jackpot? Ha, Nope</option>
+              <option value="blackjack">21 Reasons You're Broke</option>
+              <option value="horse">Bet & Nay-ver Win</option>
+              <option value="dice">Just Roll Again Loser</option>
+              <option value="roulette">All In. All Gone. (Final Boss)</option>
+            </select>
+          </div>
+
+          <!-- Experience Rating -->
+          <fieldset class="form-group">
+            <legend>How was your experience?</legend>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="experience" value="loved" required>
+                <span>Loved it! 😍</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="experience" value="fun" required>
+                <span>Fun but frustrating 😅</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="experience" value="rage" required>
+                <span>Rage-inducing 😤</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="experience" value="never-again" required>
+                <span>Never again! 😭</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Completed Challenges -->
+          <fieldset class="form-group">
+            <legend>Which challenges have you completed?</legend>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="name">
+                <span>The Name Game</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="command">
+                <span>The Password That Wasn't</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="slots">
+                <span>Jackpot? Ha, Nope</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="blackjack">
+                <span>21 Reasons You're Broke</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="horse">
+                <span>Bet & Nay-ver Win</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="dice">
+                <span>Just Roll Again Loser</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="challenges" value="roulette">
+                <span>All In. All Gone.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Frustration Level -->
+          <div class="form-group">
+            <label for="frustration">Frustration Level: <span id="frustration-value">5</span>/10</label>
+            <input type="range" id="frustration" name="frustration" min="1" max="10" value="5" class="rating-slider">
+            <div class="rating-labels">
+              <span>Zen Master</span>
+              <span>About to Explode</span>
+            </div>
+          </div>
+
+          <!-- Time Spent -->
+          <div class="form-group">
+            <label for="time-spent">Approximately how long did you spend?</label>
+            <input type="number" id="time-spent" name="time-spent" min="1" max="600" placeholder="Minutes">
+          </div>
+
+          <!-- Slot Machine Spins -->
+          <div class="form-group">
+            <label for="spins">How many times did you spin the slot machine?</label>
+            <input type="number" id="spins" name="spins" min="0" max="10000" placeholder="Too many to count...">
+          </div>
+
+          <!-- Contact Reason -->
+          <div class="form-group">
+            <label for="reason">Reason for Contact <span class="required">*</span></label>
+            <select id="reason" name="reason" required>
+              <option value="">Select a reason...</option>
+              <option value="victory">Report Victory 🏆</option>
+              <option value="bug">Report a Bug 🐛</option>
+              <option value="feedback">General Feedback</option>
+              <option value="complaint">File a Complaint 😤</option>
+              <option value="suggestion">Suggest Improvement</option>
+              <option value="therapy">Need Emotional Support 💙</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">Your Message <span class="required">*</span></label>
+            <textarea id="message" name="message" rows="6" placeholder="Share your experience, rage, victory, or tears..." required maxlength="1000"></textarea>
+            <div class="character-counter">
+              <span id="char-count">0</span> / 1000 characters
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="form-group checkbox-single">
+            <label class="checkbox-label">
+              <input type="checkbox" name="newsletter" value="yes">
+              <span>Notify me when new challenges are added (prepare for more suffering)</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-primary">Submit Feedback</button>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="contact-sidebar">
+        
+        <!-- Join Our Community -->
+        <div class="info-card">
+          <h3>Join Our Community</h3>
+          <p>Connect with thousands of players worldwide. Share strategies, rage together, and celebrate victories (the rare ones)!</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="info-card">
+          <h3>Quick Stats</h3>
+          <ul class="stats-list">
+            <li><strong>7</strong> Brutal Challenges</li>
+            <li><strong>0.091%</strong> First-Try Success Rate</li>
+            <li><strong>2h 43m</strong> Average Completion</li>
+            <li><strong>3.7%</strong> Total Winners</li>
+          </ul>
+        </div>
+
+        <!-- Follow Us -->
+        <div class="info-card">
+          <h3>Connect With Me</h3>
+          <div class="social-links">
+            <a href="#" class="social-btn">LinkedIn</a>
+            <a href="#" class="social-btn">Portfolio</a>
+          </div>
+        </div>
+
+        <!-- Popular Discussions -->
+        <div class="info-card">
+          <h3>Popular Discussions</h3>
+          <ul class="discussion-list">
+            <li><a href="#slots">How to survive the slot machine</a></li>
+            <li><a href="#blackjack">Blackjack basic strategy guide</a></li>
+            <li><a href="#horse">Is the horse race truly random?</a></li>
+            <li><a href="#roulette">Red or Black? The eternal debate</a></li>
+            <li><a href="#therapy">Coping with repeated failure</a></li>
+          </ul>
+        </div>
+
+        <!-- Did You Know -->
+        <div class="info-card">
+          <h3>Did You Know?</h3>
+          
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">1</p>
+              <p class="fact-text">The slot machine accounts for 68% of total play time but has only 0.046% win rate!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>The Math:</strong> With 46 symbols per reel and 3 reels, you need exactly 777. That's (1/46)³ = 0.000046 or 0.046%.</p>
+              <p><strong>Reality Check:</strong> Expected attempts: 2,166 spins. Average time: 1.5 hours of clicking.</p>
+              <p><strong>Record:</strong> One player took 4,827 attempts (6 hours). Another won on spin #1. Life isn't fair.</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">2</p>
+              <p class="fact-text">One player hit jackpot twice in a row. Probability: 0.0000021%. We checked the code three times!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>The Calculation:</strong> (1/2166) × (1/2166) = 1 in 4,691,556. Yes, really.</p>
+              <p><strong>Our Reaction:</strong> We checked the code. Checked the logs. Checked our sanity. It's legitimate.</p>
+              <p><strong>That Player:</strong> Used up their lifetime luck quota in 30 seconds. Probably won't win anything else ever.</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">3</p>
+              <p class="fact-text">87% of players have cursed at their screen during the slot challenge. The other 13% are lying!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>Survey Says:</strong> Based on 1,247 players who answered our "rage survey" (anonymously, of course).</p>
+              <p><strong>Most Common:</strong> Mild profanity (62%), intense profanity (25%), threats to uninstall (13%).</p>
+              <p><strong>Fun Fact:</strong> 3 players reported apologizing to their computer afterward. We respect that energy.</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">4</p>
+              <p class="fact-text">Only 50% pass The Password That Wasn't first try. Most people don't read instructions carefully enough!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>Common Mistakes:</strong> Typing "password" instead of the actual password (32%), skipping steps (18%), overthinking (15%).</p>
+              <p><strong>The Irony:</strong> The instructions literally tell you what to do. But 50% still fail. Reading comprehension: 0/10.</p>
+              <p><strong>Record:</strong> One player failed 27 times. They eventually quit and blamed us. Fair.</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">5</p>
+              <p class="fact-text">The longest dice losing streak was 67 rolls without doubles. That's 11x worse than average!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>The Math:</strong> Probability of doubles: 1/6 (16.67%). Expected: 6 rolls average.</p>
+              <p><strong>67 Rolls:</strong> That's a 0.000086% probability event. Lightning strike odds territory.</p>
+              <p><strong>That Player:</strong> Sent us a 3-paragraph email about rigged dice. We sympathize but... it's Math.random().</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">6</p>
+              <p class="fact-text">Players have experienced all 5 stages of grief: Denial, Anger, Bargaining, Depression, and clicking "Try Again"!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>Denial:</strong> "The slots are rigged." (No, you're just unlucky)</p>
+              <p><strong>Anger:</strong> *SMASHES MOUSE* (RIP hardware)</p>
+              <p><strong>Bargaining:</strong> "Just ONE more spin..." (It's never one more)</p>
+              <p><strong>Depression:</strong> *stares blankly at screen*</p>
+              <p><strong>Acceptance:</strong> *clicks Try Again* "Here we go again..."</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">7</p>
+              <p class="fact-text">Despite being 100% random, 67% of players always pick the same horse every single race!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>Psychology:</strong> Players develop "loyalty" to horses that have "lucky colors" or "good names."</p>
+              <p><strong>Reality:</strong> Each horse has exactly 20% chance. Your loyalty means nothing to JavaScript.</p>
+              <p><strong>Popular Picks:</strong> Blue horse (23%), Red horse (21%), Yellow horse (18%). Poor Purple gets 12%.</p>
+            </div>
+          </div>
+
+          <div class="fun-fact-card expandable-fact">
+            <div class="fact-header" onclick="this.parentElement.classList.toggle('expanded')">
+              <p class="fact-number">8</p>
+              <p class="fact-text">The roulette wheel takes 28-30 seconds to spin. You'll experience every emotion in that time!</p>
+              <span class="fact-expand-icon">▼</span>
+            </div>
+            <div class="fact-details">
+              <p><strong>Seconds 0-5:</strong> Hope. "This is my moment!"</p>
+              <p><strong>Seconds 5-15:</strong> Anxiety. Ball bouncing everywhere.</p>
+              <p><strong>Seconds 15-25:</strong> Desperation. "Please... PLEASE..."</p>
+              <p><strong>Seconds 25-28:</strong> Slow-motion panic as ball settles.</p>
+              <p><strong>Second 30:</strong> Either pure joy (48.6%) or soul-crushing defeat (51.4%). No in-between.</p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+  </main>
+
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
+  
+  <script>
+    // Frustration slider interactivity
+    const frustrationSlider = document.getElementById('frustration');
+    const frustrationValue = document.getElementById('frustration-value');
+    
+    frustrationSlider.addEventListener('input', function() {
+      frustrationValue.textContent = this.value;
+    });
+
+    // Character counter
+    const messageBox = document.getElementById('message');
+    const charCount = document.getElementById('char-count');
+    
+    messageBox.addEventListener('input', function() {
+      charCount.textContent = this.value.length;
+      if (this.value.length > 900) {
+        charCount.style.color = '#dc143c';
+      } else {
+        charCount.style.color = 'var(--accent-gold)';
+      }
+    });
+
+    // Form submission feedback
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your feedback! We feel your pain (and your rage). Your message has been received!');
+      this.reset();
+      charCount.textContent = '0';
+      frustrationValue.textContent = '5';
+    });
+  </script>
+  <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  
+  // Set initial position on active link
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    // No transition on first load
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  
+  // Hover: slide to hovered item
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  
+  // Mouse leave nav: return to active
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script>
+(function(){
+  var t=document.title;
+  document.addEventListener("visibilitychange",function(){
+    document.title=document.hidden?"Come back :(":t;
+  });
+})();
+</script>
+</body>
+</html>

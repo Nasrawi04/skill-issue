@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enter your name to begin Skill Issue: The Game">
+  <meta name="author" content="Mohammad Nasser">
+  <title>Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    /* Cool fonts override */
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 500;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+    }
+    
+    .site-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    
+    /* Name page uses global button styles */
+
+    /* ============================
+       3D USERNAME INPUT (from Uiverse.io by 0xnihilism)
+       Themed: dark bg, white borders, white accent
+       ============================ */
+    .input__container {
+      position: relative;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+      border: 3px solid #ffffff;
+      max-width: 420px;
+      margin: 0 auto;
+      transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      transform: rotateX(10deg) rotateY(-10deg);
+      perspective: 1000px;
+      box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .input__container:hover {
+      transform: rotateX(5deg) rotateY(1deg) scale(1.05);
+      box-shadow: 25px 25px 0 -5px #0a0a3a, 25px 25px 0 0 #ffffff;
+    }
+
+    .shadow__input {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      bottom: 0;
+      z-index: -1;
+      transform: translateZ(-50px);
+      background: linear-gradient(
+        45deg,
+        rgba(10, 10, 58, 0.4) 0%,
+        rgba(10, 10, 58, 0.1) 100%
+      );
+      filter: blur(20px);
+    }
+
+    .input__button__shadow {
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      background: #ffffff;
+      transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      transform: translateZ(20px);
+      position: relative;
+      z-index: 3;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .input__button__shadow:hover {
+      background: #ffffff;
+      transform: translateZ(10px) translateX(-5px) translateY(-5px);
+      box-shadow: 5px 5px 0 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .input__button__shadow svg {
+      fill: #000000;
+      width: 25px;
+      height: 25px;
+    }
+
+    .input__search {
+      width: 100%;
+      outline: none;
+      border: 3px solid #ffffff;
+      padding: 15px;
+      font-size: 18px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      transform: translateZ(10px);
+      transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      z-index: 3;
+      font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .input__search::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .input__search:hover,
+    .input__search:focus {
+      background: rgba(10, 10, 58, 0.3);
+      transform: translateZ(20px) translateX(-5px) translateY(-5px);
+      box-shadow: 5px 5px 0 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .input__container::before {
+      content: "USERNAME";
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: bold;
+      padding: 5px 10px;
+      font-size: 14px;
+      transform: translateZ(50px);
+      z-index: 4;
+      border: 2px solid #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* Larger hover area wrapper */
+    .creepy-btn-wrapper {
+      display: inline-block;
+      padding: 3em;
+      margin: -3em;
+    }
+
+    /* Creepy Button with Mouse-Tracking Eyes */
+    .creepy-btn {
+      position: relative;
+      background-color: #000000;
+      border-radius: 1.25em;
+      color: white;
+      cursor: pointer;
+      letter-spacing: 1px;
+      min-width: 9em;
+      outline: 0.1875em solid transparent;
+      transition: outline 0.1s linear;
+      border: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .creepy-btn__cover {
+      position: relative;
+      background-color: #3b82f6;
+      box-shadow: 0 0 0 0.125em #000000 inset;
+      padding: 0.5em 1em;
+      border-radius: inherit;
+      display: block;
+      transform-origin: 1.25em 50%;
+      transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.3s;
+      z-index: 2;
+    }
+
+    .creepy-btn-wrapper:hover .creepy-btn__cover {
+      background-color: #2563eb;
+      transform: rotate(-12deg);
+      transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1.65);
+    }
+
+    .creepy-btn:active .creepy-btn__cover {
+      transform: rotate(0);
+      transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .creepy-btn__eyes {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      right: 1em;
+      bottom: 0.5em;
+      height: 1em;
+      z-index: 1;
+    }
+
+    .creepy-btn__eye {
+      position: relative;
+      animation: eye-blink 5s infinite;
+      background-color: white;
+      border-radius: 50%;
+      overflow: hidden;
+      width: 1em;
+      height: 1em;
+    }
+
+    .creepy-btn__pupil {
+      position: absolute;
+      background-color: #000000;
+      border-radius: inherit;
+      display: block;
+      aspect-ratio: 1;
+      top: 50%;
+      left: 50%;
+      width: 0.5em;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    @keyframes eye-blink {
+      0%, 92%, 100% {
+        animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+        height: 1em;
+      }
+      96% {
+        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+        height: 0;
+      }
+    }
+  </style>
+</head>
+<body class="name-game-page">
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main>
+    <div class="page-container">
+      
+      <!-- GAME INFO SIDEBAR -->
+      <!-- LEFT SIDEBAR: Game Rules -->
+      
+      <!-- RIGHT SIDEBAR: Probability -->
+      
+      <div class="desc-box">
+        <h2>Welcome, Brave (or Foolish) Soul</h2>
+        <p>
+          You've made it to the starting line. From here on out, things get progressively more challenging, more frustrating, and honestly, pretty ridiculous.
+        </p>
+        <p>
+          Before we begin, we need your name for our <strong>Hall of Legends</strong>. Every champion deserves recognition.
+        </p>
+      </div>
+
+      <div class="warning-box">
+        <h4>Last Chance to Turn Back</h4>
+        <p style="text-align: center; color: rgba(255,255,255,0.7);">
+          Once you start, you're committed. You'll face games of chance, tests of patience, and challenges that will test your determination. 
+          Are you sure you're ready?
+        </p>
+        <p style="font-weight: 700; color: #ffffff; text-align: center;">
+          Still here? Alright then. Let's begin. 😎
+        </p>
+        
+        <div style="text-align: center; margin-bottom: var(--spacing-sm);">
+          <div class="creepy-btn-wrapper">
+            <button class="creepy-btn" id="giveUpBtn" type="button">
+              <span class="creepy-btn__eyes">
+                <span class="creepy-btn__eye">
+                  <span class="creepy-btn__pupil" id="pupil1"></span>
+                </span>
+                <span class="creepy-btn__eye">
+                  <span class="creepy-btn__pupil" id="pupil2"></span>
+                </span>
+              </span>
+              <span class="creepy-btn__cover">Actually, I Want to Give Up</span>
+            </button>
+          </div>
+        </div>
+        
+        <div id="trollMessage" style="display: none; margin-top: var(--spacing-sm); background: rgba(255, 215, 0, 0.2); border: 1px solid #ffffff; border-radius: var(--radius-md); padding: var(--spacing-md); text-align: center;">
+          <p style="font-size: 1.1rem; color: #ffffff; font-weight: 700; margin-bottom: var(--spacing-xs);">
+            😂 SERIOUSLY?! 😂
+          </p>
+          <p style="font-size: 0.95rem; color: #ffffff; line-height: 1.4;">
+            You haven't even STARTED yet and you're already giving up?! 
+            That's hilarious. Absolutely legendary cowardice. <br><br>
+            Fine. Go ahead. Click your browser's back button. 
+            We won't stop you. We're just... disappointed. <br><br>
+            <span style="font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.7);">
+              (The button doesn't even do anything. We just wanted to see if you'd click it. You did. Amazing.)
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="challenge-container">
+        <div class="challenge-card-page" style="padding: var(--spacing-lg); max-width: 550px;">
+          <div class="challenge-icon-large" style="font-size: 3rem; margin-bottom: var(--spacing-sm);">📝</div>
+          <h3 style="font-size: 1.4rem; margin-bottom: var(--spacing-md);">Step 1: Identity Verification</h3>
+          <p class="instruction-text" style="font-size: 0.95rem; margin-bottom: var(--spacing-md);">
+            Enter your name below. This will be your identifier throughout the challenge and will appear on the leaderboard.
+          </p>
+          
+          <!-- 3D Username Input -->
+          <div class="input__container" id="nameContainer">
+            <div class="shadow__input"></div>
+            <button class="input__button__shadow" type="button" onclick="document.getElementById('userName').focus()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000000" width="20px" height="20px">
+                <path d="M0 0h24v24H0z" fill="none"></path>
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+              </svg>
+            </button>
+            <input 
+              type="text" 
+              id="userName" 
+              class="input__search" 
+              placeholder="Type your name..."
+              maxlength="30"
+              autocomplete="off"
+            >
+          </div>
+          <span class="char-counter" style="margin-top: 0.5rem; display: block;"><span id="charCount">0</span>/30</span>
+          
+          <div id="errorMessage" class="error-message" style="display: none;">
+            🚨 Hold up! We need SOME kind of name. Even "Bob" would work. Try again.
+          </div>
+          
+          <button id="startButton" class="btn-primary" onclick="submitName()" style="margin-top: var(--spacing-md);">
+            Begin My Journey Into Chaos
+          </button>
+          
+          <div class="fun-fact" style="margin-top: var(--spacing-md); padding: var(--spacing-sm);">
+            <p class="fun-fact-label" style="font-size: 0.9rem;">💡 Pro Tip:</p>
+            <p class="fun-fact-text" style="font-size: 0.85rem;">
+              Choose a name you're proud of—it'll appear on the leaderboard if you complete the challenge!
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <script>
+    // Character counter
+    const nameInput = document.getElementById('userName');
+    const charCount = document.getElementById('charCount');
+    
+    nameInput.addEventListener('input', function() {
+      charCount.textContent = this.value.length;
+      
+      // Clear error message when user starts typing
+      if (this.value.length > 0) {
+        document.getElementById('errorMessage').style.display = 'none';
+      }
+    });
+
+    // Give up button troll
+    function giveUp() {
+      const trollMsg = document.getElementById('trollMessage');
+      const giveUpBtn = document.getElementById('giveUpBtn');
+      
+      trollMsg.style.display = 'block';
+      giveUpBtn.disabled = true;
+      giveUpBtn.style.opacity = '0.5';
+      giveUpBtn.style.cursor = 'not-allowed';
+      
+      // Scroll to the troll message
+      trollMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Creepy button eye tracking
+    const creepyBtn = document.getElementById('giveUpBtn');
+    const pupil1 = document.getElementById('pupil1');
+    const pupil2 = document.getElementById('pupil2');
+
+    function updateEyes(e) {
+      const eyes = creepyBtn.querySelector('.creepy-btn__eyes');
+      const eyesRect = eyes.getBoundingClientRect();
+      
+      // Get center of eyes container
+      const eyesCenter = {
+        x: eyesRect.left + eyesRect.width / 2,
+        y: eyesRect.top + eyesRect.height / 2
+      };
+      
+      // Get cursor position
+      const cursor = {
+        x: e.clientX,
+        y: e.clientY
+      };
+      
+      // Calculate angle and distance
+      const dx = cursor.x - eyesCenter.x;
+      const dy = cursor.y - eyesCenter.y;
+      const angle = Math.atan2(-dy, dx) + Math.PI / 2;
+      
+      // Vision range - much larger Y range for better vertical tracking (especially downward)
+      const visionRangeX = 180;
+      const visionRangeY = 250;
+      const distance = Math.hypot(dx, dy);
+      
+      // Calculate pupil position
+      const x = Math.sin(angle) * distance / visionRangeX;
+      const y = Math.cos(angle) * distance / visionRangeY;
+      
+      // Apply transform
+      const translateX = -50 + x * 50;
+      const translateY = -50 + y * 50;
+      const transform = `translate(${translateX}%, ${translateY}%)`;
+      
+      pupil1.style.transform = transform;
+      pupil2.style.transform = transform;
+    }
+
+    // Add event listeners
+    creepyBtn.addEventListener('mousemove', updateEyes);
+    creepyBtn.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updateEyes(e.touches[0]);
+      }
+    });
+
+    // Add click handler
+    creepyBtn.addEventListener('click', giveUp);
+
+    // Submit name
+    function submitName() {
+      const name = nameInput.value.trim();
+      const errorMsg = document.getElementById('errorMessage');
+      
+      if (name === '') {
+        errorMsg.style.display = 'block';
+        nameInput.style.borderColor = '#ef4444';
+        document.getElementById('nameContainer').style.borderColor = '#ef4444';
+        nameInput.focus();
+        
+        // Shake animation on the container
+        const container = document.getElementById('nameContainer');
+        container.style.animation = 'shake 0.5s ease';
+        setTimeout(() => {
+          container.style.animation = '';
+          nameInput.style.borderColor = '#ffffff';
+          document.getElementById('nameContainer').style.borderColor = '#ffffff';
+        }, 1500);
+        
+        return;
+      }
+      
+      // Save name to localStorage
+      localStorage.setItem('userName', name);
+      localStorage.setItem('startTime', new Date().toISOString());
+      
+      // Start the challenge timer
+      if (typeof window.startChallengeTimer === 'function') {
+        window.startChallengeTimer();
+      }
+      
+      // Initialize stats
+      if (!localStorage.getItem('stats')) {
+        localStorage.setItem('stats', JSON.stringify({
+          bjAttempts: 0,
+          horseAttempts: 0,
+          diceAttempts: 0,
+          rouletteAttempts: 0,
+          totalRestarts: 0,
+          passwordStep: 0
+        }));
+      }
+      
+      // Button loading state
+      const btn = document.getElementById('startButton');
+      btn.textContent = '🚀 Launching You Into The Abyss...';
+      btn.disabled = true;
+      
+      // START TRACKING HERE - After name is entered
+      localStorage.setItem('challengeStartTime', Date.now().toString());
+      localStorage.setItem('attempts_the-password.html', '0');
+      
+      // Redirect after short delay
+      setTimeout(() => {
+        window.location.href = 'the-password.html';
+      }, 1500);
+    }
+
+    // Allow Enter key to submit
+    nameInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        submitName();
+      }
+    });
+  </script>
+
+    <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+  <script src="assets/js/stats-reset.js"></script>
+  <script src="assets/js/stats-tracker.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  
+  // Set initial position on active link
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    // No transition on first load
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  
+  // Hover: slide to hovered item
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  
+  // Mouse leave nav: return to active
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script>
+(function(){
+  var t=document.title;
+  document.addEventListener("visibilitychange",function(){
+    document.title=document.hidden?"Come back :(":t;
+  });
+})();
+</script>
+</body>
+</html>

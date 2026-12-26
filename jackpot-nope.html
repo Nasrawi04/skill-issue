@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jackpot? Ha, Nope | Skill Issue: The Game</title>
+  <!-- Last updated: 2024-12-28 12:35 - Clean layout -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <style>
+    /* REALISTIC SLOT MACHINE */
+    .slot-machine-container {
+      width: 100%;
+      margin: var(--spacing-lg) auto;
+      position: relative;
+    }
+
+    .slot-cabinet {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.15);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .slot-top-display {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .slot-machine-title {
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+      margin: 0;
+      animation: neonPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 2px 5px rgba(0, 0, 0, 0.8); }
+      50% { text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 40px rgba(100,150,255,0.15), 0 2px 5px rgba(0, 0, 0, 0.8); }
+    }
+
+    /* COMMENTARY BOX */
+    .slot-commentary {
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 3px solid #ffffff;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+      text-align: left;
+      font-style: italic;
+      color: #ffffff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .slot-screen {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 30px 24px;
+      margin: var(--spacing-md) 0;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .slot-display {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .slot-reel {
+      width: 110px;
+      height: 147px;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .slot-reel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        transparent 20%,
+        transparent 80%,
+        rgba(0, 0, 0, 0.3) 100%
+      );
+      pointer-events: none;
+    }
+
+    .slot-symbol {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+    }
+
+    .winning-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5) 20%, rgba(255,255,255,0.5) 80%, transparent);
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* LEVER */
+    .slot-lever-container {
+      position: absolute;
+      right: -50px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slot-lever {
+      width: 20px;
+      height: 180px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.2) 100%);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.2s ease;
+      transform-origin: top center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .slot-lever:hover:not(.pulling) {
+      filter: brightness(1.3);
+      transform: rotate(5deg);
+    }
+
+    .slot-lever:active:not(.pulling) {
+      transform: rotate(15deg);
+    }
+
+    .slot-lever.pulling {
+      transform: rotate(25deg);
+    }
+
+    .lever-ball {
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
+      border: 3px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.4),
+        inset -3px -3px 8px rgba(0, 0, 0, 0.2),
+        inset 3px 3px 8px rgba(255,255,255,0.6);
+      cursor: pointer;
+    }
+
+    .lever-ball::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      filter: blur(3px);
+    }
+
+    .lever-label {
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-weight: 900;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      animation: pulseLabel 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseLabel {
+      0%, 100% { 
+        transform: translateX(-50%) scale(1);
+      }
+      50% { 
+        transform: translateX(-50%) scale(1.1);
+      }
+    }
+
+    /* PAYOUT TRAY */
+    .payout-tray {
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      min-height: 85px;
+      padding: 1.2rem;
+      margin-top: 42px;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.3);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .payout-tray::before {
+      content: 'PAYOUT';
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      z-index: 1;
+    }
+
+    #payoutDisplay {
+      width: 100%;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: none;
+    }
+
+    .result-message {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin-top: var(--spacing-lg);
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .winning {
+      animation: flash 0.5s ease-in-out 3;
+    }
+
+    /* JACKPOT GLOW EFFECT */
+    @keyframes jackpotGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.2), 0 0 30px #ffffff;
+        transform: scale(1);
+      }
+      50% {
+        text-shadow: 0 0 15px rgba(255,255,255,0.4), 0 0 30px rgba(100,150,255,0.2), 0 0 50px rgba(100,150,255,0.1), 0 0 80px #ff6b00;
+        transform: scale(1.05);
+      }
+    }
+
+    .jackpot-glow {
+      animation: jackpotGlow 1s ease-in-out infinite;
+    }
+
+    /* Mobile responsive slot machine */
+    @media screen and (max-width: 620px) {
+      .slot-cabinet {
+        max-width: 100%;
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+      .slot-lever-container {
+        right: -42px;
+      }
+      .lever-label {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+      }
+      .slot-lever {
+        height: 140px;
+        width: 16px;
+      }
+      .lever-ball {
+        width: 38px;
+        height: 38px;
+        top: -22px;
+      }
+      .slot-reel {
+        width: 80px;
+        height: 115px;
+      }
+      .slot-symbol {
+        font-size: 3.5rem;
+      }
+      .slot-machine-title {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+      }
+      .slot-display {
+        gap: 10px;
+      }
+    }
+
+    @media screen and (max-width: 420px) {
+      .slot-cabinet {
+        padding: 18px 12px;
+      }
+      .slot-reel {
+        width: 65px;
+        height: 100px;
+      }
+      .slot-symbol {
+        font-size: 2.8rem;
+      }
+      .slot-lever-container {
+        right: -35px;
+      }
+      .slot-lever {
+        height: 110px;
+      }
+      .lever-ball {
+        width: 32px;
+        height: 32px;
+        top: -18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules-jackpot-nope.html">Rules</a></li>
+          
+          
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main>
+    <div class="page-container">
+      
+      <!-- Intro Description -->
+      
+      <!-- GAME TITLE -->
+            <div class="game-title-box">
+        <h2>Challenge 2: Jackpot? Ha, Nope</h2>
+        <div class="game-subtitle">Slot Machine</div>
+      </div>
+
+            <!-- INFO CARDS -->
+      <div class="info-cards-row">
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rules</span></div><div class="icard-body"><h4>How to Play</h4><ul><li>Spin the machine once</li><li>Match 3 identical symbols to win</li><li>Any other result = failure</li><li>No control, no retries within a spin</li><li>Outcome is immediate and final</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span>Probability</span></div><div class="icard-body"><h4>Your Odds</h4><ul><li>Win: ~0.1%</li><li>Standard loss: ~99.9%</li><li>Single outcome, instantly decided</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Facts</span></div><div class="icard-body"><h4>Reality Check</h4><ul><li>Threat Level: <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></li><li>No strategy exists. Outcome feels immediate and unfair.</li><li>Expected: 1 attempt</li></ul></div></div></div>
+      </div>
+
+<div class="desc-box">
+        <h2>One Spin, <span id="displayName" class="highlight-name">Champion</span></h2>
+        <p>One spin. That's all you get.</p>
+        <p>No buildup. No second chances. No momentum to build. You pull the lever, and the game decides immediately.</p>
+        <p>Sometimes you win. Rarely. Most of the time, you don't. And every loss feels the same — quick, clean, and completely out of your control.</p>
+      </div>
+
+      <div class="challenge-container" style="max-width: 750px; margin: 1rem auto;">
+        <div class="challenge-card-page" style="max-width: 100%; padding: var(--spacing-lg); overflow: visible;">
+          <h3>Jackpot? Ha, Nope</h3>
+          <p class="instruction-text">Spin the reels and match 3 symbols to proceed. Avoid the Jackpot!</p>
+
+          <div class="slot-machine-container">
+            <div class="slot-cabinet">
+              <div class="slot-top-display">
+                <h3 class="slot-machine-title">JACKPOT FORTUNE</h3>
+              </div>
+              <div class="slot-screen">
+                <div class="winning-line"></div>
+                <div class="slot-display">
+                  <div class="slot-reel"><div id="reel1" class="slot-symbol">🍒</div></div>
+                  <div class="slot-reel"><div id="reel2" class="slot-symbol">🍋</div></div>
+                  <div class="slot-reel"><div id="reel3" class="slot-symbol">⭐</div></div>
+                </div>
+              </div>
+              <div class="slot-commentary" id="slotCommentary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle;margin-right:6px;flex-shrink:0;"><path fill="none" d="M0 0h24v24H0z"></path><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z"></path></svg>
+                Your destiny hangs by a thread... and a lever.
+              </div>
+              <div class="payout-tray"><div id="payoutDisplay"></div></div>
+              <div class="slot-lever-container">
+                <div class="lever-label">PULL!</div>
+                <div id="slotLever" class="slot-lever" onclick="pullLever()"><div class="lever-ball"></div></div>
+              </div>
+            </div>
+          </div>
+          <div id="resultMessage" class="result-message" style="text-align:center; margin-top: var(--spacing-md);"></div>
+        </div>
+      </div>
+
+      <div id="progressArea" style="display: none;">
+        <div class="challenge-container" style="max-width: 750px; margin: 1rem auto;">
+          <div class="challenge-card-page">
+            <h3>Loading Next Challenge...</h3>
+            <div class="progress-container" style="margin: var(--spacing-xl) 0;">
+              <div class="progress-bar" style="background: rgba(255,255,255,0.1); height: 60px; border-radius: 30px; overflow: visible; position: relative; min-width: 100%;">
+                <div id="progressFill" style="background: linear-gradient(90deg, #4da6ff, #60a5fa); height: 100%; width: 0%; transition: none; border-radius: 30px; position: relative;"></div>
+                <span id="progressText" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 800; font-size: 1.8rem; z-index: 10;">0%</span>
+              </div>
+              <p id="progressLabel" style="text-align: center; margin-top: var(--spacing-lg); color: rgba(255,255,255,0.7); font-size: 1.3rem; min-height: 80px; line-height: 1.6;">
+                This is your life now. Waiting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </main>
+
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
+  <script src="assets/js/stats-tracker.js"></script>
+  <script src="assets/js/progress-tracker.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+  <script src="assets/js/shader-background.js"></script>
+  <script src="assets/js/scroll-animate.js"></script>
+  <script src="assets/js/popup-system.js"></script>
+<script src="assets/js/jackpot-nope.js"></script>
+<script>
+document.querySelectorAll(".info-3d-card").forEach(function(card){
+  var inner=card.querySelector(".icard");
+  card.addEventListener("mousemove",function(e){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width;
+    var y=(e.clientY-r.top)/r.height;
+    var rx=(y-0.5)*-14;
+    var ry=(x-0.5)*14;
+    inner.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+  });
+  card.addEventListener("mouseleave",function(){
+    inner.style.transform="rotateX(0) rotateY(0)";
+  });
+});
+</script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script>(function(){var t=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?"Come back :(":t;});})();</script>
+</body>
+</html>

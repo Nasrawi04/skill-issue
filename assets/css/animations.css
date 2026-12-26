@@ -1,0 +1,403 @@
+/* ==========================================
+   ENHANCED ANIMATIONS & EFFECTS
+   Better visual feedback for games
+   ========================================== */
+
+/* Card dealing animation */
+@keyframes cardDeal {
+  0% {
+    transform: translateY(-100px) rotateY(180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(0) rotateY(90deg);
+  }
+  100% {
+    transform: translateY(0) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.card {
+  animation: cardDeal 0.5s ease-out;
+}
+
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(4) { animation-delay: 0.3s; }
+.card:nth-child(5) { animation-delay: 0.4s; }
+
+/* Horse racing enhanced animation */
+.horse-icon {
+  animation: horseGallop 0.3s ease-in-out infinite;
+}
+
+@keyframes horseGallop {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-55%) scale(1.05);
+  }
+}
+
+.horse-lane {
+  transition: all 0.3s ease;
+}
+
+.horse-lane:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(5px);
+}
+
+/* Dice roll enhanced animation */
+@keyframes diceRollEnhanced {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-25deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(25deg) scale(0.9);
+  }
+  75% {
+    transform: rotate(-15deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.dice.rolling {
+  animation: diceRollEnhanced 0.6s ease-in-out 3;
+}
+
+/* Dice hover effect */
+.dice-wrapper:hover .dice {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Wheel spin glow effect */
+.wheel {
+  position: relative;
+}
+
+.wheel::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77, 166, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.wheel.spinning::after {
+  opacity: 1;
+  animation: wheelGlow 1s ease-in-out infinite;
+}
+
+@keyframes wheelGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Button press effect */
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.horse-btn:active {
+  transform: translateY(2px);
+}
+
+/* Roulette option enhanced hover */
+.roulette-option {
+  position: relative;
+  overflow: hidden;
+}
+
+.roulette-option::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.roulette-option:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Victory confetti enhanced */
+@keyframes confettiSpin {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  animation: confettiSpin 3s linear infinite;
+  border-radius: 50%;
+}
+
+/* Loading bar pulse */
+.progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Result message entrance */
+.result-display {
+  animation: resultPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes resultPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Flip card glitch effect on hover */
+.challenge-flip-card:hover .flip-card-front img {
+  animation: imageGlitch 0.3s ease;
+}
+
+@keyframes imageGlitch {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Input focus glow */
+.form-input:focus {
+  animation: inputGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes inputGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(77, 166, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(77, 166, 255, 0.6);
+  }
+}
+
+/* Password step transition */
+.progress-dots {
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Smooth page transitions */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  animation: pageEnter 0.5s ease;
+}
+
+/* Trophy rotation enhanced */
+.trophy {
+  animation: trophyFloat 3s ease-in-out infinite, trophySpin 8s linear infinite;
+}
+
+@keyframes trophyFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes trophySpin {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Stats card entrance stagger */
+.stat-card-final {
+  animation: slideInUp 0.6s ease backwards;
+}
+
+.stat-card-final:nth-child(1) { animation-delay: 0.1s; }
+.stat-card-final:nth-child(2) { animation-delay: 0.2s; }
+.stat-card-final:nth-child(3) { animation-delay: 0.3s; }
+.stat-card-final:nth-child(4) { animation-delay: 0.4s; }
+.stat-card-final:nth-child(5) { animation-delay: 0.5s; }
+.stat-card-final:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Winner Lane Glow Animations */
+@keyframes pulse-red {
+  0%, 100% { 
+    background: rgba(239, 68, 68, 0.3) !important;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6), inset 0 0 20px rgba(239, 68, 68, 0.4) !important;
+    border-color: rgba(239, 68, 68, 0.8) !important;
+  }
+  50% { 
+    background: rgba(239, 68, 68, 0.5) !important;
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.9), inset 0 0 30px rgba(239, 68, 68, 0.6) !important;
+    border-color: rgba(239, 68, 68, 1) !important;
+  }
+}
+
+@keyframes pulse-blue {
+  0%, 100% { 
+    background: rgba(59, 130, 246, 0.3) !important;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), inset 0 0 20px rgba(59, 130, 246, 0.4) !important;
+    border-color: rgba(59, 130, 246, 0.8) !important;
+  }
+  50% { 
+    background: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.9), inset 0 0 30px rgba(59, 130, 246, 0.6) !important;
+    border-color: rgba(59, 130, 246, 1) !important;
+  }
+}
+
+@keyframes pulse-yellow {
+  0%, 100% { 
+    background: rgba(251, 191, 36, 0.3) !important;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.6), inset 0 0 20px rgba(251, 191, 36, 0.4) !important;
+    border-color: rgba(251, 191, 36, 0.8) !important;
+  }
+  50% { 
+    background: rgba(251, 191, 36, 0.5) !important;
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.9), inset 0 0 30px rgba(251, 191, 36, 0.6) !important;
+    border-color: rgba(251, 191, 36, 1) !important;
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% { 
+    background: rgba(34, 197, 94, 0.3) !important;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), inset 0 0 20px rgba(34, 197, 94, 0.4) !important;
+    border-color: rgba(34, 197, 94, 0.8) !important;
+  }
+  50% { 
+    background: rgba(34, 197, 94, 0.5) !important;
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.9), inset 0 0 30px rgba(34, 197, 94, 0.6) !important;
+    border-color: rgba(34, 197, 94, 1) !important;
+  }
+}
+
+@keyframes pulse-purple {
+  0%, 100% { 
+    background: rgba(168, 85, 247, 0.3) !important;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), inset 0 0 20px rgba(168, 85, 247, 0.4) !important;
+    border-color: rgba(168, 85, 247, 0.8) !important;
+  }
+  50% { 
+    background: rgba(168, 85, 247, 0.5) !important;
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.9), inset 0 0 30px rgba(168, 85, 247, 0.6) !important;
+    border-color: rgba(168, 85, 247, 1) !important;
+  }
+}
+
+.winner-glow-red {
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+.winner-glow-blue {
+  animation: pulse-blue 1.5s ease-in-out infinite;
+}
+
+.winner-glow-yellow {
+  animation: pulse-yellow 1.5s ease-in-out infinite;
+}
+
+.winner-glow-green {
+  animation: pulse-green 1.5s ease-in-out infinite;
+}
+
+.winner-glow-purple {
+  animation: pulse-purple 1.5s ease-in-out infinite;
+}

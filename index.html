@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Skill Issue: The Game</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="assets/css/style.css">
+ <link rel="stylesheet" href="assets/css/pages.css">
+ <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+ <!-- PROFESSIONAL HEADER -->
+ <header class="site-header">
+ <div class="header-content">
+ <div class="logo-section">
+ <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+ <div class="logo-text">
+ <span class="logo-title">Skill Issue: The Game</span>
+ <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+ </div>
+ </div>
+ 
+ <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+ <nav class="main-nav">
+ <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+ <ul>
+ <li><a href="index.html" class="active">Home</a></li>
+ <li><a href="rules.html">Rules</a></li>
+ 
+ <li><a href="leaderboard.html">Leaderboard</a></li>
+ <li><a href="contact.html">Contact</a></li>
+ </ul>
+ </nav>
+ </div>
+ </header>
+ 
+ 
+ <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+ <main>
+ <div class="hero-section">
+ <h2 style="font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 0.3rem; letter-spacing: -1px;">
+ Think You Can Survive This?
+ </h2>
+ <p class="hero-sub">Nine challenges. Zero mercy.</p>
+
+ <div class="hero-divider"></div>
+
+ <p class="hero-description">
+ Welcome to <strong>Skill Issue: The Game</strong>.<br>
+ Nine nightmares stand between you and victory.<br>
+ Some test your brain. Some test your luck.<br>
+ All of them exist to watch you break.
+ </p>
+
+ <div class="hero-divider"></div>
+
+ <p class="hero-description" style="font-size: 0.9rem;">
+ First-attempt success rate across all nine:<br>
+ <strong style="font-size: 1.3rem; color: #ffffff; letter-spacing: 1px;">0.00000000397%</strong><br>
+ <span style="color: rgba(255,255,255,0.55); font-size: 0.85rem;">That's roughly 1 in 25 billion. Most players just quit.</span>
+ </p>
+
+ <div class="hero-divider"></div>
+
+ <div class="hero-footer-text">
+ <p class="hero-label">HEADS UP</p>
+ <p class="hero-description" style="margin-bottom: 0.3rem;">This isn't a game. It's a slow, deliberate personality test designed to make you quietly hate yourself in new and creative ways.</p>
+ <p class="hero-description" style="margin-bottom: 0;">Expect pain, endless resets, and the sudden urge to throw your device across the room.</p>
+ <p class="hero-closer">Still feeling brave?</p>
+ </div>
+ </div>
+
+ <div class="challenges-section">
+ <h2 style="text-align: center; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--spacing-md);">
+ Your Nine Humiliations
+ </h2>
+ <p class="section-intro">
+ Hover over each card if you dare. Read them slowly. Then accept the fact that most of these were built to make you feel inadequate.
+ </p>
+
+ <div class="challenges-grid">
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-password.png" alt="The Password That Wasn't">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>The Password That Wasn't</h3>
+ <p><strong>Type:</strong> Input Challenge</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Type exactly what it says. No creativity. No shortcuts. Most people fail because they think they're smarter than the prompt. They're not.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 50%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "Most players try their own thing first… then regret it."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-jackpot.png" alt="Jackpot? Ha, Nope">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Jackpot? Ha, Nope</h3>
+ <p><strong>Type:</strong> Slot Machine</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Pull the lever. Watch the reels mock you. Match three symbols to move forward. Hit the jackpot and enjoy your personal timeout.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 1.56%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "Luck is just a lever pull away… sometimes it pulls back harder."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-deck.png" alt="Deck of Disappointment">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Deck of Disappointment</h3>
+ <p><strong>Type:</strong> Card Guessing</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Pick one card out of 52. One correct guess moves you forward. One wrong guess… and everything falls apart.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;">🃏 <strong>Success Rate:</strong> 1.92%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "52 cards. 51 ways to feel wrong."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-blackjack.png" alt="21 Reasons You're Broke">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>21 Reasons You're Broke</h3>
+ <p><strong>Type:</strong> Card Game</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Classic Blackjack. You vs a dealer who clearly has a vendetta. Get close to 21 without busting. The house isn't just winning — it's enjoying your pain.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 42.22%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "You vs the dealer. The dealer usually wins… and he wants you to know it."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-horse.png" alt="Bet &amp; Nay-ver Win">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Bet &amp; Nay-ver Win</h3>
+ <p><strong>Type:</strong> Horse Race</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Five horses. One winner. Pick your favorite and watch it betray you in real time. Every horse has an equal chance… of disappointing you.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 20%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "One horse wins. The other four exist purely to let you down."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-fivecard.png" alt="Five Card Funeral">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Five Card Funeral</h3>
+ <p><strong>Type:</strong> Chain Guessing</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star danger"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Guess higher or lower. Get 5 correct in a row to pass. One wrong guess and your streak disappears instantly. Most players don't make it past four.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;">🃏 <strong>Success Rate:</strong> 4.5%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "You were at 4… tragic."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-dice.png" alt="Just Roll Again Loser">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Just Roll Again Loser</h3>
+ <p><strong>Type:</strong> Dice Game</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Roll two dice. Get doubles to pass. Sounds easy until you're on your 60th roll wondering why the universe singled you out.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 16.67%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "Two dice, one goal: doubles. That's it. That's the problem."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-flip.png" alt="Flip &amp; Flop">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>Flip &amp; Flop</h3>
+ <p><strong>Type:</strong> Coin Flip Streak</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star empty"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Call heads or tails. Get it right multiple times in a row. Sounds fair… until it isn't.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 12.5%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "It's 50/50. It won't feel like it."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="challenge-flip-card">
+ <div class="flip-card-inner">
+ <div class="flip-card-front">
+ <img src="assets/images/game-roulette.png" alt="All In. All Gone.">
+ <div class="challenge-overlay">
+ 
+ </div>
+ </div>
+ <div class="flip-card-back">
+ <h3>All In. All Gone.</h3>
+ <p><strong>Type:</strong> Roulette</p>
+ <p><strong>Difficulty:</strong> <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></p>
+ <div class="flip-desc">Red or Black. One spin decides everything. Win and you're legendary. Lose and you start over while the game quietly enjoys it.</div>
+ <div class="challenge-stat-mini">
+ <div style="margin-bottom: 8px;"> <strong>Success Rate:</strong> 48.65%</div>
+ <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); font-style: italic;"> "All or nothing… mostly nothing."</div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <div style="text-align: center; margin: var(--spacing-2xl) 0;">
+ <a href="the-name-game.html" class="btn-primary" style="font-size: 1.4rem; padding: var(--spacing-md) var(--spacing-xl); display: inline-block;">
+ BEGIN THE CHALLENGE
+ </a>
+ <p style="margin-top: var(--spacing-md); color: rgba(255,255,255,0.7); font-size: 1.1rem;">
+ Overall Success Rate: <strong style="color: #ef4444;">0.00000000397%</strong>
+ <br><span style="font-size: 0.9rem; color: rgba(255,255,255,0.65);">(That's roughly 1 in 25 billion. Good luck with that.)</span>
+ </p>
+ </div>
+
+ </main>
+
+ <footer id="game-footer">
+ <div id="footer-header">
+ <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+ </div>
+ <div id="footer-line"></div>
+ </footer>
+ <script>
+ (function(){
+ var lines=[
+ "Almost there? Almost isn't enough.",
+ "Every choice you make is wrong.",
+ "You exist. That's already tragic.",
+ "Luck doesn't notice you. It avoids you.",
+ "Try harder. You still won't succeed.",
+ "Everything you touch turns into failure.",
+ "You think you're clever? Cute, but wrong.",
+ "Keep going. Pain looks good on you.",
+ "Almost counts for nothing. Everything counts against you.",
+ "You're not unlucky. You're irrelevant.",
+ "Hope dies faster than your progress.",
+ "The universe doesn't care about your skill.",
+ "Your luck expired before the start.",
+ "Keep trying. The game finds it amusing."
+ ];
+ var el=document.getElementById("footer-line");
+ var last=-1;
+ function pick(){
+ var i;
+ do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+ last=i;
+ return lines[i];
+ }
+ function show(first){
+ if(!first) el.style.opacity=0;
+ setTimeout(function(){
+ el.textContent=pick();
+ el.style.opacity=1;
+ }, first?50:800);
+ }
+ show(true);
+ setInterval(function(){show(false);},6000);
+ })();
+ </script>
+
+ <div class="audio-control-float">
+ <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+ <label for="audioToggle" class="audio-toggle">
+ <div class="speaker">
+ <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+ <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+ <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+ </svg>
+ </div>
+ <div class="mute-speaker">
+ <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+ <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+ <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+ </svg>
+ </div>
+ </label>
+ </div>
+
+ <script src="assets/js/audio-system.js"></script>
+ <script src="assets/js/stats-system.js"></script>
+ <script src="assets/js/leaderboard.js"></script>
+ <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
+<script>
+(function(){
+ var nav = document.querySelector('.main-nav ul');
+ if(!nav) return;
+ var slider = document.createElement('div');
+ slider.className = 'nav-slider';
+ nav.appendChild(slider);
+ 
+ function moveSlider(el){
+ if(!el) return;
+ slider.style.left = el.offsetLeft + 'px';
+ slider.style.width = el.offsetWidth + 'px';
+ }
+ 
+ // Set initial position on active link
+ var active = nav.querySelector('a.active');
+ if(active){
+ var li = active.parentElement;
+ // No transition on first load
+ slider.style.transition = 'none';
+ moveSlider(li);
+ setTimeout(function(){ slider.style.transition = ''; }, 50);
+ }
+ 
+ // Hover: slide to hovered item
+ var links = nav.querySelectorAll('li');
+ links.forEach(function(li){
+ li.addEventListener('mouseenter', function(){ moveSlider(li); });
+ });
+ 
+ // Mouse leave nav: return to active
+ nav.addEventListener('mouseleave', function(){
+ var act = nav.querySelector('a.active');
+ if(act) moveSlider(act.parentElement);
+ });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script>
+(function(){
+ var t=document.title;
+ document.addEventListener("visibilitychange",function(){
+ document.title=document.hidden?"Come back :(":t;
+ });
+})();
+</script>
+</body>
+</html>
