@@ -21,13 +21,54 @@
 .info-cards p { margin: 0; font-size: 0.95rem; }
 .info-way span { font-size: 0.95rem; color: rgba(255, 255, 255, 0.75); overflow-wrap: anywhere; }
 .info-way em { margin-top: auto; padding-top: 0.5rem; font-style: normal; font-weight: 600; color: #f3dd9a; }
-.rage-form { display: grid; gap: 0.6rem; padding: 1.5rem; border-radius: 20px; border: 2px solid var(--gold); background: var(--felt); box-shadow: 0 0 0 8px var(--wood); }
-.rage-form label { margin-top: 0.6rem; font: 700 1.05rem var(--font-heading); }
-.rage-form :is(select, textarea) { width: 100%; padding: 0.8rem 1rem; font-size: 1rem; color: #fff; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 10px; }
+
+/* Complaint form: the face, the slider and its colours all follow --rage (0 to 1, set by contact.js) */
+.info-page h2:has(+ .rage-form) { margin-bottom: 1.5rem; }
+.rage-form { --rage: 0.6; display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; border-radius: 20px; border: 2px solid var(--gold); background: var(--felt); box-shadow: 0 0 0 10px var(--wood); }
+.rage-meter, .rage-fields { display: flex; flex-direction: column; padding: 2rem; }
+.rage-meter { justify-content: center; text-align: center; border-right: 1px solid rgba(201, 168, 76, 0.35); }
+.rage-form label { font: 700 1.1rem var(--font-heading); }
+
+.rage-face { width: min(100%, 210px); margin: 0 auto 1rem; overflow: visible; }
+.rage-skin { fill: color-mix(in srgb, #f2c767, #e5312b calc(var(--rage) * 100%)); }
+.rage-brow { transform-box: fill-box; transform-origin: center; transform: translateY(calc(var(--rage) * 7px - 5px)) rotate(calc(var(--rage) * 34deg - 8deg)); }
+.rage-brow.right { transform: translateY(calc(var(--rage) * 7px - 5px)) rotate(calc(8deg - var(--rage) * 34deg)); }
+.rage-steam { opacity: 0; transition: opacity 0.2s; }
+.rage-form[data-level="4"] .rage-steam { opacity: 0.55; }
+.rage-form[data-level="5"] .rage-steam { opacity: 0.95; }
+.rage-form[data-level="5"] .rage-face { animation: rageShake 0.16s linear infinite; }
+@keyframes rageShake { 0%, 100% { transform: translate(-2px, 1px) rotate(-1deg); } 50% { transform: translate(2px, -1px) rotate(1deg); } }
+
+.rage-form output { display: grid; place-items: center; min-height: 3.4em; font: 700 1.15rem/1.4 var(--font-heading); color: #f3dd9a; }
+.rage-form input {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 0; background: none; cursor: grab;
+  --chip: 40px;
+  --track: linear-gradient(90deg, transparent calc(var(--chip) / 2 + var(--rage) * (100% - var(--chip))), #04160e 0), linear-gradient(90deg, #3fae6a, #f0c14b 50%, #e5312b);
+  --chip-face: radial-gradient(circle, #fff 0 28%, #c8202f 30% 52%, transparent 53%), repeating-conic-gradient(from -15deg, #fff 0 30deg, #c8202f 0 60deg);
+}
+.rage-form input:active { cursor: grabbing; }
+.rage-form input::-webkit-slider-runnable-track { height: 16px; border-radius: 8px; background: var(--track); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.rage-form input::-moz-range-track { height: 16px; border-radius: 8px; background: var(--track); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+/* The handle is a poker chip */
+.rage-form input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--chip); height: var(--chip); margin-top: -12px; border: 2px solid #fff; border-radius: 50%; background: var(--chip-face); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+.rage-form input::-moz-range-thumb { box-sizing: border-box; width: var(--chip); height: var(--chip); border: 2px solid #fff; border-radius: 50%; background: var(--chip-face); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+.rage-ends { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
+
+.rage-form :is(select, textarea) { width: 100%; margin: 0.6rem 0 1.4rem; padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.5; color: #fff; background-color: rgba(3, 18, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; }
+.rage-form select { -webkit-appearance: none; appearance: none; padding-right: 3rem; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3dd9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 20px; }
+.rage-form textarea { flex: 1; min-height: 150px; resize: vertical; }
+.rage-form :is(select, textarea):hover { border-color: var(--gold); }
 .rage-form option { color: #111; }
 .rage-form ::placeholder { color: rgba(255, 255, 255, 0.65); }
-.rage-form input { width: 100%; accent-color: #ef4444; }
-.rage-form output { min-height: 1.5em; font-weight: 600; color: #f3dd9a; }
-.rage-form :is(select, textarea, input):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.rage-form .btn-primary { margin-top: 0.75rem; }
-.rage-form .rage-note { margin: 0; font-size: 0.9rem; }
+.rage-form :is(select, textarea, input, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* !important because the shared button style forces a clear background */
+.rage-form .btn-primary { --btn-accent: #f3dd9a; width: 100%; min-height: 54px; color: #231703; background: #f3dd9a !important; border-radius: 10px; }
+.rage-form .btn-primary:hover { --btn-accent: #fff; background: #fff !important; }
+.rage-form .rage-note { margin: 0.9rem 0 0; font-size: 0.9rem; line-height: 1.55; }
+
+@media (max-width: 860px) {
+  .rage-form { grid-template-columns: 1fr; }
+  .rage-meter { border-right: 0; border-bottom: 1px solid rgba(201, 168, 76, 0.35); }
+  .rage-meter, .rage-fields { padding: 1.5rem 1.1rem; }
+  .rage-face { width: 150px; }
+}

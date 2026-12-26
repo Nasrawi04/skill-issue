@@ -67,7 +67,7 @@ button, input, select, textarea { font-family: inherit; }
 .challenge-card-page:has(.deck-card),
 .challenge-card-page:has(.fcf-card),
 .challenge-card-page:has(.coin-wrapper) { margin: 12px; }
-.rage-form { margin-inline: 10px; }
+.rage-form { margin: 10px; }
 .win-verdict { margin-inline: 12px; }
 /* Sits outside <main>, so it leaves the same side gaps itself */
 .prog-tracker { width: min(100% - 48px, var(--page-width)); }

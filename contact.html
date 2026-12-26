@@ -60,29 +60,43 @@
     <section>
       <h2>File an official complaint</h2>
       <form class="rage-form" id="rageForm">
-        <label for="rageGame">Who hurt you?</label>
-        <select id="rageGame">
-          <option>The Password That Wasn't</option>
-          <option>Jackpot? Ha, Nope</option>
-          <option>Deck of Disappointment</option>
-          <option>21 Reasons You're Broke</option>
-          <option>Bet &amp; Nay-ver Win</option>
-          <option>Five Card Funeral</option>
-          <option>Just Roll Again Loser</option>
-          <option>Flip &amp; Flop</option>
-          <option>All In. All Gone.</option>
-          <option>The dealer, personally</option>
-        </select>
+        <div class="rage-meter">
+          <svg class="rage-face" viewBox="0 0 160 140" aria-hidden="true">
+            <g class="rage-steam" fill="#fff">
+              <circle cx="18" cy="62" r="9"/><circle cx="7" cy="50" r="6"/><circle cx="142" cy="62" r="9"/><circle cx="153" cy="50" r="6"/>
+            </g>
+            <circle class="rage-skin" cx="80" cy="74" r="52"/>
+            <g fill="#1b0d08"><circle cx="61" cy="70" r="6"/><circle cx="99" cy="70" r="6"/></g>
+            <g stroke="#1b0d08" stroke-width="6" stroke-linecap="round"><path class="rage-brow" d="M48 54h24"/><path class="rage-brow right" d="M88 54h24"/></g>
+            <path id="rageMouth" fill="none" stroke="#1b0d08" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <label for="rageLevel">How much do you hate me right now?</label>
+          <output id="rageText" for="rageLevel"></output>
+          <input type="range" id="rageLevel" min="0" max="100" value="60">
+          <div class="rage-ends" aria-hidden="true"><span>I'm fine</span><span>Flipping tables</span></div>
+        </div>
 
-        <label for="rageLevel">How much do you hate me right now?</label>
-        <input type="range" id="rageLevel" min="0" max="5" value="3">
-        <output id="rageText" for="rageLevel"></output>
+        <div class="rage-fields">
+          <label for="rageGame">Who hurt you?</label>
+          <select id="rageGame">
+            <option>The Password That Wasn't</option>
+            <option>Jackpot? Ha, Nope</option>
+            <option>Deck of Disappointment</option>
+            <option>21 Reasons You're Broke</option>
+            <option>Bet &amp; Nay-ver Win</option>
+            <option>Five Card Funeral</option>
+            <option>Just Roll Again Loser</option>
+            <option>Flip &amp; Flop</option>
+            <option>All In. All Gone.</option>
+            <option>The dealer, personally</option>
+          </select>
 
-        <label for="rageMessage">Let it all out</label>
-        <textarea id="rageMessage" rows="5" maxlength="1000" placeholder="Dear Mohammad, how dare you."></textarea>
+          <label for="rageMessage">Let it all out</label>
+          <textarea id="rageMessage" rows="6" maxlength="1000" placeholder="Dear Mohammad, how dare you."></textarea>
 
-        <button class="btn-primary" type="submit">Send my rage</button>
-        <p class="rage-note">This opens your email app with the complaint already written. You still have to press send, which gives you one last chance to calm down.</p>
+          <button class="btn-primary" type="submit" id="rageSend">Send my rage</button>
+          <p class="rage-note">This opens your email app with the complaint already written. You still have to press send, which gives you one last chance to calm down.</p>
+        </div>
       </form>
     </section>
 
