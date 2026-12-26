@@ -39,7 +39,7 @@ And if you somehow finish, you get this to download, with your own name and scor
 - **The dealer.** After every loss he talks for five seconds. There is no close button and Escape does nothing.
 - **Give up?** Every 5th loss on a challenge, he asks if you want to stop, quoting your real number of failures.
 - **Victory page.** Your name lands letter by letter on slot reels. The dealer praises you if you made the top 10 and asks if it really mattered if you didn't. You can download a Certificate of Questionable Achievement.
-- **Dare a friend.** Winners, and anyone on their 5th loss, can send their score with one button. Phones open the share menu, computers copy the message.
+- **Dare a friend.** Winners, and anyone on their 5th loss, can send a ready-made insult with their score and the link. The dealer writes it, and he has more than one.
 - **Wrong links.** The 404 page is the dealer, and he blames your typing.
 - **Hall of Legends.** The top 10, ranked by fewest attempts and then by fastest time.
 
@@ -55,9 +55,9 @@ The rules pages inside the game never mention any of this. **If you want to play
 <br>
 
 - **Winning on the slots is a trap.** The odds shown on the page are not the real ones, and the prize is a waiting screen that says **1 HOUR**.
-- **The hour is really 30 seconds.** The clock counts down normally while the messages get less and less sure of themselves, then it admits the joke and lets you through. Refreshing doesn't help: you go straight back to the waiting screen.
+- **The hour is really 20 seconds.** The clock counts down normally while the messages get less and less sure of themselves, then it admits the joke and lets you through. Refreshing doesn't help: you go straight back to the waiting screen.
 - **The 1 in 52 card gets one guess.** Miss it and the dealer shows you the right card, lets you through, and tells everyone on the champion page. Find it and you get the only version of that page, and of the certificate, that doesn't mock you.
-- **Losing on the slots is a trap too.** You are promised a 5 second wait. The clock has other plans, and refreshing or going back doesn't get you out of it.
+- **Losing on the slots is a trap too.** You are promised a 5 second wait. The clock has other plans, and refreshing or going back doesn't get you out of it. It takes longer than the winner's "hour", and then you get through anyway. The slots never stop anyone. They only waste your time.
 - **Roulette is the last challenge, and losing sends you back to Challenge 4.** Challenges 5 to 9 lock again. The rules only say "you will find out".
 - **Green on the roulette wheel is a free respin**, the only kind thing in the game.
 - **Everything else is honest.** The cards, dice, coin, horses and wheel are plain random numbers. It only feels personal.

@@ -90,59 +90,37 @@
     const wonSymbol = icon(sessionStorage.getItem('jackpotSymbol')) || icon('seven');
     document.getElementById('wonReels').innerHTML = `<i>${wonSymbol}</i>`.repeat(3);
 
+    // One message for each part of the wait
     const trollMessages = [
       "1 HOUR remaining?! Yeah… this might take a lifetime…",
       "We hope you didn't have any plans today…",
-      "This would be a great time to rethink your life choices…",
       "Maybe grab a coffee… or three…",
-      "Actually… maybe take a nap. This is gonna be a while…",
-      "Still here? Wow, you're really committed!",
       "You could close the tab… but we know you won't…",
       "Okay… this is starting to feel awkward…",
-      "Alright… we might've exaggerated a little…",
-      "Did you really think we'd waste an hour? Come on…"
+      "Alright… we might've exaggerated a little…"
     ];
 
-    const totalSeconds = 30;
+    const WAIT_SECONDS = 20; // how much of the "hour" really passes
+    const clock = document.getElementById('countdownClock');
+    const message = document.getElementById('trollMessage');
     const startTime = Date.now();
-    let messageIndex = 0;
 
     const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min((elapsed / (totalSeconds * 1000)) * 100, 100);
+      const elapsed = Math.min((Date.now() - startTime) / 1000, WAIT_SECONDS);
+      const left = 3600 - Math.floor(elapsed);
+      clock.textContent = left === 3600 ? '1:00:00' : `0:${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
 
-      // Update countdown clock - drops from 1:00:00 to 0:59:30
-      const fakeSecondsElapsed = Math.floor(elapsed / 1000);
-      const fakeTimeRemaining = Math.max(3570, 3600 - fakeSecondsElapsed);
-      
-      const fakeHours = Math.floor(fakeTimeRemaining / 3600);
-      const fakeMinutes = Math.floor((fakeTimeRemaining % 3600) / 60);
-      const fakeSeconds = fakeTimeRemaining % 60;
-      
-      document.getElementById('countdownClock').textContent = 
-        `${fakeHours}:${String(fakeMinutes).padStart(2, '0')}:${String(fakeSeconds).padStart(2, '0')}`;
-
-      // Update troll messages every 3 seconds (10 messages = 30 seconds total)
-      const messageInterval = 3000;
-      const currentMessageIndex = Math.min(Math.floor(elapsed / messageInterval), trollMessages.length - 1);
-      if (currentMessageIndex !== messageIndex) {
-        messageIndex = currentMessageIndex;
-        document.getElementById('trollMessage').textContent = trollMessages[messageIndex];
+      if (elapsed < WAIT_SECONDS) {
+        const text = trollMessages[Math.floor(elapsed / WAIT_SECONDS * trollMessages.length)];
+        if (message.textContent !== text) message.textContent = text;
+        return;
       }
 
-      // When complete
-      if (progress >= 100) {
-        clearInterval(interval);
-        window.PlayerStats.finishJackpotWait();
-        
-        document.getElementById('countdownClock').textContent = '0:59:30';
-        document.getElementById('trollMessage').innerHTML = 
-          `<b>${icon('devil')} HAHA GOTCHA!</b>We were never going to make you wait a full hour... But you believed it for a second, didn't you? Priceless.`;
-        
-        setTimeout(() => {
-          window.location.href = 'deck-of-disappointment.html';
-        }, 5000);
-      }
+      clearInterval(interval);
+      window.PlayerStats.finishJackpotWait();
+      message.innerHTML =
+        `<b>${icon('devil')} HAHA GOTCHA!</b>We were never going to make you wait a full hour... But you believed it for a second, didn't you? Priceless.`;
+      setTimeout(() => { window.location.href = 'deck-of-disappointment.html'; }, 5000);
     }, 100);
   </script>
 

@@ -68,17 +68,23 @@
     </div>
   </main>
 
+  <script src="assets/js/stats-system.js"></script>
   <script>
-    // They were promised 5 seconds. The clock breaks twice, so it is really 20.
+    // They were promised 5 seconds. The clock keeps breaking, so it is really 45.
+    // Then they get through anyway: the wait is the whole punishment.
     const pick = list => list[Math.floor(Math.random() * list.length)];
     const STEPS = [
       // for: how long the step lasts, from: what the clock counts down from, bar: progress start and end
       { for: 5, from: 5, bar: [0, 97], say: 'Just 5 seconds. Easy.' },
-      { for: 1.5, glitch: true, say: pick(['Oh no. Wait.', 'Hang on. That was too fast.', 'Uh oh. Who touched the clock?']) },
-      { for: 5, from: 7, bar: [40, 90], say: pick(['Sorry, we have to wait longer. The machine miscounted.', 'We found some extra seconds. They are yours now.', 'You looked too happy, so we added more.']) },
-      { for: 1.5, glitch: true, say: pick(['Oh, come on. Again?!', 'It is doing it again.', 'Please stop looking at it. You make it nervous.']) },
-      { for: 6, from: 6, bar: [15, 100], say: pick(['Okay. This time for real. Probably.', 'Last one. The dealer pinky promised.', 'Nearly there. We have said that before.']) },
-      { for: 1, from: 0, bar: [100, 100], say: 'Fine. Go lose again.' }
+      { for: 3, glitch: true, say: pick(['Oh no. Wait.', 'Hang on. That was too fast.', 'Uh oh. Who touched the clock?']) },
+      { for: 6, from: 8, bar: [40, 90], say: pick(['Sorry, we have to wait longer. The machine miscounted.', 'We found some extra seconds. They are yours now.', 'You looked too happy, so we added more.']) },
+      { for: 3, glitch: true, say: pick(['Oh, come on. Again?!', 'It is doing it again.', 'Please stop looking at it. You make it nervous.']) },
+      { for: 7, from: 3601, bar: [3, 0], say: 'One hour and one second. Winners only have to wait one hour.' },
+      { for: 4, glitch: true, say: pick(['Even the clock thinks that was too mean.', 'It is embarrassed for you. Give it a moment.', 'We are hitting it with a shoe. Please hold.']) },
+      { for: 7, from: 3, up: true, bar: [80, 10], say: pick(['Is it going up? Oh. It is going up.', 'Good news, it works again. Bad news, it is counting the wrong way.']) },
+      { for: 3, glitch: true, say: pick(['Nobody panic. Except you.', 'We have called a guy. He is laughing.', 'This has never happened before. Today.']) },
+      { for: 5, from: 5, bar: [15, 100], say: pick(['Okay. This time for real. Probably.', 'Last one. The dealer pinky promised.', 'Nearly there. We have said that before.']) },
+      { for: 2, from: 0, bar: [100, 100], say: 'Fine. You lost, but we are sick of you. Go on, next game.' }
     ];
 
     const clock = document.getElementById('countdown');
@@ -98,8 +104,8 @@
 
       if (index === STEPS.length) {
         clearInterval(timer);
-        sessionStorage.removeItem('slotWait');
-        window.location.replace('jackpot-nope.html');
+        window.PlayerStats.finishJackpotWait();
+        window.location.replace('deck-of-disappointment.html');
         return;
       }
 
@@ -114,7 +120,8 @@
         clock.textContent = [randomPair(), randomPair(), randomPair()].join(':');
         bar.style.width = Math.random() * 100 + '%';
       } else {
-        clock.textContent = '00:00:' + twoDigits(Math.max(0, Math.ceil(step.from - elapsed)));
+        const left = step.up ? step.from + Math.floor(elapsed) : Math.max(0, Math.ceil(step.from - elapsed));
+        clock.textContent = [left / 3600, left / 60 % 60, left % 60].map(n => twoDigits(Math.floor(n))).join(':');
         bar.style.width = step.bar[0] + (step.bar[1] - step.bar[0]) * elapsed / step.for + '%';
       }
     }

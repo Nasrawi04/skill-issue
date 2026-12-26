@@ -1,10 +1,5 @@
 // Jackpot? Ha, Nope — Slot Machine
 
-// Leaving or pressing Back doesn't get anyone out of the wait after a loss
-window.addEventListener('pageshow', () => {
-  if (sessionStorage.getItem('slotWait')) window.location.replace('normal-loading.html');
-});
-
 document.addEventListener('DOMContentLoaded', () => {
   const userName = localStorage.getItem('userName') || 'Champion';
   document.getElementById('displayName').textContent = userName;
@@ -104,7 +99,7 @@ async function pullLever() {
     machine.classList.add('won');
     sessionStorage.setItem('jackpotSymbol', finalSymbols[0]); // shown on the waiting screen
   } else {
-    sessionStorage.setItem('slotWait', '1');
+    window.PlayerStats.loseJackpot(); // leaving or refreshing doesn't get them out of the wait
   }
 
   setTimeout(() => {

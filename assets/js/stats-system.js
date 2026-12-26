@@ -48,7 +48,7 @@
   // The one game page this run may be on right now
   function pageFor(run) {
     if (run.completionTime || unlockedIn(run) === CHALLENGES.length) return 'victory.html';
-    if (run.jackpotWait) return 'jackpot-loading.html';
+    if (run.jackpotWait) return run.jackpotWait === 'lost' ? 'normal-loading.html' : 'jackpot-loading.html';
     return CHALLENGES[unlockedIn(run)].page;
   }
 
@@ -143,6 +143,14 @@
       saveRun(run);
     },
 
+    // Losing on the slots doesn't stop anyone either. It only costs them a longer wait.
+    loseJackpot() {
+      const run = loadRun();
+      if (!run || run.completionTime) return;
+      run.jackpotWait = 'lost';
+      saveRun(run);
+    },
+
     // The 1 in 52 card gets one guess. Missing it still opens the next challenge,
     // but the champion page will bring it up.
     missCard() {
@@ -158,7 +166,7 @@
       return Boolean(run && run.missedCard);
     },
 
-    // The "1 hour" wait is over, so Challenge 3 opens
+    // Either wait after the slots is over, so Challenge 3 opens
     finishJackpotWait() {
       const run = loadRun();
       if (!run || !run.jackpotWait) return;
@@ -217,7 +225,7 @@
   function guardPage() {
     const page = currentPage();
     const index = CHALLENGES.findIndex(c => c.page === page);
-    if (index === -1 && page !== 'victory.html' && page !== 'jackpot-loading.html') return;
+    if (index === -1 && page !== 'victory.html' && !page.endsWith('-loading.html')) return;
 
     const run = loadRun();
     if (!run) {

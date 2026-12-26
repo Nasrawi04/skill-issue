@@ -137,7 +137,7 @@ begin
   if p_unlocked = v_run.unlocked + 1 and p_unlocked <= 9 then
     -- One challenge at a time, and beating it takes at least one try
     if p_attempts <= v_run.step_attempts then return false; end if;
-    -- The slot machine is followed by a 30 second wait
+    -- The slot machine is followed by a wait of at least 20 seconds
     if p_unlocked = 2 and now() - v_run.step_at < interval '25 seconds' then return false; end if;
   elsif p_unlocked = 3 and v_run.unlocked > 3 then
     null; -- lost at roulette, back to blackjack

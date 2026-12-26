@@ -3,7 +3,7 @@
 //                every 5th loss he also asks if they want to give up
 // showWinPopup() a normal popup: read it, then continue or quit
 //                (blackjack passes true, because there they beat the dealer himself)
-// shareRun()     the "dare a friend" buttons, here and on the victory page
+// showDare()     a ready-made message to send a friend, here and on the victory page
 // Styles: polish.css
 
 // ── THE DEALER ────────────────────────────────────────────────────────
@@ -168,55 +168,99 @@ function showGiveUpPopup(losses, dismissFn) {
     'You have failed ' + losses + ' times. ' + GIVE_UP_LINES[(losses / 5 - 1) % GIVE_UP_LINES.length],
     { label: 'Keep suffering', action: dismissFn },
     { label: 'I quit. Like a loser.', action: goTo('index.html') });
-  // Sharing leaves the popup open: they still have to pick one of the two
-  var share = document.createElement('button');
-  share.type = 'button';
-  share.className = 'dealer-no';
-  share.textContent = 'Dare a friend to do better';
-  share.addEventListener('click', function() { shareRun(share, losses); });
-  document.querySelector('.dealer-dialog .dealer-actions').appendChild(share);
+  // Daring a friend leaves this popup open: they still have to pick one of the two
+  var dare = document.createElement('button');
+  dare.type = 'button';
+  dare.className = 'dealer-no';
+  dare.textContent = 'Dare a friend to do better';
+  dare.addEventListener('click', function() { showDare(losses); });
+  document.querySelector('.dealer-dialog .dealer-actions').appendChild(dare);
 }
 
-// ── SHARE A RUN ───────────────────────────────────────────────────────
-// Phones get their own share menu. Everywhere else the message is copied.
+// ── DARE A FRIEND ─────────────────────────────────────────────────────
+// A ready-made message with the link in it, to copy or (on phones) send straight away
 var GAME_LINK = 'https://nasrawi04.github.io/skill-issue/';
 
-function shareText(losses) {
+function dareMessages(losses) {
   var stats = window.PlayerStats;
   if (losses) {
     var page = window.location.pathname.split('/').pop();
-    var challenge = stats.CHALLENGES.find(function(c) { return c.page === page; });
-    return 'I have failed "' + challenge.name + '" ' + losses + ' times in Skill Issue. Please do better than me. It will not be hard.';
+    var game = '"' + stats.CHALLENGES.find(function(c) { return c.page === page; }).name + '"';
+    return [
+      'I have lost ' + game + ' ' + losses + ' times and a cartoon dealer is laughing at me. Please go and lose too, so I feel better.',
+      'There is a game called Skill Issue. I am ' + losses + ' losses deep into ' + game + '. I bet you do worse.',
+      'I need someone worse than me at ' + game + '. I have lost ' + losses + ' times and I thought of you immediately.'
+    ];
   }
   var seconds = stats.getTimePlayed();
   var time = [[Math.floor(seconds / 3600), 'h'], [Math.floor(seconds / 60) % 60, 'm'], [seconds % 60, 's']]
     .filter(function(part) { return part[0]; })
     .map(function(part) { return part.join(''); }).join(' ');
-  var score = stats.getTotalAttempts() + ' attempts, ' + time + '. ';
-  return stats.didMissCard()
-    ? 'I survived Skill Issue: ' + score + 'The game is still making fun of me. Beat my run.'
-    : 'I beat Skill Issue and guessed the 1 in 52 card: ' + score + 'You will not beat my run.';
+  var score = stats.getTotalAttempts() + ' attempts and ' + time;
+  if (!stats.didMissCard()) return [
+    'I beat Skill Issue in ' + score + ', and I guessed the 1 in 52 card. You will not. But please try, I want to watch.',
+    'Nine games, ' + score + ', and I found one card out of 52. Your turn. Bring tissues.',
+    'The dealer said something nice to me. That takes ' + score + '. He is going to hate you.'
+  ];
+  return [
+    'I survived Skill Issue in ' + score + '. You would cry by game two. Prove me wrong.',
+    'It took me ' + score + ' to finish this game and it still made fun of me. Your turn to suffer.',
+    'I bet you cannot beat ' + score + '. Actually, I bet you quit before the horse race.'
+  ];
 }
 
-async function shareRun(button, losses) {
-  var text = shareText(losses);
-  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+function showDare(losses) {
+  var messages = dareMessages(losses);
+  var turn = 0;
+  var dialog = openPopup(`
+    <h2 class="dealer-title">Make it their problem</h2>
+    <p class="dealer-message">I wrote the message for you. You have done enough damage today.</p>
+    <blockquote class="dare-note"><p></p><span></span></blockquote>
+    <p class="sr-only" role="status"></p>
+    <div class="dealer-actions">
+      <button type="button" class="dealer-yes" data-do="send">Send it</button>
+      <button type="button" class="dealer-yes" data-do="copy">Copy message and link</button>
+      <button type="button" class="dealer-no" data-do="next">Write another one</button>
+      <button type="button" class="dealer-no" data-do="close">Never mind</button>
+    </div>`);
+  var note = dialog.querySelector('.dare-note p');
+  var status = dialog.querySelector('[role=status]');
+  var button = function(name) { return dialog.querySelector('[data-do=' + name + ']'); };
+  var fullText = function() { return note.textContent + '\n' + GAME_LINK; };
+  var resetTimer;
+
+  function showMessage() {
+    note.textContent = messages[turn++ % messages.length];
+  }
+  function say(text) {
+    button('copy').textContent = status.textContent = text;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function() { button('copy').textContent = 'Copy message and link'; }, 3000);
+  }
+
+  dialog.querySelector('.dare-note span').textContent = GAME_LINK;
+  showMessage();
+  button('next').addEventListener('click', showMessage);
+  button('close').addEventListener('click', function() { dialog.remove(); });
+  button('copy').addEventListener('click', async function() {
     try {
-      await navigator.share({ text: text, url: GAME_LINK });
-      return;
+      await navigator.clipboard.writeText(fullText());
+      say('Copied. Go ruin a friendship.');
     } catch (error) {
-      if (error.name === 'AbortError') return; // they closed the menu
+      window.getSelection().selectAllChildren(dialog.querySelector('.dare-note'));
+      say('Copying failed. Copy it by hand.');
     }
+  });
+
+  // Phones can open their own share menu, so sending comes first there
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    button('copy').className = 'dealer-no';
+    button('send').addEventListener('click', function() {
+      navigator.share({ text: fullText() }).catch(function() {}); // closing the menu is fine
+    });
+  } else {
+    button('send').remove();
   }
-  var label = button.dataset.label = button.dataset.label || button.textContent;
-  try {
-    await navigator.clipboard.writeText(text + ' ' + GAME_LINK);
-    button.textContent = 'Copied. Go ruin a friendship.';
-  } catch (error) {
-    button.textContent = 'Could not copy. Even this failed.';
-  }
-  clearTimeout(button.resetTimer);
-  button.resetTimer = setTimeout(function() { button.textContent = label; }, 3000);
 }
 
 // ── WIN POPUP ─────────────────────────────────────────────────────────

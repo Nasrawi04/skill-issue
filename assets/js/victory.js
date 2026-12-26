@@ -332,7 +332,7 @@
     });
   });
 
-  byId('shareBtn').addEventListener('click', event => shareRun(event.currentTarget));
+  byId('shareBtn').addEventListener('click', () => showDare());
 
   if (lucky) document.querySelectorAll('[data-lucky]').forEach(el => { el.textContent = el.dataset.lucky; });
   else breakClock();
