@@ -1,84 +1,49 @@
 /* ==========================================
-   LEADERBOARD SYSTEM
-   Top 10 Players
+   LEADERBOARD - top 10 runs saved in this browser
+   Fewest attempts wins; ties go to the faster time
    ========================================== */
+(function() {
+  'use strict';
 
-class Leaderboard {
-  constructor() {
-    this.leaders = this.loadLeaderboard();
+  const KEY = 'leaderboard';
+
+  function compare(a, b) {
+    return a.totalAttempts - b.totalAttempts || a.timePlayed - b.timePlayed;
   }
 
-  // Load leaderboard from localStorage
-  loadLeaderboard() {
-    const saved = localStorage.getItem('leaderboard');
-    if (saved) {
-      return JSON.parse(saved);
-    }
-    return [];
-  }
-
-  // Save leaderboard
-  saveLeaderboard() {
-    localStorage.setItem('leaderboard', JSON.stringify(this.leaders));
-  }
-
-  // Add player to leaderboard
-  addPlayer(playerData) {
-    // Check if player already exists
-    const existingIndex = this.leaders.findIndex(p => p.name === playerData.name);
-    
-    if (existingIndex >= 0) {
-      // Update if better score (faster time)
-      if (playerData.timePlayed < this.leaders[existingIndex].timePlayed) {
-        this.leaders[existingIndex] = playerData;
-      }
-    } else {
-      // Add new player
-      this.leaders.push(playerData);
-    }
-
-    // Sort by time played (ascending - faster is better)
-    this.leaders.sort((a, b) => a.timePlayed - b.timePlayed);
-
-    // Keep only top 10
-    this.leaders = this.leaders.slice(0, 10);
-
-    this.saveLeaderboard();
-  }
-
-  // Get top 10
-  getTop10() {
-    return this.leaders.slice(0, 10);
-  }
-
-  // Get player rank
-  getPlayerRank(playerName) {
-    const index = this.leaders.findIndex(p => p.name === playerName);
-    return index >= 0 ? index + 1 : null;
-  }
-
-  // Format leaderboard for display
-  formatLeaderboard() {
-    return this.leaders.map((player, index) => ({
-      rank: index + 1,
-      name: player.name,
-      attempts: player.totalAttempts,
-      successRate: player.successRate,
-      medal: this.getMedal(index + 1)
-    }));
-  }
-
-  // Get medal for rank
-  getMedal(rank) {
-    switch(rank) {
-      case 1: return '#1';
-      case 2: return '#2';
-      case 3: return '#3';
-      default: return '#' + rank;
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      return Array.isArray(saved) ? saved.sort(compare) : [];
+    } catch (error) {
+      return [];
     }
   }
-}
 
-window.GameLeaderboard = new Leaderboard();
+  window.GameLeaderboard = {
+    getTop10() {
+      return load().slice(0, 10);
+    },
 
-console.log('Leaderboard System Loaded');
+    // Keeps only each player's best run
+    addPlayer(entry) {
+      const leaders = load();
+      const previous = leaders.find(p => p.name === entry.name);
+      if (previous && compare(previous, entry) <= 0) return;
+      const others = leaders.filter(p => p.name !== entry.name);
+      localStorage.setItem(KEY, JSON.stringify(others.concat(entry).sort(compare).slice(0, 10)));
+    },
+
+    getPlayerRank(name) {
+      const index = this.getTop10().findIndex(p => p.name === name);
+      return index >= 0 ? index + 1 : null;
+    },
+
+    // Names are typed by players, so never put them in HTML unescaped
+    escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value == null ? '' : String(value);
+      return div.innerHTML;
+    }
+  };
+})();

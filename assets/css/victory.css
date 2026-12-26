@@ -1,0 +1,50 @@
+/* Victory page */
+.win-page { max-width: 900px; text-align: center; }
+.win-stage { position: relative; padding: 2rem 0 2.5rem; }
+.win-trophy { width: 120px; height: 150px; animation: trophyDrop 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+@keyframes trophyDrop { from { transform: translateY(-200px) rotate(-25deg); opacity: 0; } }
+.win-small { margin: 1.25rem 0 0.75rem; color: rgba(255, 255, 255, 0.8); }
+#winName { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.12em 0.35em; margin: 0; font-size: clamp(1.7rem, var(--name-size, 9vw), 5rem); perspective: 700px; }
+.win-word { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.08em; }
+/* Each letter lands like a slot reel */
+.win-letter {
+  min-width: 0.85em;
+  padding: 0.08em 0.12em;
+  border-radius: 0.14em;
+  color: #17181c;
+  background: linear-gradient(180deg, #a59f90, #fffdf6 30%, #fffdf6 70%, #a59f90);
+  box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(0, 0, 0, 0.5);
+  animation: reelStop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  animation-delay: calc(0.7s + var(--i) * 0.09s);
+}
+@keyframes reelStop { from { transform: rotateX(-720deg) translateY(-60px); opacity: 0; } }
+.win-beat { margin: 1.1rem 0 0; font: 700 clamp(1.2rem, 4vw, 1.8rem) var(--font-heading); }
+.win-rank { display: inline-block; margin: 1.25rem 0 0; padding: 0.5rem 1.2rem; border-radius: 999px; font: 700 1rem var(--font-heading); color: #231703; background: linear-gradient(100deg, #d9ac45, #fff1b8, #d9ac45); }
+.win-rank.unranked { color: #fff; background: #3a3d52; }
+.win-verdict { display: flex; gap: 1.5rem; align-items: center; padding: 1.5rem; text-align: left; background: var(--felt); border: 2px solid var(--gold); border-radius: 24px; box-shadow: 0 0 0 10px var(--wood); }
+.win-verdict p { margin: 0.4rem 0 0; font: 600 1.2rem/1.45 var(--font-heading); overflow-wrap: anywhere; }
+.win-panel { margin-top: 2.75rem; padding: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; background: rgba(0, 0, 0, 0.32); }
+.win-panel h2 { margin-bottom: 0.6rem; font-size: 1.5rem; }
+.win-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.25rem 0; }
+.win-stats dt { font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); }
+.win-stats dd { margin: 0.2rem 0 0; font: 700 clamp(1.3rem, 5vw, 2.2rem) var(--font-heading); }
+.win-panel summary { padding: 0.75rem; font-weight: 600; cursor: pointer; }
+.win-panel table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.win-panel :is(th, td) { padding: 0.6rem 0.4rem; text-align: right; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.win-panel :is(th, td):first-child { text-align: left; }
+#certificate { display: block; width: 100%; height: auto; margin: 1.25rem 0; border-radius: 8px; }
+.win-board { margin: 1rem 0 0; padding: 0; list-style: none; text-align: left; }
+.win-board li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 0.5rem; padding: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-variant-numeric: tabular-nums; }
+.win-board b { overflow-wrap: anywhere; }
+.win-board .you { border-radius: 10px; background: rgba(217, 172, 69, 0.25); }
+.win-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2.5rem 0 1rem; }
+/* Playing card suits fall once, then stop */
+.win-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.win-rain span { position: absolute; top: -60px; font-size: var(--size); color: #fff; animation: suitFall var(--time) linear var(--delay) both; }
+.win-rain .red { color: #e5485a; }
+@keyframes suitFall { to { transform: translateY(calc(100vh + 120px)) rotate(var(--turn)); } }
+@media (max-width: 560px) {
+  .win-verdict { flex-direction: column; gap: 0.5rem; text-align: center; margin: 0 12px; }
+  .win-panel { padding: 1.25rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .win-rain { display: none; } .win-letter, .win-trophy { animation: none; } }

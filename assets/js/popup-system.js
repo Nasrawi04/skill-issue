@@ -1,194 +1,188 @@
-// ── SHARED POPUP SYSTEM ──────────────────────────────────────────────
-// Injects popup CSS once, provides showWinPopup(), showLosePopup(), showGiveUpPopup()
+// ── POPUPS ────────────────────────────────────────────────────────────
+// handleLoss()   he talks for 5 seconds and cannot be skipped
+//                every 5th loss he also asks if they want to give up
+// showWinPopup() a normal popup: read it, then continue or quit
+//                (blackjack passes true, because there they beat the dealer himself)
+// Styles: polish.css
 
-(function() {
-  if (document.getElementById('popup-system-styles')) return;
-  var style = document.createElement('style');
-  style.id = 'popup-system-styles';
-  style.textContent = `
-    .popup-overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      animation: popupOverlayIn 0.35s ease;
-    }
-    @keyframes popupOverlayIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .popup-card {
-      width: 360px;
-      max-width: 92vw;
-      border: 4px solid #000;
-      background-color: #fff;
-      padding: 1.5rem;
-      box-shadow: 10px 10px 0 #000;
-      font-family: "Arial", sans-serif;
-      animation: popupCardIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes popupCardIn {
-      0% { transform: scale(0.8) translateY(20px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .popup-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid #000;
-      padding-bottom: 1rem;
-    }
-    .popup-icon {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #000;
-      padding: 0.5rem;
-    }
-    .popup-icon svg {
-      height: 1.5rem;
-      width: 1.5rem;
-      fill: #fff;
-    }
-    .popup-icon.win-icon { background-color: #000; }
-    .popup-icon.lose-icon { background-color: #000; }
-    .popup-icon.giveup-icon { background-color: #000; }
-    .popup-title {
-      font-weight: 900;
-      color: #000;
-      font-size: 1.5rem;
-      text-transform: uppercase;
-    }
-    .popup-message {
-      margin-top: 1rem;
-      color: #000;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      font-weight: 600;
-      border-bottom: 2px solid #000;
-      padding-bottom: 1rem;
-    }
-    .popup-result {
-      margin-top: 0.75rem;
-      color: #000;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 0.5rem;
-      border: 2px solid #000;
-    }
-    .popup-actions {
-      margin-top: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .popup-btn {
-      display: block;
-      width: 100%;
-      padding: 0.75rem;
-      text-align: center;
-      font-size: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      border: 3px solid #000;
-      background-color: #fff;
-      color: #000;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.2s ease;
-      box-shadow: 5px 5px 0 #000;
-      overflow: hidden;
-      font-family: "Arial", sans-serif;
-    }
-    .popup-btn.primary {
-      background-color: #000;
-      color: #fff;
-    }
-    .popup-btn::before {
-      content: "";
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
-      transition: all 0.5s;
-    }
-    .popup-btn:hover::before { left: 100%; }
-    .popup-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #000; }
-    .popup-btn.primary:hover { background-color: #22c55e; border-color: #22c55e; box-shadow: 7px 7px 0 #166534; }
-    .popup-btn.danger:hover { background-color: #ef4444; border-color: #ef4444; color: #fff; box-shadow: 7px 7px 0 #991b1b; }
-    .popup-btn:active { transform: translate(5px,5px); box-shadow: none; }
-  `;
-  document.head.appendChild(style);
-})();
+// ── THE DEALER ────────────────────────────────────────────────────────
+// After a loss the dealer talks for 5 seconds, and there is no way to skip him.
+// {name} is the player, {n} is how many times they have lost this challenge.
+var DEALER_SECONDS = 5;
+var DEALER_LINES = {
+  password: [
+    'I wrote the answer on the screen, {name}. On the screen.',
+    'You had one job. Reading. We teach it to children.',
+    'Interesting. You saw the words and chose different ones.',
+    'Take your time, {name}. The word is not going anywhere. Neither are you.'
+  ],
+  slots: [
+    'Three reels, three different answers. Even the machine is confused by you.',
+    'I would say you were close, {name}, but I am not allowed to lie on camera.',
+    'The machine felt that one. It is embarrassed for both of us.',
+    'You pulled the lever beautifully. Shame about everything after that.'
+  ],
+  deck: [
+    'Fifty-two cards, {name}. You found one of the fifty-one wrong ones.',
+    'I watched you think about it. That was the saddest part.',
+    'You had a feeling about that card, didn\'t you? The card did not.',
+    'Shall I shuffle? It will not help, but it passes the time.'
+  ],
+  blackjack: [
+    'Thank you for your donation, {name}. The house appreciates it.',
+    'I have seen people play this well. Not today, obviously.',
+    'You looked so confident. I nearly felt bad. Nearly.',
+    'Twenty-one is a number, {name}. Aim for it next time.'
+  ],
+  horse: [
+    'Your horse asked me not to tell you what it thinks of you.',
+    'It led for a while, {name}. I hope you enjoyed that part.',
+    'One in five, and you picked one of the four. Consistent.',
+    'The other horses are laughing. I did not know they could do that.'
+  ],
+  fivecard: [
+    'Higher or lower. Two options. And yet, here we are.',
+    'You were building something there, {name}. It is gone now.',
+    'A moment of silence for your streak.',
+    'The next card was always going to be that one. You could have asked.'
+  ],
+  dice: [
+    'Two dice, {name}. They only had to agree. They agreed on you instead.',
+    'Roll again. The dice have nowhere to be, and clearly neither do you.',
+    'Not a double. I would explain it, but we would be here all day.',
+    'I have started a tally, {name}. That makes {n}.'
+  ],
+  flip: [
+    'It is a coin, {name}. It has two sides. You missed.',
+    'Half the world would have got that right.',
+    'You hesitated. The coin noticed.',
+    'Back to zero. You must know the way by now.'
+  ],
+  roulette: [
+    'Wrong colour, {name}. Pack your things. We are going back to blackjack.',
+    'So close to the exit. Come along, my table is still warm.',
+    'You were one spin away. I want you to remember that at my blackjack table.',
+    'Everything since blackjack? Gone. I would say sorry, but I work here.'
+  ]
+};
 
-function _showPopup(iconSvg, iconClass, title, message, result, buttons) {
-  var overlay = document.createElement('div');
-  overlay.className = 'popup-overlay';
-  var btnsHtml = buttons.map(function(b) {
-    return '<button class="popup-btn ' + (b.cls||'') + '" onclick="' + b.action + '">' + b.label + '</button>';
-  }).join('');
-  var resultHtml = result ? '<div class="popup-result">' + result + '</div>' : '';
-  overlay.innerHTML = `
-    <div class="popup-card">
-      <div class="popup-header">
-        <div class="popup-icon ${iconClass}">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${iconSvg}</svg>
-        </div>
-        <div class="popup-title">${title}</div>
-      </div>
-      <div class="popup-message">${message}</div>
-      ${resultHtml}
-      <div class="popup-actions">${btnsHtml}</div>
-    </div>`;
-  document.body.appendChild(overlay);
-  return overlay;
+var DEALER_FACE = `
+  <svg class="dealer-face" viewBox="0 0 120 130" aria-hidden="true">
+    <path d="M14 130c2-24 18-33 46-33s44 9 46 33z" fill="#14151c"/>
+    <path d="M44 97l16 17 16-17-4-8H48z" fill="#f4f1ea"/>
+    <path d="M60 108l-15-8v17zM60 108l15-8v17z" fill="#c8202f"/><circle cx="60" cy="108" r="4" fill="#8f1420"/>
+    <path d="M31 48c0-20 58-20 58 0v18c0 20-13 33-29 33S31 86 31 66z" fill="#e8c4a0"/>
+    <path d="M29 44c0-34 62-34 62 0l-2 8H31z" fill="#14151c"/>
+    <path d="M18 47c22-10 62-10 84 0-2 11-20 14-42 14s-40-3-42-14z" fill="#0f7a4d" opacity=".93"/>
+    <g class="dealer-eyes" fill="#14151c"><ellipse cx="48" cy="67" rx="4" ry="4.6"/><ellipse cx="72" cy="67" rx="4" ry="4.6"/></g>
+    <path d="M44 81c5-5 11-5 16-1 5-4 11-4 16 1-5 4-11 4-16 1-5 3-11 3-16-1z" fill="#14151c"/>
+    <path class="dealer-mouth" d="M52 88c5 4 12 4 17-2" fill="none" stroke="#7c2d1b" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+
+function dealerText(template, losses) {
+  var name = localStorage.getItem('userName') || 'friend';
+  return template.replace('{name}', function() { return name; }).replace('{n}', losses);
 }
 
-var CHECK_SVG = '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>';
-var ALERT_SVG = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
-var SKULL_SVG  = '<path d="M12 2C7.03 2 3 6.03 3 11c0 2.98 1.37 5.62 3.5 7.35V21h11v-2.65C19.63 16.62 21 13.98 21 11 21 6.03 16.97 2 12 2zm-2 14h-1v-2H8v-1h1v-1H8v-1h1v-2h2v7zm1-3v-2h2v2h-2zm4 3h-1v-7h2v2h1v1h-1v1h1v1h-1v2z"/>';
+// Escape does nothing: they wait for him, or they pick a button
+function openPopup(speech, plain) {
+  var dialog = document.createElement('dialog');
+  dialog.className = 'dealer-dialog' + (plain ? ' plain' : '');
+  dialog.setAttribute('closedby', 'none');
+  dialog.setAttribute('aria-label', plain ? 'You won' : 'The Dealer');
+  dialog.innerHTML = (plain ? '<div class="win-icon">' + icon('trophy') + '</div>' : DEALER_FACE) +
+    '<div class="dealer-speech">' + (plain ? '' : '<div class="dealer-name">The Dealer</div>') + speech + '</div>';
+  dialog.addEventListener('cancel', function(e) { e.preventDefault(); });
+  document.body.appendChild(dialog);
+  dialog.showModal();
+  return dialog;
+}
+
+// After a loss: 5 seconds of the dealer, then done()
+function showDealer(text, done) {
+  var dialog = openPopup(`
+    <p class="dealer-line" aria-hidden="true"></p>
+    <p class="sr-only" role="status"></p>
+    <div class="dealer-timer"><span></span></div>
+    <div class="dealer-wait">You can leave when he is finished. <b>${DEALER_SECONDS}</b></div>`);
+  dialog.querySelector('.sr-only').textContent = text;
+  GlobalAudio.play('bad');
+
+  var line = dialog.querySelector('.dealer-line');
+  var count = dialog.querySelector('.dealer-wait b');
+  var startedAt = Date.now();
+  var timer = setInterval(function() {
+    var elapsed = (Date.now() - startedAt) / 1000;
+    line.textContent = text.slice(0, Math.ceil(elapsed * 40)); // typed out, 40 letters a second
+    dialog.classList.toggle('talking', line.textContent.length < text.length);
+    count.textContent = Math.max(1, Math.ceil(DEALER_SECONDS - elapsed));
+    if (elapsed < DEALER_SECONDS) return;
+    clearInterval(timer);
+    dialog.remove();
+    if (done) done();
+  }, 40);
+}
+
+// Every loss goes through here: the dealer talks, and every 5th loss
+// (5, 10, 15...) also asks whether they want to give up.
+function handleLoss(gameKey, after) {
+  var losses = trackAttempt(gameKey);
+  var lines = DEALER_LINES[gameKey];
+  showDealer(dealerText(lines[(losses - 1) % lines.length], losses), function() {
+    if (losses % 5 === 0) showGiveUpPopup(losses, after);
+    else if (after) after();
+  });
+}
+
+// ── GIVE UP POPUP ─────────────────────────────────────────────────────
+var GIVE_UP_LINES = [
+  'This is not a skill issue. This is a you issue. Nobody would blame you for stopping.',
+  'We have started using your name as a verb. Do you want to continue, or shall we call someone?',
+  'At this point it is not a game, it is a hobby. A sad one. Still going?',
+  'The dealer has asked for a break. From you, specifically. Want to stop?',
+  'Honestly, we are impressed. Not by the playing. By the refusing to learn.'
+];
+
+// A message that waits for one of two buttons
+function askPlayer(title, message, yes, no, plain) {
+  var dialog = openPopup(`
+    <h2 class="dealer-title"></h2>
+    <p class="dealer-message"></p>
+    <div class="dealer-actions">
+      <button type="button" class="dealer-yes">${yes.label}</button>
+      <button type="button" class="dealer-no">${no.label}</button>
+    </div>`, plain);
+  dialog.querySelector('.dealer-title').textContent = title;
+  dialog.querySelector('.dealer-message').textContent = message;
+  [[yes, '.dealer-yes'], [no, '.dealer-no']].forEach(function(pair) {
+    dialog.querySelector(pair[1]).addEventListener('click', function() {
+      dialog.remove();
+      if (pair[0].action) pair[0].action();
+    });
+  });
+}
+
+function goTo(page) {
+  return function() { window.location.href = page; };
+}
+
+function showGiveUpPopup(losses, dismissFn) {
+  GlobalAudio.play('lose');
+  askPlayer('Give up?',
+    'You have failed ' + losses + ' times. ' + GIVE_UP_LINES[(losses / 5 - 1) % GIVE_UP_LINES.length],
+    { label: 'Keep suffering', action: dismissFn },
+    { label: 'I quit. Like a loser.', action: goTo('index.html') });
+}
 
 // ── WIN POPUP ─────────────────────────────────────────────────────────
-function showWinPopup(title, message, result, nextUrl) {
-  _showPopup(CHECK_SVG, 'win-icon', title, message, result, [
-    { label: 'Continue', cls: 'primary', action: "window.location.href='" + nextUrl + "'" }
-  ]);
-}
-
-// ── LOSE POPUP ────────────────────────────────────────────────────────
-function showLosePopup(title, message, result, retryUrl, quitUrl) {
-  _showPopup(SKULL_SVG, 'lose-icon', title, message, result, [
-    { label: 'Try Again', cls: 'primary', action: "window.location.href='" + retryUrl + "'" },
-    { label: 'Quit', cls: 'danger', action: "window.location.href='" + (quitUrl||'index.html') + "'" }
-  ]);
-}
-
-// ── GIVE UP POPUP (every 5 attempts) ────────────────────────────────
-function showGiveUpPopup(dismissFn) {
-  var overlay = _showPopup(ALERT_SVG, 'giveup-icon',
-    'Give Up',
-    'You have failed 5 times. This is not a skill issue. This is a you issue. Nobody would blame you for stopping.',
-    null,
-    [
-      { label: 'I quit. Like a loser.', cls: 'danger', action: "window.location.href='index.html'" },
-      { label: 'Keep suffering', cls: '', action: '_dismissGiveUp(this)' }
-    ]
-  );
-  overlay._dismissFn = dismissFn;
-}
-
-function _dismissGiveUp(btn) {
-  var overlay = btn.closest('.popup-overlay');
-  if (overlay && overlay._dismissFn) overlay._dismissFn();
-  if (overlay) overlay.remove();
+// The win is saved before the popup opens, so quitting here never loses it
+function showWinPopup(title, message, nextUrl, fromDealer) {
+  window.PlayerStats.passChallenge();
+  GlobalAudio.play('win');
+  askPlayer(title, message,
+    { label: 'Continue', action: goTo(nextUrl) },
+    { label: 'I\'m quitting while I\'m ahead', action: goTo('index.html') },
+    !fromDealer);
 }
 
 // ── ATTEMPT TRACKER ──────────────────────────────────────────────────

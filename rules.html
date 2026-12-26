@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Issue: The Game</title>
+  <title>The Rules | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -229,6 +229,10 @@
       padding-bottom: 2rem;
     }
   </style>
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
 </head>
 <body>
   <header class="site-header">
@@ -247,6 +251,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="rules.html" class="active">Rules</a></li>
           <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -260,7 +265,7 @@
       <!-- Header -->
       <div class="rules-header">
         <div class="rules-label">Skill Issue: The Game</div>
-        <h2 class="rules-title">The Rules</h2>
+        <h1 class="rules-title">The Rules</h1>
         <p class="rules-subtitle">Nine carefully designed nightmares stand between you and victory. Each one exists to test your luck, your patience, and how quickly your confidence falls apart.<br><br>Only the extremely lucky — or the extremely delusional — make it to the end.</p>
       </div>
 
@@ -268,10 +273,9 @@
 
       <!-- How It Works -->
       <div class="rules-how">
-        <p>You must complete <strong>all 9 challenges in strict sequence</strong>.<br>No skipping. No shortcuts. No mercy.</p>
+        <p>You must complete <strong>all 9 challenges in strict sequence</strong>.<br>No skipping ahead. No going back. No mercy.</p>
         <p>Win a challenge and you move forward. Simple.</p>
         <p>Lose a normal challenge and you repeat it until you finally get it right. Eventually. Maybe.</p>
-        <div class="callout">But lose <strong>All In. All Gone.</strong> and the game sends you straight back to <strong>21 Reasons You're Broke</strong>. No warning. No sympathy. Just consequences.</div>
       </div>
 
       <div class="rules-divider"></div>
@@ -296,8 +300,8 @@
         <div class="rule-content">
         <h4>Jackpot? Ha, Nope</h4>
         <p>Pull the lever. Watch the reels spin.</p>
-        <p>Match three symbols to advance. Hit the jackpot and enjoy your mandatory timeout.</p>
-        <p class="rule-punch">The machine doesn't just run on chance — it runs on your disappointment.</p>
+        <p>Match three symbols to advance.</p>
+        <p class="rule-punch">One lever. Three reels. No excuses.</p>
       </div>
       </div>
 
@@ -306,7 +310,7 @@
         <div class="rule-content">
         <h4>Deck of Disappointment</h4>
         <p>Pick one card out of 52.</p>
-        <p>One correct guess instantly wins you the entire game. One wrong guess and everything falls apart.</p>
+        <p>One correct guess moves you forward. One wrong guess and everything falls apart.</p>
         <p class="rule-punch">The odds are terrible. The confidence is worse.</p>
       </div>
       </div>
@@ -360,8 +364,7 @@
         <div class="rule-num">9</div>
         <div class="rule-content">
         <h4>All In. All Gone.</h4>
-        <p>Red or Black. One spin. Win, and you're done. Lose, and you're sent back to <strong>21 Reasons You're Broke</strong>.</p>
-        <p>All your progress? Gone.</p>
+        <p>Red or black. One spin. Win, and you're done.</p>
         <p class="rule-punch">The wheel doesn't care. Neither do we.</p>
         </div>
       </div>
@@ -374,11 +377,10 @@
       <div class="rules-section-title">Important Notes</div>
 
       <div class="rules-notes">
-        <div class="note-item">There is <strong>no saving progress</strong>. Refresh, close the tab, or hesitate too long — it's all gone. We consider this a feature.</div>
+        <div class="note-item">There is <strong>no skipping ahead and no going back</strong>. Leave whenever you like: we will remember exactly where you got stuck.</div>
         <div class="note-item">Most failures are gentle. You just try again. Over and over.</div>
-        <div class="note-item">Lose <strong>All In. All Gone.</strong> and you go backwards. Not by a little. By a lot.</div>
-        <div class="note-item">Win <strong>Deck of Disappointment</strong> and you instantly beat the entire game. Yes, really. No, you won't.</div>
-        <div class="note-item">Every failure is tracked. Quietly. Constantly. You don't see it. We do.</div>
+        <div class="note-item">Win <strong>Deck of Disappointment</strong> and you've beaten 1 in 52. You still have six challenges left. Enjoy.</div>
+        <div class="note-item">Every attempt is counted, and so is your time. The fewer attempts, the higher you rank.</div>
         <div class="note-item">Some challenges are skill-based. Others are not. You won't always know which is which.</div>
         <div class="note-item">Patience isn't optional. You will be here longer than you expect.</div>
         <div class="note-item">Statistically speaking, you are not finishing this. But it's fun watching you try.</div>
@@ -423,6 +425,7 @@
   <script src="assets/js/mobile-nav.js"></script>
   <script src="assets/js/shader-background.js"></script>
   <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
   <script>
   (function(){
     var nav = document.querySelector('.main-nav ul');

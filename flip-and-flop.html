@@ -6,7 +6,7 @@
   <title>Flip & Flop | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <style>
@@ -124,7 +124,7 @@
 
     /* TAILS - Number */
     .coin .tails .face-number {
-      font-family: 'Rajdhani', sans-serif;
+      font-family: var(--font-heading);
       font-size: 0.38em; font-weight: 700;
       color: #ffffff; line-height: 1;
       letter-spacing: 0.05em;
@@ -162,7 +162,7 @@
       width: 16px; height: 16px; border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.15); transition: all 0.4s ease;
     }
-    .streak-dot.filled { background: #22c55e; border-color: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.5); }
+    .streak-dot.filled { background: #22c55e; border-color: #22c55e; box-shadow: none; }
     .streak-dot.failed { background: #ef4444; border-color: #ef4444; }
 
     /* Buttons */
@@ -173,9 +173,14 @@
       background: none; color: rgba(255,255,255,0.7); cursor: inherit;
       transition: all 0.3s ease; font-family: 'Space Grotesk', sans-serif; letter-spacing: 1px;
     }
-    .flip-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.7); color: #fff; box-shadow: 0 0 18px rgba(255,255,255,0.1); }
+    .flip-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.7); color: #fff; box-shadow: none; }
     .flip-btn:disabled { opacity: 0.3; }
   </style>
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -194,6 +199,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="rules-flip-and-flop.html">Rules</a></li>
           <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -203,7 +209,7 @@
 
   <main>
     <div class="page-container">
-      <div class="game-title-box"><h2>Challenge 8: Flip &amp; Flop</h2><div class="game-subtitle">Coin Flip</div></div>
+      <div class="game-title-box"><h1>Challenge 8: Flip &amp; Flop</h1><div class="game-subtitle">Coin Flip</div></div>
             <!-- INFO CARDS -->
       <div class="info-cards-row">
         <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rules</span></div><div class="icard-body"><h4>How to Play</h4><ul><li>Choose heads or tails</li><li>Get 3 correct in a row</li><li>One mistake resets streak</li><li>No progress is saved</li></ul></div></div></div>
@@ -339,6 +345,7 @@
   <script src="assets/js/mobile-nav.js"></script>
   <script src="assets/js/shader-background.js"></script>
   <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
   <script src="assets/js/popup-system.js"></script>
 <script src="assets/js/flip-and-flop.js"></script>
 <script>

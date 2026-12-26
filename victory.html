@@ -3,536 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Issue: The Game</title>
+  <meta name="keywords" content="contact, feedback, gaming community, challenge support, player experience">
+  <meta name="author" content="Mohammad Nasser">
+  <title>You Actually Won | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Righteous&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/animations.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: linear-gradient(135deg, #0a1128 0%, #1e3a5f 50%, #0a1128 100%);
-      color: white;
-      font-family: 'Rajdhani', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-      position: relative;
-    }
-
-    /* CONFETTI ANIMATION */
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      background: #ffffff;
-      position: absolute;
-      animation: confetti-fall 3s linear infinite;
-    }
-
-    @keyframes confetti-fall {
-      0% {
-        transform: translateY(-100vh) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
-
-    /* HERO SECTION */
-    .victory-hero {
-      text-align: center;
-      padding: 4rem 2rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .trophy-icon {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-bottom: 2rem;
-      height: 180px;
-      width: 180px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .trophy-icon .trophy-svg {
-      position: absolute;
-      fill: #ffffff;
-      z-index: 2;
-      width: 90px;
-      height: 90px;
-      filter: drop-shadow(0 0 8px rgba(255,255,255,0.15));
-      animation: trophyFloat 3s ease-in-out infinite;
-    }
-
-    @keyframes trophyFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .trophy-icon .trophy-star {
-      transition: all 1s ease-in-out;
-    }
-
-    .trophy-icon .star-shape {
-      background: rgba(255,255,255,0.06);
-      width: 150px;
-      height: 150px;
-      position: relative;
-      text-align: center;
-      animation: starSpin 8s ease-in-out infinite;
-      border-radius: 12px;
-    }
-
-    @keyframes starSpin {
-      0% { transform: rotate(0deg); }
-      50% { transform: rotate(340deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .trophy-icon:hover .trophy-star {
-      transform: rotateX(70deg) translateY(80px);
-      box-shadow: 0px 0px 120px -40px rgba(255,255,255,0.3);
-    }
-
-    .trophy-icon:hover .trophy-svg {
-      animation: trophyWiggle 0.6s ease-in-out infinite;
-    }
-
-    @keyframes trophyWiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-5deg); }
-      75% { transform: rotate(5deg); }
-    }
-
-    .victory-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3rem, 10vw, 6rem);
-      color: #ffffff;
-      margin-bottom: 1rem;
-      letter-spacing: 4px;
-      line-height: 1.2;
-      font-weight: 900;
-    }
-
-    .victory-subtitle {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 3rem;
-      letter-spacing: 2px;
-      font-weight: 500;
-    }
-
-    /* PLAYER STATS CARD */
-    .stats-card {
-      max-width: 900px;
-      width: 90%;
-      margin: 0 auto 3rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 18px;
-      padding: 2.5rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stats-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      color: #ffffff;
-      margin-bottom: 2rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      font-weight: 700;
-    }
-
-    .player-name {
-      font-size: 2.2rem;
-      color: #ffffff;
-      font-weight: 900;
-    }
-
-    .stats-card .stats-grid {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0.8rem;
-      margin-top: 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 1.2rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.3s ease;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-
-    .stat-item:hover {
-      background: rgba(255,255,255,0.07);
-      border-color: rgba(255,255,255,0.18);
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.7);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 700;
-    }
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .stat-breakdown {
-      width: 100%;
-    }
-
-    /* LEADERBOARD */
-    .leaderboard-section {
-      max-width: 900px;
-      margin: 3rem auto;
-      padding: 0 2rem;
-    }
-    .leaderboard-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      color: #ffffff;
-      text-align: center;
-      margin-bottom: 2rem;
-      letter-spacing: 2px;
-    }
-    .leaderboard-table {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    /* TOP 3 CARDS */
-    .leader-card { position: relative; height: 130px; transition: height 0.5s ease; overflow: hidden; cursor: pointer; }
-    .leader-card.expanded { height: 240px; }
-    .leader-card .card-front { position: relative; height: 130px; border-radius: 18px; z-index: 2; display: flex; align-items: center; padding: 0 24px; gap: 18px; transition: box-shadow 0.5s; }
-    .leader-card.expanded .card-front { box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-    .leader-card.gold .card-front { background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,180,0,0.22)); border: 2px solid rgba(255,215,0,0.35); }
-    .leader-card.silver .card-front { background: linear-gradient(135deg, rgba(192,192,192,0.1), rgba(220,220,220,0.18)); border: 2px solid rgba(192,192,192,0.3); }
-    .leader-card.bronze .card-front { background: linear-gradient(135deg, rgba(205,127,50,0.1), rgba(205,127,50,0.18)); border: 2px solid rgba(205,127,50,0.3); }
-    .leader-card .card-back { position: relative; display: none; width: calc(100% - 20px); margin: 0 auto; height: 100px; background: rgba(0,0,0,0.3); top: -14px; z-index: 1; border-radius: 0 0 18px 18px; align-items: center; justify-content: space-around; padding: 22px 30px 12px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); border-top: none; }
-    .leader-card.expanded .card-back { display: flex; }
-    .card-back-stat { text-align: center; }
-    .card-back-stat .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.65); margin-bottom: 4px; }
-    .card-back-stat .stat-value { font-size: 1.1rem; font-weight: 800; color: #ffffff; }
-    .leader-card .trophy-mini { width: 65px; height: 65px; flex-shrink: 0; }
-    .leader-card.gold .trophy-mini path { fill: #ffd700; }
-    .leader-card.silver .trophy-mini path { fill: #c0c0c0; }
-    .leader-card.bronze .trophy-mini path { fill: #cd7f32; }
-    .leader-card .rank-num { font-size: 2.8rem; font-weight: 900; line-height: 1; flex-shrink: 0; width: 50px; text-align: center; }
-    .leader-card .rank-num span { font-size: 1rem; vertical-align: super; }
-    .leader-card.gold .rank-num { color: #ffd700; }
-    .leader-card.silver .rank-num { color: #c0c0c0; }
-    .leader-card.bronze .rank-num { color: #cd7f32; }
-    .leader-card .player-info { flex: 1; min-width: 0; }
-    .leader-card .player-name-lb { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
-    .leader-card .player-stats-lb { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
-    /* RANK 4+ */
-    .leader-row-simple { display: flex; align-items: center; gap: 16px; padding: 14px 20px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; transition: background 0.2s; }
-    .leader-row-simple:hover { background: rgba(255,255,255,0.05); }
-    .leader-row-simple .row-rank { font-size: 1.3rem; font-weight: 800; color: rgba(255,255,255,0.55); width: 35px; text-align: center; flex-shrink: 0; }
-    .leader-row-simple .row-name { flex: 1; font-weight: 600; color: #ffffff; font-size: 0.95rem; }
-    .leader-row-simple .row-stat { font-size: 0.8rem; color: rgba(255,255,255,0.7); text-align: right; }
-    .slide-in-top { animation: slide-in-top 1s cubic-bezier(0.65,0.05,0.36,1) both; }
-    @keyframes slide-in-top { 0% { transform: translateY(-30px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-
-    .leader-row {
-      display: grid;
-      grid-template-columns: 80px 1fr 150px 150px;
-      gap: 1rem;
-      padding: 1.5rem 2rem;
-      align-items: center;
-      border-bottom: 1px solid rgba(77, 166, 255, 0.2);
-      transition: all 0.3s ease;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .leader-row:hover {
-      background: rgba(77, 166, 255, 0.1);
-      transform: translateX(5px);
-    }
-
-    /* Expandable details */
-    .leader-details {
-      grid-column: 1 / -1;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease, opacity 0.3s ease, padding 0.3s ease;
-      opacity: 0;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 8px;
-      margin-top: 0;
-    }
-
-    .leader-row.expanded .leader-details {
-      max-height: 400px;
-      opacity: 1;
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .leader-expand-icon {
-      position: absolute;
-      right: 1rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #ffffff;
-      font-size: 1.2rem;
-      transition: transform 0.3s ease;
-    }
-
-    .leader-row.expanded .leader-expand-icon {
-      transform: translateY(-50%) rotate(180deg);
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .detail-item {
-      padding: 0.75rem;
-      background: rgba(77, 166, 255, 0.1);
-      border-radius: 6px;
-      border-left: 3px solid #ffffff;
-    }
-
-    .detail-label {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      margin-bottom: 0.25rem;
-    }
-
-    .detail-value {
-      font-size: 1.3rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-
-
-    /* BUTTONS */
-    .action-buttons {
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      margin: 3rem 0;
-      padding-bottom: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      padding: 1rem 2.5rem;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      transition: all 0.3s ease;
-      display: inline-block;
-      background: transparent;
-      color: #ffffff;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-    .btn::after {
-      content: "";
-      width: 0;
-      height: 800%;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      translate: -50% -50%;
-      rotate: 30deg;
-      background-color: #ffffff;
-      transition: 800ms cubic-bezier(0.83, 0, 0.17, 1);
-      z-index: -1;
-    }
-    .btn:hover {
-      color: #000000;
-    }
-    .btn:hover::after {
-      width: 500%;
-    }
-    .btn:active {
-      scale: 0.98;
-    }
-
-    /* MOBILE */
-    @media (max-width: 768px) {
-      .leader-card .card-front { padding: 0 14px; gap: 12px; }
-      .leader-card .trophy-mini { width: 45px; height: 45px; }
-      .leader-card .rank-num { font-size: 2rem; width: 35px; }
-
-      .victory-title {
-        font-size: 3rem;
-      }
-    }
-
-    /* ==========================================
-       CLICKABLE STATS & BREAKDOWNS
-       ========================================== */
-    
-    .clickable-stat {
-      cursor: pointer;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .clickable-stat:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(77, 166, 255, 0.4);
-    }
-
-    .clickable-stat .stat-label {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .expand-icon {
-      font-size: 1rem;
-      transition: transform 0.3s ease;
-      color: #ffffff;
-    }
-
-    .clickable-stat.expanded .expand-icon {
-      transform: rotate(180deg);
-    }
-
-    .stat-breakdown {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease, opacity 0.3s ease, padding 0.3s ease;
-      opacity: 0;
-      margin-top: 0;
-      padding: 0;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 8px;
-    }
-
-    .clickable-stat.expanded .stat-breakdown {
-      max-height: 500px;
-      opacity: 1;
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .breakdown-title {
-      font-size: 1.2rem;
-      color: #ffffff;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      text-align: center;
-      border-bottom: 2px solid rgba(255, 215, 0, 0.3);
-      padding-bottom: 0.5rem;
-    }
-
-    .breakdown-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid rgba(77, 166, 255, 0.2);
-      font-size: 1.1rem;
-    }
-
-    .breakdown-item:last-child {
-      border-bottom: none;
-    }
-
-    .breakdown-item span:first-child {
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    .breakdown-item span:last-child {
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.3rem;
-    }
-
-    /* Highlight effect on clickable stats */
-    .clickable-stat::after {
-      content: '(Click to expand)';
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: rgba(255, 215, 0, 0.6);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .clickable-stat:hover::after {
-      opacity: 1;
-    }
-
-    .clickable-stat.expanded::after {
-      content: '(Click to collapse)';
-    }
-
-    @media (max-width: 768px) {
-      .breakdown-item {
-        font-size: 0.95rem;
-        padding: 0.5rem 0;
-      }
-
-      .breakdown-item span:last-child {
-        font-size: 1.1rem;
-      }
-
-      .breakdown-title {
-        font-size: 1rem;
-      }
-
-      .clickable-stat::after {
-        font-size: 0.6rem;
-      }
-    }
-  </style>
+  <meta name="description" content="You finished Skill Issue: The Game. Nobody expected that.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/victory.css">
 </head>
-<body class="victory-page">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
   <!-- PROFESSIONAL HEADER -->
   <header class="site-header">
     <div class="header-content">
@@ -552,6 +40,7 @@
           <li><a href="rules.html">Rules</a></li>
           
           <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -561,389 +50,56 @@
   
   <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
 
+  <main id="main-content" class="win-page">
+    <div class="win-rain" id="winRain" aria-hidden="true"></div>
 
-  <!-- CONFETTI -->
-  <div id="confetti-container"></div>
-
-  <!-- HERO -->
-  <div class="victory-hero">
-    <div class="trophy-icon">
-      <svg class="trophy-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M62.11,53.93c22.582-3.125,22.304-23.471,18.152-29.929-4.166-6.444-10.36-2.153-10.36-2.153v-4.166H30.099v4.166s-6.194-4.291-10.36,2.153c-4.152,6.458-4.43,26.804,18.152,29.929l5.236,7.777v8.249s-.944,4.597-4.833,4.986c-3.903,.389-7.791,4.028-7.791,7.374h38.997c0-3.347-3.889-6.986-7.791-7.374-3.889-.389-4.833-4.986-4.833-4.986v-8.249l5.236-7.777Zm7.388-24.818s2.833-3.097,5.111-1.347c2.292,1.75,2.292,15.86-8.999,18.138l3.889-16.791Zm-44.108-1.347c2.278-1.75,5.111,1.347,5.111,1.347l3.889,16.791c-11.291-2.278-11.291-16.388-8.999-18.138Z"/>
+    <section class="win-stage">
+      <svg class="win-trophy" viewBox="18 14 64 82" aria-hidden="true">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d9ac45"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
+        <path fill="url(#gold)" d="M62.11,53.93c22.582-3.125,22.304-23.471,18.152-29.929-4.166-6.444-10.36-2.153-10.36-2.153v-4.166H30.099v4.166s-6.194-4.291-10.36,2.153c-4.152,6.458-4.43,26.804,18.152,29.929l5.236,7.777v8.249s-.944,4.597-4.833,4.986c-3.903,.389-7.791,4.028-7.791,7.374h38.997c0-3.347-3.889-6.986-7.791-7.374-3.889-.389-4.833-4.986-4.833-4.986v-8.249l5.236-7.777Zm7.388-24.818s2.833-3.097,5.111-1.347c2.292,1.75,2.292,15.86-8.999,18.138l3.889-16.791Zm-44.108-1.347c2.278-1.75,5.111,1.347,5.111,1.347l3.889,16.791c-11.291-2.278-11.291-16.388-8.999-18.138Z"/>
       </svg>
-      <div class="trophy-star">
-        <div class="star-shape"></div>
-      </div>
+      <p class="win-small">Against all odds, and all advice</p>
+      <h1 id="winName"></h1>
+      <p class="win-beat">beat all nine challenges</p>
+      <p class="win-rank" id="winRank"></p>
+    </section>
+
+    <section class="win-verdict">
+      <div id="verdictFace"></div>
+      <div><div class="dealer-name">The Dealer</div><p id="verdictText"></p></div>
+    </section>
+
+    <section class="win-panel">
+      <h2>The damage</h2>
+      <dl class="win-stats">
+        <div><dt>Attempts</dt><dd id="totalAttempts"></dd></div>
+        <div><dt>Time wasted</dt><dd id="timePlayed"></dd></div>
+        <div><dt>Success rate</dt><dd id="successRate"></dd></div>
+      </dl>
+      <details><summary>See every challenge</summary>
+        <table><thead><tr><th>Challenge</th><th>Attempts</th><th>Time</th></tr></thead><tbody id="breakdown"></tbody></table>
+      </details>
+    </section>
+
+    <section class="win-panel">
+      <h2>Your certificate</h2>
+      <p>Official proof, recognised by nobody. Send it to a friend who quit.</p>
+      <canvas id="certificate" width="1600" height="1131" role="img" aria-label="Your certificate"></canvas>
+      <button class="btn-primary" id="downloadBtn" type="button">Download certificate</button>
+    </section>
+
+    <section class="win-panel">
+      <h2>Hall of Legends</h2>
+      <p>The best runs on this device.</p>
+      <ol class="win-board" id="winBoard"></ol>
+    </section>
+
+    <div class="win-actions">
+      <a href="the-name-game.html" class="btn-primary">Do it all again</a>
+      <a href="index.html" class="btn-primary">Leave with dignity</a>
     </div>
-    <h1 class="victory-title">LEGENDARY!</h1>
-    <p class="victory-subtitle">You Conquered Skill Issue: The Game!</p>
-  </div>
+  </main>
 
-  <!-- PLAYER STATS -->
-  <div class="stats-card">
-    <h2>CHAMPION: <span class="player-name" id="playerName">???</span></h2>
-    <div class="player-rank" id="playerRank" style="display: none;">
-      <span class="rank-badge" id="rankBadge"></span>
-      <span class="rank-message" id="rankMessage"></span>
-    </div>
-    <div class="stats-grid">
-      
-      <!-- Total Attempts - Clickable -->
-      <div class="stat-item clickable-stat" id="attemptsStatItem">
-        <div class="stat-label">
-          Total Attempts
-          <span class="expand-icon">▼</span>
-        </div>
-        <div class="stat-value" id="totalAttempts">0</div>
-        
-        <!-- Expandable Breakdown -->
-        <div class="stat-breakdown" id="attemptsBreakdown">
-          <div class="breakdown-title">Attempts Per Challenge:</div>
-          <div class="breakdown-item">
-            <span>The Name Game:</span>
-            <span id="nameAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>The Password That Wasn't:</span>
-            <span id="commandAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Jackpot? Ha, Nope:</span>
-            <span id="slotsAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>21 Reasons You're Broke:</span>
-            <span id="blackjackAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Bet & Nay-ver Win:</span>
-            <span id="horseAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Just Roll Again Loser:</span>
-            <span id="diceAttempts">0</span>
-          </div>
-          <div class="breakdown-item">
-            <span>All In. All Gone. (Roulette):</span>
-            <span id="rouletteAttempts">0</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-item">
-        <div class="stat-label">Success Rate</div>
-        <div class="stat-value" id="successRate">0%</div>
-      </div>
-      
-      <!-- Time Played - Clickable -->
-      <div class="stat-item clickable-stat" id="timeStatItem">
-        <div class="stat-label">
-          Time Played
-          <span class="expand-icon">▼</span>
-        </div>
-        <div class="stat-value" id="timePlayed">0s</div>
-        
-        <!-- Expandable Breakdown -->
-        <div class="stat-breakdown" id="timeBreakdown">
-          <div class="breakdown-title">Time Per Challenge:</div>
-          <div class="breakdown-item">
-            <span>The Name Game:</span>
-            <span id="nameTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>The Password That Wasn't:</span>
-            <span id="commandTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Jackpot? Ha, Nope:</span>
-            <span id="slotsTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>21 Reasons You're Broke:</span>
-            <span id="blackjackTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Bet & Nay-ver Win:</span>
-            <span id="horseTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>Just Roll Again Loser:</span>
-            <span id="diceTime">0s</span>
-          </div>
-          <div class="breakdown-item">
-            <span>All In. All Gone. (Roulette):</span>
-            <span id="rouletteTime">0s</span>
-          </div>
-        </div>
-      </div>
-      
-      <div class="stat-item">
-        <div class="stat-label">Leaderboard Rank</div>
-        <a href="leaderboard.html" style="text-decoration: none; color: inherit;">
-          <div class="stat-value" id="playerRank" style="cursor: pointer; transition: all 0.3s ease;">#?</div>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- LEADERBOARD -->
-  <div class="leaderboard-section">
-    <h2 class="leaderboard-title">HALL OF LEGENDS</h2>
-    <div class="leaderboard-table" id="leaderboardTable">
-      <!-- Populated by JavaScript -->
-    </div>
-  </div>
-
-  <!-- ACTIONS -->
-  <div class="action-buttons">
-    <a href="the-name-game.html" class="btn btn-primary">Play Again</a>
-    <a href="index.html" class="btn btn-secondary">Back to Home</a>
-  </div>
-
-  <script src="assets/js/audio-system.js"></script>
-  <script src="assets/js/stats-system.js"></script>
-  <script src="assets/js/leaderboard.js"></script>
-  <script>
-    // Generate confetti
-    function createConfetti() {
-      const colors = ['#ffffff', '#4da6ff', '#7ec8ff', '#ff6b00', '#ffffff'];
-      const container = document.getElementById('confetti-container');
-      
-      for (let i = 0; i < 50; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = Math.random() * 3 + 's';
-        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-        container.appendChild(confetti);
-      }
-    }
-
-    // Format time from seconds to readable format
-    function formatTime(seconds) {
-      if (seconds < 60) {
-        return seconds + 's';
-      } else if (seconds < 3600) {
-        const mins = Math.floor(seconds / 60);
-        const secs = seconds % 60;
-        return `${mins}m ${secs}s`;
-      } else {
-        const hours = Math.floor(seconds / 3600);
-        const mins = Math.floor((seconds % 3600) / 60);
-        const secs = seconds % 60;
-        return `${hours}h ${mins}m ${secs}s`;
-      }
-    }
-
-    // Populate breakdown sections with per-challenge data
-    function populateBreakdowns(stats) {
-      // Get per-challenge data from localStorage
-      const challengeData = {
-        name: {
-          attempts: localStorage.getItem('nameAttempts') || 1,
-          time: localStorage.getItem('nameTime') || 0
-        },
-        command: {
-          attempts: localStorage.getItem('commandAttempts') || 0,
-          time: localStorage.getItem('commandTime') || 0
-        },
-        slots: {
-          attempts: localStorage.getItem('slotsAttempts') || 0,
-          time: localStorage.getItem('slotsTime') || 0
-        },
-        blackjack: {
-          attempts: localStorage.getItem('blackjackAttempts') || 0,
-          time: localStorage.getItem('blackjackTime') || 0
-        },
-        horse: {
-          attempts: localStorage.getItem('horseAttempts') || 0,
-          time: localStorage.getItem('horseTime') || 0
-        },
-        dice: {
-          attempts: localStorage.getItem('diceAttempts') || 0,
-          time: localStorage.getItem('diceTime') || 0
-        },
-        roulette: {
-          attempts: localStorage.getItem('rouletteAttempts') || 0,
-          time: localStorage.getItem('rouletteTime') || 0
-        }
-      };
-
-      // Populate attempts breakdown
-      document.getElementById('nameAttempts').textContent = challengeData.name.attempts;
-      document.getElementById('commandAttempts').textContent = challengeData.command.attempts;
-      document.getElementById('slotsAttempts').textContent = challengeData.slots.attempts;
-      document.getElementById('blackjackAttempts').textContent = challengeData.blackjack.attempts;
-      document.getElementById('horseAttempts').textContent = challengeData.horse.attempts;
-      document.getElementById('diceAttempts').textContent = challengeData.dice.attempts;
-      document.getElementById('rouletteAttempts').textContent = challengeData.roulette.attempts;
-
-      // Populate time breakdown
-      document.getElementById('nameTime').textContent = formatTime(parseInt(challengeData.name.time));
-      document.getElementById('commandTime').textContent = formatTime(parseInt(challengeData.command.time));
-      document.getElementById('slotsTime').textContent = formatTime(parseInt(challengeData.slots.time));
-      document.getElementById('blackjackTime').textContent = formatTime(parseInt(challengeData.blackjack.time));
-      document.getElementById('horseTime').textContent = formatTime(parseInt(challengeData.horse.time));
-      document.getElementById('diceTime').textContent = formatTime(parseInt(challengeData.dice.time));
-      document.getElementById('rouletteTime').textContent = formatTime(parseInt(challengeData.roulette.time));
-    }
-
-    // Setup click handlers for expandable stats
-    function setupExpandableStats() {
-      const attemptsStatItem = document.getElementById('attemptsStatItem');
-      const timeStatItem = document.getElementById('timeStatItem');
-
-      // Toggle attempts breakdown
-      attemptsStatItem.addEventListener('click', function(e) {
-        // Don't toggle if clicking on the breakdown itself
-        if (e.target.closest('.stat-breakdown')) return;
-        
-        this.classList.toggle('expanded');
-      });
-
-      // Toggle time breakdown
-      timeStatItem.addEventListener('click', function(e) {
-        // Don't toggle if clicking on the breakdown itself
-        if (e.target.closest('.stat-breakdown')) return;
-        
-        this.classList.toggle('expanded');
-      });
-    }
-
-    // Load and display stats
-    document.addEventListener('DOMContentLoaded', async () => {
-      // Mark completion
-      window.PlayerStats.markComplete();
-      
-      // Get stats
-      const stats = window.PlayerStats.getAllStats();
-      
-      // Initialize Firebase ranking system
-      const firebaseRanking = new window.FirebaseRanking();
-      
-      // Get time in seconds
-      const timeInSeconds = parseInt(window.PlayerStats.getTimePlayed());
-      
-      // Add player to Firebase leaderboard
-      await firebaseRanking.addCompletion(
-        stats.playerName || 'Champion',
-        stats.totalAttempts,
-        timeInSeconds
-      );
-      
-      // Add player to local leaderboard (backup)
-      if (stats.playerName) {
-        console.log('Adding player to local leaderboard:', stats.playerName);
-        window.GameLeaderboard.addPlayer({
-          name: stats.playerName,
-          userName: stats.playerName,
-          totalAttempts: stats.totalAttempts,
-          successRate: parseFloat(stats.successRate),
-          timePlayed: timeInSeconds,
-          timestamp: Date.now()
-        });
-      }
-      
-      // Display player stats
-      document.getElementById('playerName').textContent = stats.playerName || 'Champion';
-      document.getElementById('totalAttempts').textContent = stats.totalAttempts;
-      document.getElementById('successRate').textContent = stats.successRate + '%';
-      document.getElementById('timePlayed').textContent = timeInSeconds + 's';
-      
-      // Get and display Firebase rank (top 10 only)
-      const rankInfo = await firebaseRanking.getRankInfo(
-        stats.playerName || 'Champion',
-        stats.totalAttempts,
-        timeInSeconds
-      );
-      
-      const rankElement = document.getElementById('playerRank');
-      const rankBadgeElement = document.getElementById('rankBadge');
-      const rankMessageElement = document.getElementById('rankMessage');
-      
-      if (rankInfo.hasRank) {
-        // Player is in top 10 - show rank with celebration
-        rankElement.style.display = 'block';
-        rankElement.classList.remove('not-ranked');
-        rankBadgeElement.textContent = rankInfo.display;
-        rankMessageElement.textContent = rankInfo.message;
-        console.log('🏆 Player ranked:', rankInfo.display);
-      } else {
-        // Player is not in top 10 - show "Not Ranked"
-        rankElement.style.display = 'block';
-        rankElement.classList.add('not-ranked');
-        rankBadgeElement.textContent = rankInfo.display;
-        rankMessageElement.textContent = rankInfo.message;
-        console.log('📊 Player not in top 10');
-      }
-      
-      // Populate per-challenge breakdowns
-      populateBreakdowns(stats);
-      
-      // Add click handlers for expandable stats
-      setupExpandableStats();
-      
-      // Display Firebase leaderboard
-      const firebaseLeaderboard = await firebaseRanking.getLeaderboardDisplay();
-      const table = document.getElementById('leaderboardTable');
-      
-      leaderboard.forEach((leader, index) => {
-        const fullData = leaders[index];
-        const completionDate = fullData.timestamp ? new Date(fullData.timestamp).toLocaleDateString() : 'Unknown';
-        const timeStr = fullData.timePlayed ? formatTime(fullData.timePlayed) : '??';
-        const rank = index + 1;
-        const suffixes = ['st','nd','rd'];
-        const suffix = rank <= 3 ? suffixes[rank-1] : 'th';
-
-        if (rank <= 3) {
-          // Top 3: Trophy card style
-          const tier = rank === 1 ? 'gold' : rank === 2 ? 'silver' : 'bronze';
-          const el = document.createElement('div');
-          el.className = 'leader-card ' + tier + ' slide-in-top';
-          el.style.animationDelay = (index * 0.15) + 's';
-          el.innerHTML = `
-            <div class="card-front">
-              <svg class="trophy-mini" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-                <path d="M469.333333 682.666667h85.333334v128h-85.333334zM435.2 810.666667h153.6c4.693333 0 8.533333 3.84 8.533333 8.533333v34.133333h-170.666666v-34.133333c0-4.693333 3.84-8.533333 8.533333-8.533333z"/>
-                <path d="M384 853.333333h256a42.666667 42.666667 0 0 1 42.666667 42.666667v42.666667H341.333333v-42.666667a42.666667 42.666667 0 0 1 42.666667-42.666667z"/>
-                <path d="M298.666667 85.333333h426.666666a42.666667 42.666667 0 0 1 42.666667 42.666667v341.333333a256 256 0 1 1-512 0V128a42.666667 42.666667 0 0 1 42.666667-42.666667z"/>
-                <path d="M512 469.333333l-100.309333 52.736 19.157333-111.701333-81.152-79.104 112.128-16.298667L512 213.333333l50.176 101.632 112.128 16.298667-81.152 79.104 19.157333 111.701333z" fill="rgba(255,255,255,0.4)"/>
-              </svg>
-              <div class="rank-num">${rank}<span>${suffix}</span></div>
-              <div class="player-info">
-                <div class="player-name-lb">${leader.name}</div>
-                <div class="player-stats-lb">${leader.attempts} attempts · ${timeStr}</div>
-              </div>
-            </div>
-            <div class="card-back">
-              <div class="card-back-stat"><div class="stat-label">Attempts</div><div class="stat-value">${leader.attempts}</div></div>
-              <div class="card-back-stat"><div class="stat-label">Time</div><div class="stat-value">${timeStr}</div></div>
-              <div class="card-back-stat"><div class="stat-label">Rate</div><div class="stat-value">${leader.successRate}%</div></div>
-              <div class="card-back-stat"><div class="stat-label">Date</div><div class="stat-value" style="font-size:0.8rem">${completionDate}</div></div>
-            </div>
-          `;
-          el.addEventListener('click', function() { this.classList.toggle('expanded'); });
-          table.appendChild(el);
-        } else {
-          // Rank 4+: Simple row
-          const el = document.createElement('div');
-          el.className = 'leader-row-simple';
-          el.innerHTML = `
-            <div class="row-rank">${rank}</div>
-            <div class="row-name">${leader.name}</div>
-            <div class="row-stat">${leader.attempts} att · ${timeStr}</div>
-          `;
-          table.appendChild(el);
-        }
-      });
-      
-      // Create confetti
-      createConfetti();
-    });
-  </script>
-
-  <!-- FOOTER -->
   <footer id="game-footer">
     <div id="footer-header">
       <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
@@ -961,6 +117,7 @@
       "Everything you touch turns into failure.",
       "You think you're clever? Cute, but wrong.",
       "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
       "You're not unlucky. You're irrelevant.",
       "Hope dies faster than your progress.",
       "The universe doesn't care about your skill.",
@@ -968,29 +125,26 @@
       "Keep trying. The game finds it amusing."
     ];
     var el=document.getElementById("footer-line");
-    function show(){
-      el.style.opacity=0;
-      setTimeout(function(){
-        el.textContent=lines[Math.floor(Math.random()*lines.length)];
-        el.style.opacity=1;
-      },1000);
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
     }
-    show();
-    setInterval(show,7000);
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
   })();
   </script>
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-  
-  <!-- Firebase Configuration -->
-  <script src="assets/js/firebase-config.js"></script>
-  <script src="assets/js/firebase-ranking.js"></script>
-  
-  <script src="assets/js/ranking-system.js"></script>
-  <script src="assets/js/mobile-nav.js"></script>
-<script src="assets/js/shader-background.js"></script>
-<div class="audio-control-float">
+
+  <div class="audio-control-float">
     <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
     <label for="audioToggle" class="audio-toggle">
       <div class="speaker">
@@ -1007,6 +161,14 @@
       </div>
     </label>
   </div>
+
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
+  <script src="assets/js/popup-system.js"></script>
+  <script src="assets/js/victory.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
 <script>
 (function(){
   var nav = document.querySelector('.main-nav ul');
@@ -1045,6 +207,7 @@
 })();
 </script>
 <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
 <script>
 (function(){
   var t=document.title;
@@ -1055,50 +218,3 @@
 </script>
 </body>
 </html>
-  
-  <style>
-    /* PLAYER RANK DISPLAY */
-    .player-rank {
-      text-align: center;
-      margin: 1.5rem 0;
-      padding: 1rem 2rem;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
-      border: 1px solid #ffffff;
-      border-radius: 15px;
-      animation: rankGlow 2s ease-in-out infinite;
-    }
-
-    @keyframes rankGlow {
-      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
-      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
-    }
-
-    .rank-badge {
-      display: block;
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
-      margin-bottom: 0.5rem;
-      font-family: 'Black Ops One', cursive;
-      letter-spacing: 2px;
-    }
-
-    .rank-message {
-      display: block;
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.7);
-      font-style: italic;
-    }
-
-    .player-rank.not-ranked {
-      background: linear-gradient(135deg, rgba(100, 100, 100, 0.2) 0%, rgba(150, 150, 150, 0.1) 100%);
-      border-color: #888;
-      animation: none;
-    }
-
-    .player-rank.not-ranked .rank-badge {
-      color: #aaa;
-      text-shadow: none;
-    }
-  </style>

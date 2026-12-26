@@ -1,15 +1,3 @@
-function showLosePopupAllGone(title, message, result, retry, quit) {
-  trackAttempt('roulette');
-  var giveUp = parseInt(localStorage.getItem('attempts_roulette')||0)%5===0 && parseInt(localStorage.getItem('attempts_roulette')||0)>0;
-  if(giveUp) { setTimeout(function(){ showGiveUpPopup(function(){}); }, 500); return; }
-  showLosePopup(
-    'Wrong Colour.',
-    'You picked a colour. The ball picked the other one. Nearly a coin flip and you still lost. The house edge is 1.4% and it chose you specifically to punish today.',
-    result,
-    retry,
-    quit
-  );
-}
 // All In. All Gone. — European Roulette
 const wheelLayout = [
   { num: 0, color: 'green' },
@@ -83,7 +71,7 @@ function spinWheel() {
   const statusDiv = document.getElementById('spinStatus');
   const allPockets = pockets();
 
-  statusDiv.textContent = '🎰 Spinning...';
+  statusDiv.textContent = 'Spinning...';
   wheelOuter.classList.add('spinning');
 
   const winningIndex = Math.floor(Math.random() * wheelLayout.length);
@@ -104,6 +92,7 @@ function spinWheel() {
     spinInterval = setInterval(() => {
       allPockets.forEach(p => p.classList.remove('selected'));
       allPockets[currentIndex].classList.add('selected');
+      GlobalAudio.play('tick');
       currentIndex = (currentIndex + 1) % wheelLayout.length;
     }, speed);
   }, 5000);
@@ -114,6 +103,7 @@ function spinWheel() {
     spinInterval = setInterval(() => {
       allPockets.forEach(p => p.classList.remove('selected'));
       allPockets[currentIndex].classList.add('selected');
+      GlobalAudio.play('tick');
       currentIndex = (currentIndex + 1) % wheelLayout.length;
     }, speed);
   }, 8000);
@@ -131,6 +121,7 @@ function spinWheel() {
     spinInterval = setInterval(() => {
       allPockets.forEach(p => p.classList.remove('selected'));
       allPockets[currentIndex].classList.add('selected');
+      GlobalAudio.play('tick');
 
       if (currentIndex === winningIndex) {
         clearInterval(spinInterval);
@@ -148,6 +139,7 @@ function spinWheel() {
           spinInterval = setInterval(() => {
             allPockets.forEach(p => p.classList.remove('selected'));
             allPockets[currentIndex].classList.add('selected');
+      GlobalAudio.play('tick');
             if (currentIndex === winningIndex) {
               clearInterval(spinInterval);
               setTimeout(() => {
@@ -169,42 +161,44 @@ function checkResult(winningPocket) {
   const statusDiv = document.getElementById('spinStatus');
   const won = (userBet === winningPocket.color && winningPocket.num !== 0);
 
+  // Green is a free respin, so it isn't an attempt
+  if (winningPocket.num !== 0) window.incrementChallengeAttempt();
+
   if (winningPocket.num === 0) {
-    statusDiv.textContent = `🟢 Landed on ${winningPocket.num} (GREEN) - RESPIN!`;
+    statusDiv.innerHTML = `<span class="pocket-chip"></span>Landed on ${winningPocket.num} (GREEN) - RESPIN!`;
     statusDiv.style.color = '#22c55e';
     setTimeout(() => {
       isSpinning = false;
       pockets().forEach(p => p.classList.remove('selected', 'winner'));
-      statusDiv.textContent = '🍀 Lucky! Place your bet again!';
-      statusDiv.style.color = '#8b7355';
-      document.getElementById('betRed').disabled = false;
-      document.getElementById('betBlack').disabled = false;
+      statusDiv.textContent = 'Lucky! Place your bet again!';
+      statusDiv.style.color = '#f3dd9a';
+      selectedColor = null;
+      userBet = null;
+      document.getElementById('betRed').checked = false;
+      document.getElementById('betBlack').checked = false;
+      document.getElementById('redContainer').classList.remove('disabled');
+      document.getElementById('blackContainer').classList.remove('disabled');
+      const spinBtn = document.getElementById('spinBetBtn');
+      spinBtn.classList.remove('visible');
+      spinBtn.style.display = '';
     }, 2000);
   } else if (won) {
-    const emoji = winningPocket.color === 'red' ? '🔴' : '⚫';
-    statusDiv.textContent = `${emoji} ${winningPocket.num} (${winningPocket.color.toUpperCase()}) - YOU WIN! 🎉`;
+    statusDiv.innerHTML = `<span class="pocket-chip ${winningPocket.color}"></span>${winningPocket.num} (${winningPocket.color.toUpperCase()}) - YOU WIN!`;
     statusDiv.style.color = '#22c55e';
     resetAttempts('roulette');
     setTimeout(function() {
       showWinPopup(
         'You Won.',
         'The wheel landed on your colour. After everything — every reset, every streak, every near miss — it came down to a 48.6% chance and you got it. We are not happy about it. Go.',
-        null,
         'victory.html'
       );
     }, 2000);
   } else {
-    const emoji = winningPocket.color === 'red' ? '🔴' : '⚫';
-    statusDiv.textContent = `${emoji} ${winningPocket.num} (${winningPocket.color.toUpperCase()}) - You Lose!`;
+    statusDiv.innerHTML = `<span class="pocket-chip ${winningPocket.color}"></span>${winningPocket.num} (${winningPocket.color.toUpperCase()}) - You Lose!`;
     statusDiv.style.color = '#ef4444';
+    window.PlayerStats.dropBackTo('21-reasons.html'); // refreshing won't save them
     setTimeout(function() {
-      showLosePopupAllGone(
-        'Wrong Colour.',
-        'You picked a colour. The ball picked the other one. Nearly a coin flip and you still lost. The house edge is 1.4% and it chose you specifically to punish today.',
-        emoji + ' The wheel landed on ' + winningPocket.num + ' ' + winningPocket.color.toUpperCase(),
-        '21-reasons.html',
-        'index.html'
-      );
+      handleLoss('roulette', function() { window.location.href = '21-reasons.html'; });
     }, 2000);
   }
 }

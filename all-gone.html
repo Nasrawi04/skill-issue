@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All In. All Gone. | Skill Issue: The Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   
@@ -143,8 +144,7 @@
       transform-origin: center center;
       letter-spacing: 0.5px;
       text-shadow: 
-        0 2px 4px rgba(0, 0, 0, 0.9),
-        0 0 2px rgba(0, 0, 0, 0.5);
+        0 2px 4px rgba(0, 0, 0, 0.9);
     }
 
     /* Ball (shows/hides on numbers) */
@@ -157,7 +157,7 @@
       height: 13px;
       background: white;
       border-radius: 50%;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+      box-shadow: none;
       display: none;
       z-index: 50;
       /* Counter-rotate to move clockwise while wheel moves anticlockwise */
@@ -197,7 +197,6 @@
       border: 4px solid #c9a84c;
       box-shadow:
         0 0 0 2px #2a1205,
-        0 0 20px rgba(0,0,0,0.7),
         inset 0 2px 8px rgba(255,180,80,0.15),
         inset 0 -4px 12px rgba(0,0,0,0.6);
       z-index: 100;
@@ -305,7 +304,7 @@
 
     .bet-tile.red-tile:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+      box-shadow: none;
     }
     .bet-tile.red-tile:hover .chip-icon svg {
       transform: rotate(15deg);
@@ -316,7 +315,7 @@
       background: #ef4444;
       border-color: #ef4444;
       transform: scale(1.1);
-      box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+      box-shadow: none;
     }
     .bet-tile-container .bet-radio:checked + .bet-tile.red-tile .bet-label { color: #ffffff; }
 
@@ -328,7 +327,7 @@
 
     .bet-tile.black-tile:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      box-shadow: none;
     }
     .bet-tile.black-tile:hover .chip-icon svg {
       transform: rotate(-15deg);
@@ -339,7 +338,7 @@
       background: #1a1a1a;
       border-color: #ffffff;
       transform: scale(1.1);
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+      box-shadow: none;
     }
     .bet-tile-container .bet-radio:checked + .bet-tile.black-tile .bet-label { color: #ffffff; }
 
@@ -392,7 +391,7 @@
       background-color: #fff;
       padding: 1.5rem;
       box-shadow: 10px 10px 0 #000;
-      font-family: "Arial", sans-serif;
+      font-family: var(--font-heading);
       animation: cardPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes cardPopIn {
@@ -502,6 +501,11 @@
       box-shadow: none;
     }
   </style>
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body>
   <!-- PROFESSIONAL HEADER -->
@@ -538,22 +542,22 @@
       
       <!-- GAME TITLE -->
       <div class="game-title-box">
-        <h2>Challenge 9: All In. All Gone.</h2>
+        <h1>Challenge 9: All In. All Gone.</h1>
         <div class="game-subtitle">Roulette</div>
       </div>
 
       <!-- INFO CARDS -->
       <div class="info-cards-row">
-        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rules</span></div><div class="icard-body"><h4>How to Play</h4><ul><li>Choose red or black</li><li>One spin decides everything</li><li>Green (0) = respin</li><li>Loss sends you back to Challenge 4</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Rules</span></div><div class="icard-body"><h4>How to Play</h4><ul><li>Choose red or black</li><li>One spin decides everything</li><li>Green (0) = respin</li><li>Choose wisely</li></ul></div></div></div>
         <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span>Probability</span></div><div class="icard-body"><h4>Your Odds</h4><ul><li>Win: 48.6%</li><li>Lose: 48.6%</li><li>Green: 2.8%</li><li>Progress loss amplifies every decision</li></ul></div></div></div>
-        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Facts</span></div><div class="icard-body"><h4>Reality Check</h4><ul><li>Threat Level: <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></li><li>Time per spin: 27–30 seconds</li><li>Progress loss amplifies pressure</li><li>Final decision carries full weight</li><li>Expected: 2–3 spins</li></ul></div></div></div>
+        <div class="info-3d-card"><div class="icanvas"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="icard"><div class="icard-title"><svg class="icard-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Facts</span></div><div class="icard-body"><h4>Reality Check</h4><ul><li>Threat Level: <span class="diff-stars"><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span><span class="diff-star filled"><svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg></span></span></li><li>Time per spin: 27–30 seconds</li><li>Final decision carries full weight</li><li>Expected: 2–3 spins</li></ul></div></div></div>
       </div>
 
       <div class="desc-box" style="max-width: 800px;">
         <h2>The Final Spin, <span class="highlight-name" id="displayName">Champion</span></h2>
         <p>This is the easiest challenge in the game. Which is why it's here.</p>
         <p>After everything — every reset, every streak, every near win — it all comes down to one decision. No buildup. No recovery. Just a spin.</p>
-        <p>And if it goes wrong, you don't just lose. You go backwards.</p>
+        <p>And if it goes wrong? Let's not think about that.</p>
       </div>
 
       <div class="roulette-container">
@@ -703,6 +707,7 @@
   <script src="assets/js/mobile-nav.js"></script>
   <script src="assets/js/shader-background.js"></script>
   <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
   <script src="assets/js/popup-system.js"></script>
 <script src="assets/js/all-gone.js"></script>
 <script>

@@ -12,7 +12,7 @@ const dealerDialogue = {
   hit: "You want another card? Brave… or foolish.",
   stand: "Standing? Bold. Let's see how that plays out.",
   dealerDraws: "My turn now... let's see what fate has in store.",
-  dealerWins: "Ha! I'm untouchable! Better luck next round."; trackAttempt('blackjack'); if(parseInt(localStorage.getItem('attempts_blackjack')||0)%5===0 && parseInt(localStorage.getItem('attempts_blackjack')||0)>0){setTimeout(function(){showGiveUpPopup(function(){});},800);},
+  dealerWins: "Ha! I'm untouchable! Better luck next round.",
   playerWins: "WHAT?! You got lucky… we'll say skilled.",
   bust: "Oops! Over 21. That's rough.",
   push: "A tie? Well, that's... anticlimactic. Let's go again."
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function createDeck() {
-  var suits = ['♥', '♦', '♣', '♠'];
+  var suits = ['♥︎', '♦︎', '♣︎', '♠︎'];
   var values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   var d = [];
   for (var s = 0; s < suits.length; s++) {
@@ -63,6 +63,13 @@ function getHandValue(hand) {
   return value;
 }
 
+// Draw a card's front: corners plus a big suit in the middle
+function showCardFace(cardDiv, card) {
+  var corner = card.value + '<br>' + card.suit;
+  cardDiv.className = 'card' + (card.suit === '♥︎' || card.suit === '♦︎' ? ' red' : '');
+  cardDiv.innerHTML = '<span class="corner-tl">' + corner + '</span><span class="card-pip">' + card.suit + '</span><span class="corner-br">' + corner + '</span>';
+}
+
 // Add a single card to container with animation
 function addCardToContainer(card, containerId, hidden) {
   var container = document.getElementById(containerId);
@@ -73,12 +80,11 @@ function addCardToContainer(card, containerId, hidden) {
   cardDiv.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
 
   if (hidden) {
-    cardDiv.textContent = '🂠';
-    cardDiv.style.color = '#6b7280';
+    cardDiv.className = 'card card-back';
   } else {
-    var color = (card.suit === '♥' || card.suit === '♦') ? '#ef4444' : '#1f2937';
-    cardDiv.innerHTML = '<span style="color:' + color + '">' + card.value + card.suit + '</span>';
+    showCardFace(cardDiv, card);
   }
+  GlobalAudio.play('card');
 
   container.appendChild(cardDiv);
 
@@ -98,8 +104,8 @@ function revealCard(cardDiv, card) {
   cardDiv.style.transform = 'rotateY(90deg)';
   cardDiv.style.transition = 'transform 0.3s ease';
   setTimeout(function() {
-    var color = (card.suit === '♥' || card.suit === '♦') ? '#ef4444' : '#1f2937';
-    cardDiv.innerHTML = '<span style="color:' + color + '">' + card.value + card.suit + '</span>';
+    showCardFace(cardDiv, card);
+    GlobalAudio.play('card');
     cardDiv.style.transform = 'rotateY(0deg)';
   }, 300);
 }
@@ -109,10 +115,6 @@ async function newGame() {
   if (dealing) return;
   dealing = true;
   attempts++;
-
-  if (window.PlayerStats) {
-    window.PlayerStats.increment('blackjackAttempts');
-  }
 
   deck = createDeck();
   playerHand = [];
@@ -186,7 +188,8 @@ async function hit() {
 
   if (playerValue > 21) {
     updateDealerDialogue(dealerDialogue.bust);
-    endGame(false, 'BUST! You lose! 💥');
+    endGame(false, icon('skull') + ' BUST! You lose!');
+    recordLoss();
   } else if (playerValue === 21) {
     stand();
   } else {
@@ -236,23 +239,30 @@ async function stand() {
 
   if (dealerValue > 21) {
     updateDealerDialogue(dealerDialogue.playerWins);
-    endGame(true, 'Dealer BUSTS! You WIN! 🎉');
+    endGame(true, icon('trophy') + ' Dealer BUSTS! You WIN!');
   } else if (playerValue > dealerValue) {
     updateDealerDialogue(dealerDialogue.playerWins);
-    endGame(true, 'You WIN! 🎉');
+    endGame(true, icon('trophy') + ' You WIN!');
   } else if (playerValue < dealerValue) {
     updateDealerDialogue(dealerDialogue.dealerWins);
-    endGame(false, 'Dealer wins! You lose! 😢');
+    endGame(false, icon('skull') + ' Dealer wins! You lose!');
+    recordLoss();
   } else {
     updateDealerDialogue(dealerDialogue.push);
-    endGame(false, 'PUSH! No ties allowed! Try again! 🔄');
+    endGame(false, icon('repeat') + ' PUSH! No ties allowed! Try again!');
   }
 
   dealing = false;
 }
 
+// A push is not a loss, so it never comes here
+function recordLoss() {
+  setTimeout(function() { handleLoss('blackjack'); }, 1500);
+}
+
 function endGame(won, message) {
   gameActive = false;
+  window.incrementChallengeAttempt();
   document.getElementById('gameResult').innerHTML = '<p style="font-size: 1.5rem; margin-top: var(--spacing-lg); color: ' + (won ? 'var(--accent-green)' : 'var(--accent-red)') + '; font-weight: 700;">' + message + '</p>';
 
   if (won) {
@@ -260,14 +270,11 @@ function endGame(won, message) {
       resetAttempts('blackjack');
       showWinPopup(
         'You Beat The Dealer.',
-        'The dealer is contractually obligated to lose sometimes. Today was that day. Do not read into it. Do not feel good about it. You got lucky and you know it.',
-        null,
-        'bet-nayver.html'
+        'I am contractually obligated to lose sometimes. Today was that day. Do not read into it. Do not feel good about it. You got lucky and you know it.',
+        'bet-nayver.html',
+        true // they beat the dealer, so he says it himself
       );
     }, 4000);
-  } else {
-    // Re-enable new game after loss
-    document.getElementById('hitBtn').disabled = false;
-    document.getElementById('standBtn').disabled = false;
   }
+  // Hit/Stand stay disabled until NEW GAME deals a fresh hand
 }

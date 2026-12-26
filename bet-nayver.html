@@ -10,6 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body>
   <!-- PROFESSIONAL HEADER -->
@@ -46,7 +51,7 @@
       
       <!-- GAME TITLE -->
       <div class="game-title-box">
-        <h2>Challenge 4: Bet & Nay-ver Win</h2>
+        <h1>Challenge 5: Bet & Nay-ver Win</h1>
         <div class="game-subtitle">Horse Race</div>
       </div>
 
@@ -77,18 +82,18 @@
             .horse-select-btn { padding: 14px 22px; font-size: 0.95rem; font-weight: 700; color: white; border-radius: 8px; cursor: inherit; transition: all 0.3s ease; font-family: inherit; background: transparent; letter-spacing: 0.5px; }
             .horse-select-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
             .horse-select-btn.selected { transform: scale(1.05); }
-            #btn1.selected { background: #ef4444 !important; color: #fff !important; border-color: #ef4444 !important; box-shadow: 0 0 20px rgba(239,68,68,0.5); }
-            #btn2.selected { background: #3b82f6 !important; color: #fff !important; border-color: #3b82f6 !important; box-shadow: 0 0 20px rgba(59,130,246,0.5); }
-            #btn3.selected { background: #eab308 !important; color: #000 !important; border-color: #eab308 !important; box-shadow: 0 0 20px rgba(234,179,8,0.5); }
-            #btn4.selected { background: #22c55e !important; color: #fff !important; border-color: #22c55e !important; box-shadow: 0 0 20px rgba(34,197,94,0.5); }
-            #btn5.selected { background: #a855f7 !important; color: #fff !important; border-color: #a855f7 !important; box-shadow: 0 0 20px rgba(168,85,247,0.5); }
-            .lane-winner-1 { box-shadow: 0 0 30px rgba(239,68,68,0.8), 0 0 60px rgba(239,68,68,0.4), inset 0 0 20px rgba(239,68,68,0.25) !important; border-color: #ef4444 !important; background: rgba(239,68,68,0.12) !important; }
-            .lane-winner-2 { box-shadow: 0 0 30px rgba(59,130,246,0.8), 0 0 60px rgba(59,130,246,0.4), inset 0 0 20px rgba(59,130,246,0.25) !important; border-color: #3b82f6 !important; background: rgba(59,130,246,0.12) !important; }
-            .lane-winner-3 { box-shadow: 0 0 30px rgba(234,179,8,0.8), 0 0 60px rgba(234,179,8,0.4), inset 0 0 20px rgba(234,179,8,0.25) !important; border-color: #eab308 !important; background: rgba(234,179,8,0.12) !important; }
-            .lane-winner-4 { box-shadow: 0 0 30px rgba(34,197,94,0.8), 0 0 60px rgba(34,197,94,0.4), inset 0 0 20px rgba(34,197,94,0.25) !important; border-color: #22c55e !important; background: rgba(34,197,94,0.12) !important; }
-            .lane-winner-5 { box-shadow: 0 0 30px rgba(168,85,247,0.8), 0 0 60px rgba(168,85,247,0.4), inset 0 0 20px rgba(168,85,247,0.25) !important; border-color: #a855f7 !important; background: rgba(168,85,247,0.12) !important; }
+            #btn1.selected { background: #ef4444 !important; color: #fff !important; border-color: #ef4444 !important; box-shadow: none; }
+            #btn2.selected { background: #3b82f6 !important; color: #fff !important; border-color: #3b82f6 !important; box-shadow: none; }
+            #btn3.selected { background: #eab308 !important; color: #000 !important; border-color: #eab308 !important; box-shadow: none; }
+            #btn4.selected { background: #22c55e !important; color: #fff !important; border-color: #22c55e !important; box-shadow: none; }
+            #btn5.selected { background: #a855f7 !important; color: #fff !important; border-color: #a855f7 !important; box-shadow: none; }
+            .lane-winner-1 { box-shadow: none !important; border-color: #ef4444 !important; background: rgba(239,68,68,0.12) !important; }
+            .lane-winner-2 { box-shadow: none !important; border-color: #3b82f6 !important; background: rgba(59,130,246,0.12) !important; }
+            .lane-winner-3 { box-shadow: none !important; border-color: #eab308 !important; background: rgba(234,179,8,0.12) !important; }
+            .lane-winner-4 { box-shadow: none !important; border-color: #22c55e !important; background: rgba(34,197,94,0.12) !important; }
+            .lane-winner-5 { box-shadow: none !important; border-color: #a855f7 !important; background: rgba(168,85,247,0.12) !important; }
             .race-btn { position: relative; overflow: hidden; }
-            .race-btn .horse-anim { position: absolute; left: -40px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; opacity: 0; transition: 0.4s ease-in-out; line-height: 1; }
+            .race-btn .horse-anim { position: absolute; left: -40px; top: 50%; transform: translateY(-50%); width: 34px; opacity: 0; transition: 0.4s ease-in-out; }
             .race-btn .btn-text { transition: 0.3s; }
             .race-btn:not(:disabled):hover .btn-text { opacity: 0; }
             .race-btn:not(:disabled):hover .horse-anim { opacity: 1; left: 15px; }
@@ -98,23 +103,23 @@
           <div style="background: rgba(0,0,0,0.25); border: 5px solid #ffffff; border-radius: 15px; padding: var(--spacing-md); margin: var(--spacing-lg) auto; max-width: 100%; position: relative; backdrop-filter: blur(8px);">
 
             <div id="lane1" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
-              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">🏇🏾 #1 Thunder Bolt</span>
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#1 Thunder Bolt</span>
               <div id="progress1" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(239,68,68,0.7), rgba(239,68,68,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
             </div>
             <div id="lane2" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
-              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">🏇 #2 Lightning Strike</span>
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#2 Lightning Strike</span>
               <div id="progress2" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(59,130,246,0.7), rgba(59,130,246,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
             </div>
             <div id="lane3" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
-              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">🏇🏻 #3 Midnight Runner</span>
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#3 Midnight Runner</span>
               <div id="progress3" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(234,179,8,0.7), rgba(234,179,8,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
             </div>
             <div id="lane4" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
-              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">🏇🏼 #4 Golden Gallop</span>
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#4 Golden Gallop</span>
               <div id="progress4" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(34,197,94,0.7), rgba(34,197,94,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
             </div>
             <div id="lane5" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
-              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">🏇🏽 #5 Storm Chaser</span>
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#5 Storm Chaser</span>
               <div id="progress5" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(168,85,247,0.7), rgba(168,85,247,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
             </div>
           </div>
@@ -132,7 +137,7 @@
 
           <button class="btn-primary race-btn" onclick="startRace()" id="raceBtn" disabled>
             <span class="btn-text">Start Race</span>
-            <span class="horse-anim">🏇</span>
+            <img class="horse-anim" src="assets/images/horse.svg" alt="">
           </button>
 
           <div id="resultMessage" style="margin-top: var(--spacing-lg); text-align: center; font-size: 1.3rem; font-weight: 700;"></div>
@@ -141,6 +146,9 @@
 
 
   
+    </div>
+  </main>
+
   <div class="audio-control-float">
     <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
     <label for="audioToggle" class="audio-toggle">
@@ -210,6 +218,7 @@
   <script src="assets/js/mobile-nav.js"></script>
   <script src="assets/js/shader-background.js"></script>
   <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
   <script src="assets/js/popup-system.js"></script>
 <script src="assets/js/bet-nayver.js"></script>
 <script>

@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Issue: The Game</title>
+  <title>Hall of Legends | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/animations.css">
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
 </head>
 <body>
   <!-- PROFESSIONAL HEADER -->
@@ -31,6 +35,7 @@
           <li><a href="rules.html">Rules</a></li>
           
           <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -44,7 +49,7 @@
     <!-- Page Title -->
     <div class="hero-section" style="text-align: center; padding: var(--spacing-xl) var(--spacing-md);">
       <h1 style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--spacing-sm); color: #ffffff;">
-        🏆 HALL OF LEGENDS 🏆
+        Hall of Legends
       </h1>
       <p style="font-size: clamp(0.9rem, 2vw, 1.2rem); color: rgba(255,255,255,0.7);">
         The Elite Few Who Actually Made It
@@ -64,7 +69,7 @@
       <div class="challenge-container">
         <div class="challenge-card-page">
           <h3 style="text-align: center; margin-bottom: var(--spacing-xl);">
-            🏆 Top Champions 🏆
+            Best runs on this device
           </h3>
 
           <div id="leaderboardList" style="max-width: 800px; margin: 0 auto;">
@@ -72,14 +77,13 @@
           </div>
 
           <div id="emptyState" style="display: none; text-align: center; padding: var(--spacing-2xl); color: rgba(255,255,255,0.7);">
-            <p style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">😔</p>
             <p style="font-size: 1.2rem;">No legends yet...</p>
             <p style="margin-top: var(--spacing-sm);">Be the first to conquer Skill Issue: The Game!</p>
           </div>
 
           <div style="text-align: center; margin-top: var(--spacing-2xl);">
             <a href="index.html" class="btn-primary" style="text-decoration: none; display: inline-block;">
-              🏠 Back to Home
+              Back to Home
             </a>
           </div>
         </div>
@@ -108,11 +112,12 @@
   </div>
 
   <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
 
   <script>
     // Load and display leaderboard
     function loadLeaderboard() {
-      const leaderboardData = JSON.parse(localStorage.getItem('leaderboard')) || [];
+      const leaderboardData = window.GameLeaderboard.getTop10();
       const leaderboardList = document.getElementById('leaderboardList');
       const emptyState = document.getElementById('emptyState');
 
@@ -121,15 +126,11 @@
         return;
       }
 
-      // Sort by time (fastest first)
-      leaderboardData.sort((a, b) => a.timePlayed - b.timePlayed);
-
       let html = '';
       leaderboardData.forEach((entry, index) => {
         const rank = index + 1;
-        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+        const medal = '#' + rank;
         const timeFormatted = formatTime(entry.timePlayed);
-        const successRate = entry.totalAttempts > 0 ? Math.round((1 / entry.totalAttempts) * 100) : 0;
 
         html += `
           <div style="background: ${rank <= 3 ? 'rgba(212, 175, 55, 0.1)' : 'rgba(255, 255, 255, 0.05)'}; 
@@ -142,18 +143,18 @@
                       gap: var(--spacing-md);
                       align-items: center;">
             
-            <div style="font-size: 2.5rem; text-align: center;">
+            <div style="font-size: 1.8rem; font-weight: 700; text-align: center;">
               ${medal}
             </div>
 
             <div>
               <div style="font-size: 1.5rem; font-weight: 700; color: #ffffff; margin-bottom: var(--spacing-xs);">
-                ${entry.userName}
+                ${window.GameLeaderboard.escapeHtml(entry.name)}
               </div>
               <div style="display: flex; gap: var(--spacing-lg); font-size: 0.9rem; color: rgba(255,255,255,0.7);">
-                <span>⏱️ ${timeFormatted}</span>
-                <span>🎯 ${entry.totalAttempts} attempts</span>
-                <span>✅ ${successRate}%</span>
+                <span>${timeFormatted}</span>
+                <span>${Number(entry.totalAttempts) || 0} attempts</span>
+                <span>${Number(entry.successRate) || 0}% success</span>
               </div>
             </div>
 
@@ -269,6 +270,7 @@
 })();
 </script>
 <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
 <script>
 (function(){
   var t=document.title;

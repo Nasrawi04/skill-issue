@@ -1,6 +1,6 @@
 // Five Card Funeral — Higher / Lower streak game
 var values = ['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
-var suits = ['♠','♥','♦','♣'];
+var suits = ['♠︎','♥︎','♦︎','♣︎'];
 var streak = 0;
 var currentCard = null;
 var guessing = false;
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function getVal(card) { return values.indexOf(card.value); }
-function isRed(suit) { return suit === '♥' || suit === '♦'; }
+function isRed(suit) { return suit === '♥︎' || suit === '♦︎'; }
 
 function randomCard() {
   return { value: values[Math.floor(Math.random() * values.length)], suit: suits[Math.floor(Math.random() * suits.length)] };
@@ -52,6 +52,9 @@ function guess(type) {
   if (guessing) return;
   guessing = true;
 
+  // One attempt = one streak, counted on its first guess
+  if (streak === 0) window.incrementChallengeAttempt();
+
   document.getElementById('higherContainer').classList.add('disabled');
   document.getElementById('lowerContainer').classList.add('disabled');
 
@@ -68,6 +71,7 @@ function guess(type) {
 
   setTimeout(function() {
     displayCard(nextCard);
+    GlobalAudio.play(correct ? 'good' : 'bad');
     el.classList.remove('flipping');
 
     if (correct) {
@@ -83,7 +87,6 @@ function guess(type) {
         showWinPopup(
           'Five In A Row.',
           'You guessed higher or lower five times without collapsing. This is the intellectual equivalent of guessing heads five times. We are unimpressed but we will let you through.',
-          null,
           'roll-again.html'
         );
       }, 3000);
@@ -109,6 +112,7 @@ function guess(type) {
         document.getElementById('resultMessage').innerHTML = '';
         drawNewCard(false);
         guessing = false;
+        handleLoss('fivecard');
         document.getElementById("higherRadio").checked = false;
         document.getElementById("lowerRadio").checked = false;
         document.getElementById('higherContainer').classList.remove('disabled');

@@ -109,7 +109,7 @@
       text-align: center;
     }
     .odds-cell .odds-label {
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 4px;
       text-transform: uppercase;
@@ -134,6 +134,10 @@
       padding-bottom: 2rem;
     }
   </style>
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
 </head>
 <body>
   <header class="site-header">
@@ -162,7 +166,7 @@
 
       <div class="rules-header">
         <div class="rules-label">Challenge Rules</div>
-        <h2 class="rules-title">Just Roll Again</h2>
+        <h1 class="rules-title">Just Roll Again</h1>
         <p class="rules-subtitle">Simple probability. Repeated until success.</p>
       </div>
 
@@ -172,15 +176,6 @@
 <li>Match both dice (doubles) to win.</li>
 <li>Any other result — roll again.</li>
 <li>Unlimited attempts.</li></ul>
-      </div>
-
-      <div class="rules-box">
-        <div class="rules-box-heading">How It Actually Works</div>
-        <ul><li>36 total possible outcomes.</li>
-<li>6 winning combinations (1-1, 2-2, 3-3, 4-4, 5-5, 6-6).</li>
-<li>Each roll is completely independent.</li>
-<li>No streak tracking. No memory.</li>
-<li>RNG resets every single roll.</li></ul>
       </div>
 
       <div class="rules-box">
@@ -201,14 +196,6 @@
         <div class="odds-value">Valid</div>
         <div class="odds-sub">variance is real</div>
       </div></div>
-      </div>
-
-      <div class="rules-box">
-        <div class="rules-box-heading">Reality Notes</div>
-        <ul><li>Being due for a win is false — the dice have no memory.</li>
-<li>Variance creates long streaks that feel targeted.</li>
-<li>This is mathematically simple and emotionally brutal.</li>
-<li>The longer it goes, the worse it feels. That is normal.</li></ul>
       </div>
 
       <div class="rules-cta">
@@ -259,6 +246,7 @@
   <script src="assets/js/mobile-nav.js"></script>
   <script src="assets/js/shader-background.js"></script>
   <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
   <script>
   (function(){
     var nav = document.querySelector('.main-nav ul');

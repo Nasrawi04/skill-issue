@@ -3,64 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skill Issue: The Game</title>
+  <title>Jackpot! | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/animations.css">
-  <style>
-    body {
-      overflow-y: auto;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    }
-
-    main {
-      min-height: calc(100vh - 180px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      margin-top: -60px;
-    }
-
-    .loading-container {
-      max-width: 800px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .jackpot-title {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      color: #ffffff;
-      text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
-      animation: pulse 1s ease-in-out infinite;
-      margin-bottom: var(--spacing-xl);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-    }
-
-    .countdown-clock {
-      font-size: clamp(3rem, 8vw, 5rem);
-      color: #ef4444;
-      font-weight: 900;
-      margin: var(--spacing-xl) 0;
-      text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
-      font-family: 'Orbitron', monospace;
-      line-height: 1;
-    }
-
-    .troll-message {
-      font-size: clamp(1rem, 2vw, 1.4rem);
-      color: rgba(255,255,255,0.7);
-      margin: var(--spacing-xl) 0;
-      min-height: 60px;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-  </style>
+  <meta name="description" content="Nine luck-based challenges. Zero mercy. Skill Issue: The Game is proof that luck hates you specifically.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/slots.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body>
   <!-- PROFESSIONAL HEADER -->
@@ -89,19 +44,13 @@
   
 
 
-  <main>
-    <div class="loading-container">
-      <div class="jackpot-title">
-        🎰 JACKPOT! 🎰
-      </div>
-
-      <div class="countdown-clock" id="countdownClock">
-        1:00:00
-      </div>
-
-      <div class="troll-message" id="trollMessage">
-        1 HOUR remaining?! Yeah… this might take a lifetime… 😬
-      </div>
+  <main class="wait-page">
+    <div class="wait-machine">
+      <div class="slot-bulbs" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i></div>
+      <div class="wait-reels" id="wonReels" aria-hidden="true"></div>
+      <h1>JACKPOT!</h1>
+      <div class="wait-clock"><i data-icon="clock"></i><span id="countdownClock">1:00:00</span></div>
+      <p class="wait-message" id="trollMessage">1 HOUR remaining?! Yeah… this might take a lifetime…</p>
     </div>
   </main>
 
@@ -126,6 +75,9 @@
   <script src="assets/js/audio-system.js"></script>
   <script src="assets/js/stats-system.js"></script>
   <script>
+    const wonSymbol = icon(sessionStorage.getItem('jackpotSymbol')) || icon('seven');
+    document.getElementById('wonReels').innerHTML = `<i>${wonSymbol}</i>`.repeat(3);
+
     const trollMessages = [
       "1 HOUR remaining?! Yeah… this might take a lifetime…",
       "We hope you didn't have any plans today…",
@@ -169,11 +121,11 @@
       // When complete
       if (progress >= 100) {
         clearInterval(interval);
+        window.PlayerStats.finishJackpotWait();
         
         document.getElementById('countdownClock').textContent = '0:59:30';
         document.getElementById('trollMessage').innerHTML = 
-          '<span style="font-size: 1.8rem; color: #ffffff; font-weight: 900;">HAHA GOTCHA! 😈</span><br>' +
-          '<span style="font-size: 1.3rem;">We were never going to make you wait a full hour...<br>But you believed it for a second, didn\'t you? Priceless.</span>';
+          `<b>${icon('devil')} HAHA GOTCHA!</b>We were never going to make you wait a full hour... But you believed it for a second, didn't you? Priceless.`;
         
         setTimeout(() => {
           window.location.href = 'deck-of-disappointment.html';
@@ -226,6 +178,7 @@
     setInterval(function(){show(false);},6000);
   })();
   </script>
+<script src="assets/js/mobile-nav.js"></script>
 <script src="assets/js/shader-background.js"></script>
 <script>
 (function(){
@@ -265,6 +218,7 @@
 })();
 </script>
 <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
 <script>
 (function(){
   var t=document.title;

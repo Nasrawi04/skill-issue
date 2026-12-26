@@ -14,6 +14,9 @@ function updateCommentary(msg) {
 function flipCoin(choice) {
   if (flipping) return;
   flipping = true;
+
+  // One attempt = one streak, counted on its first flip
+  if (streak === 0) window.incrementChallengeAttempt();
   document.getElementById('headsBtn').disabled = true;
   document.getElementById('tailsBtn').disabled = true;
   document.getElementById('resultMessage').innerHTML = '';
@@ -25,6 +28,7 @@ function flipCoin(choice) {
   var result = Math.random() < 0.5 ? 'heads' : 'tails';
   updateCommentary("Flipping...");
 
+  GlobalAudio.play('start');
   chipEl.classList.add('spinning');
 
   setTimeout(function() {
@@ -34,6 +38,7 @@ function flipCoin(choice) {
     setTimeout(function() {
       lbl.textContent = result.toUpperCase();
       lbl.classList.add('show');
+      GlobalAudio.play(choice === result ? 'good' : 'bad');
 
       if (choice === result) {
         streak++;
@@ -46,7 +51,6 @@ function flipCoin(choice) {
             showWinPopup(
               'Three In A Row.',
               'A coin. Three flips. You got them all right. A child could do this. Many children have done this. You are now among them. Well done.',
-              null,
               'all-gone.html'
             );
           }, 3000);
@@ -67,6 +71,7 @@ function flipCoin(choice) {
           lbl.classList.remove('show');
           chipEl.style.transform = 'rotateY(90deg)';
           flipping = false;
+          handleLoss('flip');
           document.getElementById('headsBtn').disabled = false;
           document.getElementById('tailsBtn').disabled = false;
         }, 1500);

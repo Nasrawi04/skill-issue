@@ -5,30 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Enter your name to begin Skill Issue: The Game">
   <meta name="author" content="Mohammad Nasser">
-  <title>Skill Issue: The Game</title>
+  <title>Enter Your Name | Skill Issue: The Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <style>
     /* Cool fonts override */
     body {
-      font-family: 'Rajdhani', sans-serif;
+      font-family: var(--font-body);
       font-weight: 500;
     }
     
     h1, h2, h3, h4, h5, h6 {
-      font-family: 'Orbitron', sans-serif;
+      font-family: var(--font-heading);
       font-weight: 700;
     }
     
     .site-title {
-      font-family: 'Orbitron', sans-serif;
+      font-family: var(--font-heading);
       font-weight: 900;
       letter-spacing: 3px;
     }
@@ -121,7 +120,7 @@
       transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
       position: relative;
       z-index: 3;
-      font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+      font-family: var(--font-heading);
       letter-spacing: 0.5px;
     }
 
@@ -152,7 +151,7 @@
       transform: translateZ(50px);
       z-index: 4;
       border: 2px solid #ffffff;
-      font-family: 'Orbitron', sans-serif;
+      font-family: var(--font-heading);
       letter-spacing: 1px;
     }
 
@@ -175,7 +174,7 @@
       outline: 0.1875em solid transparent;
       transition: outline 0.1s linear;
       border: none;
-      font-family: 'Orbitron', sans-serif;
+      font-family: var(--font-heading);
       font-weight: 700;
       font-size: 0.9rem;
     }
@@ -248,6 +247,10 @@
       }
     }
   </style>
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <script src="assets/js/icons.js"></script>
 </head>
 <body class="name-game-page">
   <!-- PROFESSIONAL HEADER -->
@@ -269,6 +272,7 @@
           <li><a href="rules.html">Rules</a></li>
           
           <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -287,7 +291,7 @@
       <!-- RIGHT SIDEBAR: Probability -->
       
       <div class="desc-box">
-        <h2>Welcome, Brave (or Foolish) Soul</h2>
+        <h1>Welcome, Brave (or Foolish) Soul</h1>
         <p>
           You've made it to the starting line. From here on out, things get progressively more challenging, more frustrating, and honestly, pretty ridiculous.
         </p>
@@ -303,7 +307,7 @@
           Are you sure you're ready?
         </p>
         <p style="font-weight: 700; color: #ffffff; text-align: center;">
-          Still here? Alright then. Let's begin. 😎
+          Still here? Alright then. Let's begin.
         </p>
         
         <div style="text-align: center; margin-bottom: var(--spacing-sm);">
@@ -324,7 +328,7 @@
         
         <div id="trollMessage" style="display: none; margin-top: var(--spacing-sm); background: rgba(255, 215, 0, 0.2); border: 1px solid #ffffff; border-radius: var(--radius-md); padding: var(--spacing-md); text-align: center;">
           <p style="font-size: 1.1rem; color: #ffffff; font-weight: 700; margin-bottom: var(--spacing-xs);">
-            😂 SERIOUSLY?! 😂
+            SERIOUSLY?!
           </p>
           <p style="font-size: 0.95rem; color: #ffffff; line-height: 1.4;">
             You haven't even STARTED yet and you're already giving up?! 
@@ -340,7 +344,7 @@
 
       <div class="challenge-container">
         <div class="challenge-card-page" style="padding: var(--spacing-lg); max-width: 550px;">
-          <div class="challenge-icon-large" style="font-size: 3rem; margin-bottom: var(--spacing-sm);">📝</div>
+          <div class="challenge-icon-large" style="font-size: 3rem; margin-bottom: var(--spacing-sm);" data-icon="badge"></div>
           <h3 style="font-size: 1.4rem; margin-bottom: var(--spacing-md);">Step 1: Identity Verification</h3>
           <p class="instruction-text" style="font-size: 0.95rem; margin-bottom: var(--spacing-md);">
             Enter your name below. This will be your identifier throughout the challenge and will appear on the leaderboard.
@@ -367,7 +371,7 @@
           <span class="char-counter" style="margin-top: 0.5rem; display: block;"><span id="charCount">0</span>/30</span>
           
           <div id="errorMessage" class="error-message" style="display: none;">
-            🚨 Hold up! We need SOME kind of name. Even "Bob" would work. Try again.
+            <i data-icon="alert"></i> Hold up! We need SOME kind of name. Even "Bob" would work. Try again.
           </div>
           
           <button id="startButton" class="btn-primary" onclick="submitName()" style="margin-top: var(--spacing-md);">
@@ -375,7 +379,7 @@
           </button>
           
           <div class="fun-fact" style="margin-top: var(--spacing-md); padding: var(--spacing-sm);">
-            <p class="fun-fact-label" style="font-size: 0.9rem;">💡 Pro Tip:</p>
+            <p class="fun-fact-label" style="font-size: 0.9rem;"><i data-icon="bulb"></i> Pro Tip:</p>
             <p class="fun-fact-text" style="font-size: 0.85rem;">
               Choose a name you're proud of—it'll appear on the leaderboard if you complete the challenge!
             </p>
@@ -495,33 +499,12 @@
       
       // Save name to localStorage
       localStorage.setItem('userName', name);
-      localStorage.setItem('startTime', new Date().toISOString());
-      
-      // Start the challenge timer
-      if (typeof window.startChallengeTimer === 'function') {
-        window.startChallengeTimer();
-      }
-      
-      // Initialize stats
-      if (!localStorage.getItem('stats')) {
-        localStorage.setItem('stats', JSON.stringify({
-          bjAttempts: 0,
-          horseAttempts: 0,
-          diceAttempts: 0,
-          rouletteAttempts: 0,
-          totalRestarts: 0,
-          passwordStep: 0
-        }));
-      }
+      window.PlayerStats.startRun(name);
       
       // Button loading state
       const btn = document.getElementById('startButton');
-      btn.textContent = '🚀 Launching You Into The Abyss...';
+      btn.textContent = 'Launching You Into The Abyss...';
       btn.disabled = true;
-      
-      // START TRACKING HERE - After name is entered
-      localStorage.setItem('challengeStartTime', Date.now().toString());
-      localStorage.setItem('attempts_the-password.html', '0');
       
       // Redirect after short delay
       setTimeout(() => {
@@ -603,8 +586,6 @@
     setInterval(function(){show(false);},6000);
   })();
   </script>
-  <script src="assets/js/stats-reset.js"></script>
-  <script src="assets/js/stats-tracker.js"></script>
   <script src="assets/js/mobile-nav.js"></script>
 <script src="assets/js/shader-background.js"></script>
 <script>
@@ -645,6 +626,7 @@
 })();
 </script>
 <script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
 <script>
 (function(){
   var t=document.title;

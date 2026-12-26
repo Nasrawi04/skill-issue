@@ -1,0 +1,101 @@
+/* Slot machine, plus the two waiting screens that follow it */
+.slot-machine { width: min(100% - 60px, 500px); margin: 1.5rem auto 1rem; position: relative; left: -14px; --cell: 96px; }
+
+/* Sign on top */
+.slot-sign {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  margin: 0 auto -14px;
+  padding: 1.35rem 1rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(180deg, #c21a30, #7c0f1f);
+  border: 4px solid var(--gold);
+  border-radius: 90px 90px 14px 14px;
+}
+.slot-sign h3 { margin: 0; font: 700 1.75rem/1 var(--font-heading); letter-spacing: 1px; color: #fff3cf; text-transform: uppercase; text-shadow: 0 3px 0 #4d0611; }
+.slot-bulbs { display: flex; justify-content: center; gap: 12px; margin-top: 0.8rem; }
+.slot-bulbs i { width: 9px; height: 9px; border-radius: 50%; background: #6b4a12; animation: bulb 1.2s steps(1) infinite; animation-delay: calc(var(--n) * 0.12s); }
+@keyframes bulb { 0% { background: #ffe9a3; } 30% { background: #6b4a12; } }
+.slot-machine.spinning .slot-bulbs i { animation-duration: 0.5s; }
+
+/* Body */
+.slot-body {
+  position: relative;
+  padding: 30px 22px 20px;
+  background: linear-gradient(90deg, #5a0a16, #a81a2c 12%, #b81e32 50%, #a81a2c 88%, #5a0a16);
+  border: 4px solid var(--gold);
+  border-radius: 22px 22px 12px 12px;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45);
+}
+.slot-window { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; background: #17090c; border: 5px solid #d8d3c6; border-radius: 12px; }
+.slot-reel { position: relative; height: calc(var(--cell) * 1.7); overflow: hidden; border-radius: 5px; background: #fbf8ee; }
+.slot-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 10, 0.75), transparent 30%, transparent 70%, rgba(20, 8, 10, 0.75)); }
+.slot-strip { transform: translateY(calc(var(--cell) * (0.35 - var(--pos)))); }
+.slot-cell { display: grid; place-items: center; height: var(--cell); }
+.slot-art { width: 72%; max-width: calc(var(--cell) * 0.78); }
+/* Pay line */
+.slot-window::before, .slot-window::after { content: ""; position: absolute; z-index: 2; top: 50%; border: 9px solid transparent; transform: translateY(-50%); }
+.slot-window::before { left: -4px; border-left-color: #ffd65a; }
+.slot-window::after { right: -4px; border-right-color: #ffd65a; }
+.slot-machine.won .slot-reel { background: #ffe9a3; }
+.slot-machine.won .slot-strip { animation: slotWin 0.4s ease-in-out 4 alternate; }
+@keyframes slotWin { to { scale: 1.06; } }
+
+/* Little readouts nobody asked for */
+.slot-meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.slot-meters div { padding: 0.45rem 0.3rem; text-align: center; background: #17090c; border: 2px solid #5a0a16; border-radius: 8px; }
+.slot-meters span { display: block; font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); }
+.slot-meters b { font: 700 1.05rem var(--font-heading); color: #ff7a6b; }
+
+.slot-commentary { min-height: 3.2em; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.9rem; font-size: 0.98rem; line-height: 1.4; text-align: left; color: #fff; background: rgba(0, 0, 0, 0.38); border-radius: 8px; }
+.slot-commentary svg { flex: none; }
+
+/* Coin tray */
+.slot-tray { display: grid; place-items: center; min-height: 92px; margin: 0 -10px; padding: 1rem; text-align: center; color: #fff; background: linear-gradient(180deg, #17090c, #33131a); border: 4px solid var(--gold); border-top-width: 10px; border-radius: 10px 10px 26px 26px; }
+.slot-tray .big { font: 700 1.6rem/1.2 var(--font-heading); color: #ffd65a; }
+.slot-tray .bad { color: #ff7a6b; }
+.slot-tray p { margin: 0.3rem 0 0; color: rgba(255, 255, 255, 0.85); }
+
+/* Lever: a real button that swings down */
+.slot-lever { position: absolute; right: -58px; top: 34%; width: 58px; height: 170px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 500px; }
+.slot-lever::before { content: ""; position: absolute; left: 0; top: 66px; width: 30px; height: 42px; background: linear-gradient(180deg, #f0ece2, #8d877a); border-radius: 0 10px 10px 0; }
+.lever-arm { position: absolute; left: 21px; bottom: 82px; width: 11px; height: 82px; border-radius: 6px; background: linear-gradient(90deg, #8d877a, #fff, #8d877a); transform-origin: bottom; transition: transform 0.35s cubic-bezier(0.5, 0, 0.3, 1.3); }
+.lever-ball { position: absolute; left: 50%; top: -22px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9aa2, #d3172a 45%, #6d0c19); }
+.slot-lever:hover .lever-arm { transform: rotateX(25deg); }
+.slot-lever.pulling .lever-arm { transform: rotateX(165deg); }
+.slot-lever:focus-visible { outline: 3px solid #ffd65a; outline-offset: 4px; border-radius: 12px; }
+.lever-label { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 0.95rem var(--font-heading); color: #fff; }
+
+@media (max-width: 560px) {
+  .slot-machine { width: calc(100% - 46px); left: -20px; --cell: 74px; }
+  .slot-sign h3 { font-size: 1.15rem; }
+  .slot-bulbs { gap: 8px; }
+  .slot-body { padding: 26px 12px 14px; }
+  .slot-meters { gap: 5px; }
+  .slot-meters b { font-size: 0.9rem; }
+  .slot-lever { right: -50px; width: 50px; top: 24%; }
+  .lever-arm { left: 18px; }
+  .lever-ball { width: 32px; height: 32px; margin-left: -16px; }
+}
+
+/* ---------- Waiting screens ---------- */
+.wait-page { display: grid; place-items: center; min-height: calc(100vh - 260px); padding: 2rem 1.25rem; }
+.wait-machine { width: min(100%, 620px); padding: 2.25rem 1.5rem; text-align: center; background: linear-gradient(180deg, #b81e32, #5a0a16); border: 4px solid var(--gold); border-radius: 28px; box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45); }
+.wait-machine .slot-bulbs { margin: 0 0 1.5rem; }
+.wait-reels { display: flex; justify-content: center; gap: 8px; margin-bottom: 1.25rem; }
+.wait-reels i { width: 74px; padding: 10px; background: #fbf8ee; border-radius: 8px; }
+.wait-reels .slot-art { display: block; width: 100%; max-width: none; }
+.wait-machine h1 { margin: 0 0 1.25rem; font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1.05; color: #fff3cf; }
+.wait-clock { display: flex; align-items: center; justify-content: center; gap: 0.35em; padding: 0.9rem 0.5rem; font: 700 clamp(2rem, 10vw, 4rem)/1 'Orbitron', monospace; font-variant-numeric: tabular-nums; color: #ff5b4d; background: #17090c; border: 4px solid #d8d3c6; border-radius: 14px; }
+.wait-clock i { display: grid; font-size: 0.8em; color: #ffd65a; }
+.wait-clock .icon-svg { width: 1em; height: 1em; }
+.clock-minute, .clock-hour { transform-origin: 12px 12px; animation: clockTurn 4s linear infinite; }
+.clock-hour { animation-duration: 48s; }
+@keyframes clockTurn { to { transform: rotate(360deg); } }
+.hourglass-turn { animation: sandTurn 3s ease-in-out infinite; }
+@keyframes sandTurn { 0%, 70% { transform: rotate(0); } 100% { transform: rotate(180deg); } }
+.wait-message { min-height: 4.8em; margin: 1.25rem 0 0; font-size: 1.15rem; line-height: 1.6; color: #fff; }
+.wait-message b { display: flex; align-items: center; justify-content: center; gap: 0.4em; font: 700 1.8rem var(--font-heading); }
+.wait-track { height: 14px; margin-top: 1.25rem; overflow: hidden; background: #17090c; border-radius: 7px; }
+.wait-track div { width: 0; height: 100%; background: #ffd65a; }

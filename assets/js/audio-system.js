@@ -1,107 +1,58 @@
 /* ==========================================
-   SIMPLE AUDIO SYSTEM - 2 FILES ONLY
-   Background music for all pages + Victory music
+   SOUND EFFECTS - generated in the browser, no audio files needed
+   Use: GlobalAudio.play('win')
    ========================================== */
-
-// Global Audio Manager - Add to every page
 const GlobalAudio = {
-  bgMusic: null,
-  victoryMusic: null,
-  isMuted: false,
-  
-  // Initialize audio system
-  init: function() {
-    // Background music (plays on all pages except victory)
-    this.bgMusic = new Audio('assets/audio/background.mp3');
-    this.bgMusic.loop = true;
-    this.bgMusic.volume = 0.15; // Low volume (15%)
-    
-    // Victory music (plays only on victory.html)
-    this.victoryMusic = new Audio('assets/audio/victory.mp3');
-    this.victoryMusic.loop = true;
-    this.victoryMusic.volume = 0.4; // Higher for celebration (40%)
-    
-    // Load mute preference
-    const savedMute = localStorage.getItem('audioMuted');
-    if (savedMute === 'true') {
-      this.isMuted = true;
-      this.bgMusic.muted = true;
-      this.victoryMusic.muted = true;
-    }
+  context: null,
+  isMuted: localStorage.getItem('audioMuted') === 'true',
+
+  // Each note: [frequency, start delay, length, volume, wave]
+  sounds: {
+    tick: [[900, 0, 0.03, 0.05, 'square']],
+    card: [[420, 0, 0.05, 0.08, 'triangle']],
+    start: [[330, 0, 0.1, 0.1, 'triangle'], [495, 0.1, 0.14, 0.1, 'triangle']],
+    good: [[660, 0, 0.1, 0.1, 'triangle'], [880, 0.09, 0.16, 0.1, 'triangle']],
+    bad: [[220, 0, 0.16, 0.1, 'sawtooth'], [160, 0.14, 0.26, 0.1, 'sawtooth']],
+    win: [[523, 0, 0.14, 0.12, 'triangle'], [659, 0.12, 0.14, 0.12, 'triangle'], [784, 0.24, 0.14, 0.12, 'triangle'], [1047, 0.36, 0.4, 0.12, 'triangle']],
+    lose: [[392, 0, 0.22, 0.1, 'sawtooth'], [370, 0.22, 0.22, 0.1, 'sawtooth'], [349, 0.44, 0.22, 0.1, 'sawtooth'], [311, 0.66, 0.55, 0.1, 'sawtooth']]
   },
-  
-  // Start background music
-  startBackground: function() {
-    if (this.bgMusic && !this.isMuted) {
-      this.bgMusic.play().catch(e => console.log('Audio autoplay blocked'));
-    }
+
+  // Browsers only allow sound after the player has clicked or pressed something
+  unlock() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!this.context && AudioContext) this.context = new AudioContext();
+    if (this.context && this.context.state === 'suspended') this.context.resume();
   },
-  
-  // Start victory music
-  startVictory: function() {
-    // Stop background music
-    if (this.bgMusic) {
-      this.bgMusic.pause();
-      this.bgMusic.currentTime = 0;
-    }
-    
-    // Start victory music
-    if (this.victoryMusic && !this.isMuted) {
-      this.victoryMusic.play().catch(e => console.log('Audio autoplay blocked'));
-    }
+
+  play(name) {
+    const ctx = this.context;
+    if (this.isMuted || !ctx || ctx.state !== 'running') return;
+    this.sounds[name].forEach(([frequency, delay, length, volume, wave]) => {
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.value = frequency;
+      gain.gain.setValueAtTime(volume, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + length);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + length);
+    });
   },
-  
-  // Toggle mute/unmute
-  toggleMute: function() {
+
+  toggleMute() {
     this.isMuted = !this.isMuted;
-    
-    if (this.bgMusic) this.bgMusic.muted = this.isMuted;
-    if (this.victoryMusic) this.victoryMusic.muted = this.isMuted;
-    
-    // Save preference
-    localStorage.setItem('audioMuted', this.isMuted);
-    
-    // Update button if it exists
-    this.updateMuteButton();
-    
-    return this.isMuted;
-  },
-  
-  // Update mute button text
-  updateMuteButton: function() {
-    const muteBtn = document.getElementById('muteBtn');
-    if (muteBtn) {
-      muteBtn.textContent = this.isMuted ? '🔇 UNMUTE' : '🔊 MUTE';
-      muteBtn.style.background = this.isMuted ? 
-        'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' : 
-        'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)';
-    }
+    localStorage.setItem('audioMuted', String(this.isMuted));
   }
 };
-
-// Auto-initialize when page loads
-document.addEventListener('DOMContentLoaded', () => {
-  GlobalAudio.init();
-  
-  // Determine which music to play based on page
-  const isVictoryPage = window.location.pathname.includes('victory.html');
-  
-  if (isVictoryPage) {
-    GlobalAudio.startVictory();
-  } else {
-    // Start background music on first user interaction (browser requirement)
-    const startMusic = () => {
-      GlobalAudio.startBackground();
-      document.removeEventListener('click', startMusic);
-      document.removeEventListener('keydown', startMusic);
-    };
-    
-    document.addEventListener('click', startMusic, { once: true });
-    document.addEventListener('keydown', startMusic, { once: true });
-  }
-  
-  GlobalAudio.updateMuteButton();
-});
-
-// Make GlobalAudio available globally
 window.GlobalAudio = GlobalAudio;
+
+document.addEventListener('pointerdown', () => GlobalAudio.unlock(), true);
+document.addEventListener('keydown', () => GlobalAudio.unlock(), true);
+
+// Show the saved mute choice on the floating button
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('audioToggle');
+  if (toggle) toggle.checked = GlobalAudio.isMuted;
+});

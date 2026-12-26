@@ -26,9 +26,6 @@ function rollDice() {
   attempts++;
   updateDiceCommentary("Rolling… drumroll please.");
   
-  if (window.PlayerStats) {
-    window.PlayerStats.increment('diceAttempts');
-  }
   if (typeof window.incrementChallengeAttempt === 'function') {
     window.incrementChallengeAttempt();
   }
@@ -56,6 +53,7 @@ function rollDice() {
     setDiceValue('dice2', temp2);
     
     rolls++;
+    GlobalAudio.play('tick');
     
     // Decelerate: get slower as we go
     if (rolls < 15) {
@@ -82,23 +80,23 @@ function rollDice() {
       
       if (dice1 === dice2) {
         updateDiceCommentary("Double triumph! The dice gods smile upon you!");
-        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-green); font-weight: 700;">DOUBLES! You rolled double ${dice1}s! 🎉</p><p style="margin-top: var(--spacing-md);">Proceeding to FINAL BOSS in 4 seconds...</p>`;
+        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-green); font-weight: 700;">${icon('trophy')} DOUBLES! You rolled double ${dice1}s!</p><p style="margin-top: var(--spacing-md);">Next up: Flip & Flop...</p>`;
         
-        localStorage.setItem('diceComplete', 'true');
         setTimeout(() => {
           resetAttempts('dice');
           showWinPopup(
             'Doubles.',
             'The dice matched. This happens one in six times on average and you somehow made it feel like an achievement. Roll the dice long enough and eventually even you win. Congratulations on waiting.',
-            null,
             'flip-and-flop.html'
           );
         }, 4000);
       } else {
         updateDiceCommentary("Not doubles… the dice mock you.");
-        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-red); font-weight: 700;">NOT A DOUBLE!<br>You rolled a ${dice1} and a ${dice2} 🎲</p>`;
-        rollBtn.disabled = false;
-        rolling = false;
+        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-red); font-weight: 700;">NOT A DOUBLE!<br>You rolled a ${dice1} and a ${dice2}</p>`;
+        setTimeout(() => handleLoss('dice', () => {
+          rollBtn.disabled = false;
+          rolling = false;
+        }), 1200);
       }
       return;
     }

@@ -11,6 +11,7 @@ const feedbackArea = document.getElementById('feedbackArea');
 const pwContainer = document.getElementById('pwContainer');
 
 let step = 1;
+const firstPrompt = promptText.innerHTML;
 
 function updateProgress(s) {
   for (var i = 1; i <= 5; i++) {
@@ -39,7 +40,7 @@ function unlockSuccess() {
 }
 
 function errorPill(msg, hint) {
-  var hintHtml = hint ? '<div style="margin-top:0.6rem;color:rgba(255,255,255,0.5);font-size:0.9rem;">💡 ' + hint + '</div>' : '';
+  var hintHtml = hint ? '<div style="margin-top:0.6rem;color:rgba(255,255,255,0.5);font-size:0.9rem;">' + icon('bulb') + ' ' + hint + '</div>' : '';
   return '<div style="margin-top:1rem;display:flex;flex-direction:column;align-items:center;">' +
     '<div class="error-pill">' +
       '<div class="error-pill__icon"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m13 13h-2v-6h2zm0 4h-2v-2h2zm-1-15c-1.3132 0-2.61358.25866-3.82683.7612-1.21326.50255-2.31565 1.23915-3.24424 2.16773-1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711.92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683-.5026-1.21326-1.2391-2.31565-2.1677-3.24424-.9286-.92858-2.031-1.66518-3.2443-2.16773-1.2132-.50254-2.5136-.7612-3.8268-.7612z" fill="#fff"></path></svg></div>' +
@@ -50,10 +51,23 @@ function errorPill(msg, hint) {
 
 function successPill(msg) {
   return '<div style="margin-top:1rem;display:flex;justify-content:center;">' +
-    '<div class="error-pill" style="background:linear-gradient(to right,#22c55e,#16a34a);box-shadow:0 0 10px rgba(34,197,94,0.5);">' +
+    '<div class="error-pill" style="background:linear-gradient(to right,#22c55e,#16a34a);box-shadow:none;">' +
       '<div class="error-pill__icon"><svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#fff"></path></svg></div>' +
       '<div class="error-pill__title">' + msg + '</div>' +
     '</div></div>';
+}
+
+// Any mistake sends the player back to step 1
+function failStep() {
+  passwordInput.value = '';
+  shakeError();
+  if (step > 1) {
+    step = 1;
+    updateProgress(1);
+    promptText.innerHTML = firstPrompt;
+    feedbackArea.insertAdjacentHTML('beforeend', '<p style="margin-top:0.6rem;font-weight:700;">Back to the start. All of it.</p>');
+  }
+  setTimeout(function() { handleLoss('password'); }, 700);
 }
 
 function checkPassword() {
@@ -69,9 +83,8 @@ function checkPassword() {
       updateProgress(2);
     } else if (input.length > 0) {
       if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = trackAttempt('password'); if(parseInt(localStorage.getItem('attempts_password')||0)%5===0 && parseInt(localStorage.getItem('attempts_password')||0)>0){showGiveUpPopup(function(){});} errorPill('Wrong! Read the prompt carefully...', 'The prompt says <strong style="color:#fff;">"Enter Password:"</strong> — type exactly what it asks for');
-      passwordInput.value = '';
-      shakeError();
+      feedbackArea.innerHTML = errorPill('Wrong! Read the prompt carefully...', 'The prompt says <strong style="color:#fff;">"Enter Password:"</strong> — type exactly what it asks for');
+      failStep();
     }
   } else if (step === 2) {
     if (input === 'incorrect') {
@@ -83,8 +96,7 @@ function checkPassword() {
     } else if (input.length > 0) {
       if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
       feedbackArea.innerHTML = errorPill('Nope! What does the message say?', 'It says <strong style="color:#fff;">"Password is incorrect"</strong> — the password IS the last word');
-      passwordInput.value = '';
-      shakeError();
+      failStep();
     }
   } else if (step === 3) {
     if (input === 'again') {
@@ -96,50 +108,47 @@ function checkPassword() {
     } else if (input.length > 0) {
       if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
       feedbackArea.innerHTML = errorPill('What should you try?', 'It says <strong style="color:#fff;">"Try again"</strong> — type what it tells you to try');
-      passwordInput.value = '';
-      shakeError();
+      failStep();
     }
   } else if (step === 4) {
     if (input === 'again later') {
       promptText.innerHTML = 'Type "<u style="text-decoration-color:#ffffff;text-underline-offset:4px">I am a LOSER!</u>" to continue';
-      feedbackArea.innerHTML = successPill('😈 One more thing...');
+      feedbackArea.innerHTML = successPill(icon('devil') + ' One more thing...');
       passwordInput.value = '';
       step = 5;
       updateProgress(5);
     } else if (input.length > 0) {
       if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
       feedbackArea.innerHTML = errorPill('So close! Read it one more time...', 'It says <strong style="color:#fff;">"Try again later"</strong> — type those last two words');
-      passwordInput.value = '';
-      shakeError();
+      failStep();
     }
   } else if (step === 5) {
     if (input === 'I am a LOSER!') {
-      promptText.textContent = '🎉 ACCESS GRANTED! 🎉';
+      window.incrementChallengeAttempt();
+      promptText.innerHTML = icon('lock') + ' ACCESS GRANTED';
       unlockSuccess();
       passwordInput.disabled = true;
       submitBtn.disabled = true;
       feedbackArea.innerHTML = `
         <div style="background: rgba(34, 197, 94, 0.2); border: 3px solid #22c55e; border-radius: 15px; padding: var(--spacing-lg); margin-top: var(--spacing-lg); text-align: center;">
-          <p style="font-size: 2rem; color: #22c55e; font-weight: 900; margin-bottom: var(--spacing-md);">🎉 BREAKING NEWS! 🎉</p>
+          <p style="font-size: 2rem; color: #22c55e; font-weight: 900; margin-bottom: var(--spacing-md);">${icon('news')} BREAKING NEWS</p>
           <p style="font-size: 1.3rem; color: #ffffff; font-weight: 600; line-height: 1.6;">Local person discovers they can read AND type!</p>
-          <p style="font-size: 1.2rem; color: #ffffff; margin-top: var(--spacing-sm); font-weight: 600;">Scientists are stunned by this achievement! 📰</p>
+          <p style="font-size: 1.2rem; color: #ffffff; margin-top: var(--spacing-sm); font-weight: 600;">Scientists are stunned by this achievement!</p>
           <p style="font-size: 1rem; color: rgba(255,255,255,0.7); margin-top: var(--spacing-lg);">Redirecting in 3 seconds...</p>
         </div>
       `;
-      localStorage.setItem('commandComplete', 'true');
       resetAttempts('password');
       setTimeout(function() {
         showWinPopup(
           'You Can Read. Barely.',
           'Congratulations. You managed to follow basic written instructions. Scientists are baffled. Your parents are relieved. The bar was on the floor and you stepped over it.',
-          null,
           'jackpot-nope.html'
         );
       }, 3000);
     } else if (input.length > 0) {
       if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
       feedbackArea.innerHTML = errorPill('Come on, just admit it!', 'Type <strong style="color:#fff;">I am a LOSER!</strong> — exact case, with the exclamation mark');
-      passwordInput.value = '';
+      failStep();
     }
   }
 }

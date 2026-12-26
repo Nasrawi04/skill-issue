@@ -30,8 +30,8 @@ class ProgressTracker {
     }
     if (cur === 'victory.html') return 'completed';
     if (ci === -1) return 'locked';
-    if (index < ci) return 'completed';
     if (index === ci) return 'current';
+    if (index < window.PlayerStats.getUnlocked()) return 'completed';
     return 'locked';
   }
 
