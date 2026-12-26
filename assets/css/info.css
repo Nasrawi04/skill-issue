@@ -1,5 +1,5 @@
 /* About and Contact */
-.info-page { max-width: 960px; }
+.info-page { max-width: calc(var(--page-width) + 2 * var(--spacing-md)); }
 .info-page .info-head { padding: 0; background: none; border: 0; box-shadow: none; }
 .info-page h1, .info-page h2, .info-page h3, .info-page p { text-align: left; }
 .info-page h1 { max-width: 16ch; margin: 0; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -1px; }
@@ -31,4 +31,3 @@
 .rage-form :is(select, textarea, input):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .rage-form .btn-primary { margin-top: 0.75rem; }
 .rage-form .rage-note { margin: 0; font-size: 0.9rem; }
-@media (max-width: 768px) { .info-page { padding: 1.5rem 1.25rem 2rem !important; } }

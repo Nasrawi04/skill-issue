@@ -254,7 +254,6 @@ main {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: var(--spacing-xl);
-  max-width: 800px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1072,7 +1071,6 @@ footer {
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 14px;
   margin: 1.5rem auto 1.5rem;
-  max-width: 900px;
   width: 90%;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -1537,8 +1535,7 @@ footer {
 .game-title-box {
   text-align: center;
   margin: 0 auto var(--spacing-lg);
-  max-width: 900px;
-  width: 90%;
+  width: 100%;
   padding: 1.5rem 2rem;
   background: rgba(0,0,0,0.3);
   border: 1px solid rgba(255,255,255,0.12);
@@ -1568,8 +1565,7 @@ footer {
   justify-content: center;
   gap: 20px;
   margin: 0 auto var(--spacing-xl);
-  max-width: 940px;
-  width: 90%;
+  width: 100%;
   flex-wrap: wrap;
 }
 
