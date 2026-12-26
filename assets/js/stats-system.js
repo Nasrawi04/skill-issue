@@ -148,6 +148,7 @@
       const run = loadRun();
       if (!run || run.completionTime) return;
       run.unlocked = CHALLENGES.findIndex(c => c.page === page);
+      run.lostFinal = true; // music.js plays the loser tune until they are back
       saveRun(run);
     },
 

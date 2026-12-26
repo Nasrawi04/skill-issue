@@ -106,7 +106,7 @@ function showDealer(text, done) {
     <div class="dealer-timer"><span></span></div>
     <div class="dealer-wait">You can leave when he is finished. <b>${DEALER_SECONDS}</b></div>`);
   dialog.querySelector('.sr-only').textContent = text;
-  GlobalAudio.play('bad');
+  if (GameMusic.playing() !== 'loser') GameMusic.mock(true); // the loser tune, for as long as he talks
 
   var line = dialog.querySelector('.dealer-line');
   var count = dialog.querySelector('.dealer-wait b');
@@ -119,6 +119,7 @@ function showDealer(text, done) {
     if (elapsed < DEALER_SECONDS) return;
     clearInterval(timer);
     dialog.remove();
+    GameMusic.mock(false);
     if (done) done();
   }, 40);
 }

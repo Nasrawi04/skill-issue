@@ -88,7 +88,7 @@ They use the browser's own `<dialog>`, so the game behind really is out of reach
 
 ### Everything is drawn or generated
 
-- **Sounds and music** are made in the browser with the Web Audio API. There are no audio files. The background music is an original lounge jazz loop whose vibraphone improvises, so it never plays the same way twice. It starts on the first tap and the sound button mutes it.
+- **Sounds and music** are made in the browser with the Web Audio API. There are no audio files. The background music is an original lounge jazz loop whose vibraphone improvises, so it never plays the same way twice. When you lose, a sad trombone and a kazoo take over while the dealer talks. Lose the final game and they follow you all the way back. Browsers only allow sound after the first tap, so that is when it starts, and the sound button mutes it.
 - **Icons and slot symbols** are SVG drawings in one file, `icons.js`, so they look the same on every phone.
 - **The background** is a small WebGL shader.
 - **The certificate** is drawn on a canvas with your name, score and date, stamped with the site's logo, and saved as a PNG.

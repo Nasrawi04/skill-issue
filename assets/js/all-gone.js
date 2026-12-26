@@ -197,6 +197,7 @@ function checkResult(winningPocket) {
     statusDiv.innerHTML = `<span class="pocket-chip ${winningPocket.color}"></span>${winningPocket.num} (${winningPocket.color.toUpperCase()}) - You Lose!`;
     statusDiv.style.color = '#ef4444';
     window.PlayerStats.dropBackTo('21-reasons.html'); // refreshing won't save them
+    window.GameMusic.mock(true); // straight away, and it follows them out
     setTimeout(function() {
       handleLoss('roulette', function() { window.location.href = '21-reasons.html'; });
     }, 2000);
