@@ -18,42 +18,52 @@ var DEALER_LINES = {
     'Take your time, {name}. The word is not going anywhere. Neither are you.'
   ],
   slots: [
+    'The payout: a few seconds of your life. Gone.',
+    'Out of all possible outcomes you found a bad one. That is a talent, technically.',
     'Three reels, three different answers. Even the machine is confused by you.',
     'I would say you were close, {name}, but I am not allowed to lie on camera.',
     'The machine felt that one. It is embarrassed for both of us.',
     'You pulled the lever beautifully. Shame about everything after that.'
   ],
   blackjack: [
+    'Ha! I\'m untouchable! Better luck next round.',
+    'That\'s rough. I would help, but I am the one doing it to you.',
     'Thank you for your donation, {name}. The house appreciates it.',
     'I have seen people play this well. Not today, obviously.',
     'You looked so confident. I nearly felt bad. Nearly.',
     'Twenty-one is a number, {name}. Aim for it next time.'
   ],
   horse: [
+    'Better luck next time… or bet on a snail.',
     'Your horse asked me not to tell you what it thinks of you.',
     'It led for a while, {name}. I hope you enjoyed that part.',
     'One in five, and you picked one of the four. Consistent.',
     'The other horses are laughing. I did not know they could do that.'
   ],
   fivecard: [
+    'Wrong. Back to nothing.',
     'Higher or lower. Two options. And yet, here we are.',
     'You were building something there, {name}. It is gone now.',
     'A moment of silence for your streak.',
     'The next card was always going to be that one. You could have asked.'
   ],
   dice: [
+    'Not doubles… the dice mock you.',
     'Two dice, {name}. They only had to agree. They agreed on you instead.',
     'Roll again. The dice have nowhere to be, and clearly neither do you.',
     'Not a double. I would explain it, but we would be here all day.',
     'I have started a tally, {name}. That makes {n}.'
   ],
   flip: [
+    'How hard can it be? This hard, apparently.',
     'It is a coin, {name}. It has two sides. You missed.',
     'Half the world would have got that right.',
     'You hesitated. The coin noticed.',
     'Back to zero. You must know the way by now.'
   ],
   roulette: [
+    'You picked a colour. The ball picked the other one. Nearly a coin flip and you still lost.',
+    'The wheel chose you specifically to punish today. Back to blackjack.',
     'Wrong colour, {name}. Pack your things. We are going back to blackjack.',
     'So close to the exit. Come along, my table is still warm.',
     'You were one spin away. I want you to remember that at my blackjack table.',
@@ -93,14 +103,24 @@ function openPopup(speech, plain) {
   return dialog;
 }
 
+// The little comment box on each game page goes back to its first line after a loss
+var commentBox = document.querySelector('[id$="ommentary"], #dealerDialogue');
+var firstComment = commentBox && commentBox.innerHTML;
+
 // After a loss: 5 seconds of the dealer, then done()
-function showDealer(text, done) {
+// result is what happened ("HEADS. Streak reset."), hint is an optional second line
+function showDealer(text, done, result, hint) {
   var dialog = openPopup(`
+    <h2 class="dealer-title"></h2>
+    <p class="dealer-hint"></p>
     <p class="dealer-line" aria-hidden="true"></p>
     <p class="sr-only" role="status"></p>
     <div class="dealer-timer"><span></span></div>
     <div class="dealer-wait">You can leave when he is finished. <b>${DEALER_SECONDS}</b></div>`);
-  dialog.querySelector('.sr-only').textContent = text;
+  dialog.querySelector('.dealer-title').textContent = result;
+  dialog.querySelector('.dealer-hint').textContent = hint || '';
+  dialog.querySelector('.sr-only').textContent = [result, hint, text].filter(Boolean).join(' ');
+  if (commentBox) commentBox.innerHTML = firstComment;
   if (GameMusic.playing() !== 'loser') GameMusic.mock(true); // the loser tune, for as long as he talks
 
   var line = dialog.querySelector('.dealer-line');
@@ -121,13 +141,17 @@ function showDealer(text, done) {
 
 // Every loss goes through here: the dealer talks, and every 5th loss
 // (5, 10, 15...) also asks whether they want to give up.
-function handleLoss(gameKey, after) {
+var lastLine;
+function handleLoss(gameKey, result, after, hint) {
   var losses = trackAttempt(gameKey);
   var lines = DEALER_LINES[gameKey];
-  showDealer(dealerText(lines[(losses - 1) % lines.length], losses), function() {
+  // Any line except the one they just heard
+  var fresh = lines.filter(function(line) { return line !== lastLine; });
+  lastLine = fresh[Math.floor(Math.random() * fresh.length)];
+  showDealer(dealerText(lastLine, losses), function() {
     if (losses % 5 === 0) showGiveUpPopup(losses, after);
     else if (after) after();
-  });
+  }, result, hint);
 }
 
 // ── GIVE UP POPUP ─────────────────────────────────────────────────────

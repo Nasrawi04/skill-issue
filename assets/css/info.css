@@ -62,8 +62,9 @@
 .pick-button, .pick-option { display: grid; grid-template-columns: 48px minmax(0, 1fr) 24px; gap: 0.9rem; align-items: center; width: 100%; text-align: left; color: #fff; cursor: pointer; }
 .pick-button { min-height: 68px; padding: 0.55rem 1rem 0.55rem 0.6rem; font: inherit; background: rgba(3, 18, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 12px; }
 .pick-button:hover, .pick-button[aria-expanded="true"] { border-color: var(--gold); }
-.pick-image { display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; font-size: 1.6rem; color: #f3dd9a; background: #10103c; border-radius: 9px; box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.6); }
-.pick-image img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.47); transform-origin: 50% 20%; /* just the drawing, not the title under it */ }
+.pick-image { position: relative; display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; font-size: 1.6rem; color: #f3dd9a; background: #000b3d; border-radius: 9px; box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.6); }
+/* Only the drawing: the clip hides the title and side lines, dropdown.js sets the size */
+.pick-image img { position: absolute; left: 50%; top: 50%; max-width: none; clip-path: inset(0 17.6% 47% 17.6%); }
 .pick-image .icon-svg { width: 1.1em; height: 1.1em; }
 .pick-name { display: block; font: 700 1rem/1.3 var(--font-heading); }
 .pick-jab { display: block; font-size: 0.85rem; line-height: 1.35; color: rgba(255, 255, 255, 0.75); }

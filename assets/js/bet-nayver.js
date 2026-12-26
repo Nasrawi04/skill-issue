@@ -56,10 +56,8 @@ function startRace() {
   }
   
   const raceBtn = document.getElementById('raceBtn');
-  const resultElement = document.getElementById('resultMessage');
   
   raceBtn.disabled = true;
-  resultElement.textContent = 'Racing...';
   GlobalAudio.play('start');
   updateCommentary(raceCommentary[0]); // "And they're off!"
   
@@ -123,35 +121,16 @@ function startRace() {
       
       
       if (winner === selectedHorse) {
-        // Selected horse won!
-        updateCommentary("The crowd goes wild! Mostly the horses.");
-        resultElement.innerHTML = `
-          <div style="background: rgba(34, 197, 94, 0.2); border: 3px solid #22c55e; border-radius: 15px; padding: var(--spacing-lg); margin-top: var(--spacing-lg);">
-            <p style="font-size: 2rem; color: #22c55e; font-weight: 900; margin-bottom: var(--spacing-md);">
-              HORSE #${winner} WINS! </p>
-            <p style="font-size: 1.3rem; color: var(--text-primary); font-weight: 700;">
-              You picked the winner!
-            </p>
-            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-top: var(--spacing-md);">
-              Next up: Five Card Funeral...
-            </p>
-          </div>
-        `;
-        
         setTimeout(() => {
           resetAttempts('horse');
-      setTimeout(function() {
-        showWinPopup(
-          'Your Horse Won.',
-          'Out of five equally worthless options, yours crossed first. This is what passes for victory here. One in five. Do not let it go to your head — there is nothing there to absorb it.',
-          'five-card-funeral.html'
-        );
-      }, 500);
-        }, 5000);
+          showWinPopup(
+            `HORSE #${winner} WINS!`,
+            'You picked the winner! The crowd goes wild! Mostly the horses. Out of five equally worthless options, yours crossed first. Do not let it go to your head — there is nothing there to absorb it.',
+            'five-card-funeral.html'
+          );
+        }, 1500);
       } else {
-        updateCommentary("Better luck next time… or bet on a snail.");
-        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-red); font-weight: 700;">Horse #${winner} won! You picked Horse #${selectedHorse}. Try again!</p>`;
-        setTimeout(() => handleLoss('horse', () => {
+        setTimeout(() => handleLoss('horse', `Horse #${winner} won! You picked Horse #${selectedHorse}.`, () => {
           raceBtn.disabled = false;
           racing = false;
         }), 1500);

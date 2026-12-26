@@ -19,7 +19,6 @@ function flipCoin(choice) {
   if (streak === 0) window.incrementChallengeAttempt();
   document.getElementById('headsBtn').disabled = true;
   document.getElementById('tailsBtn').disabled = true;
-  document.getElementById('resultMessage').innerHTML = '';
 
   var lbl = document.getElementById('coinResultLabel');
   lbl.classList.remove('show');
@@ -44,16 +43,14 @@ function flipCoin(choice) {
         streak++;
         document.getElementById('fdot' + (streak - 1)).classList.add('filled');
         if (streak >= 3) {
-          updateCommentary("Three in a row. Unbelievable.");
-          document.getElementById('resultMessage').innerHTML = '<p style="color:var(--accent-green);">3 CORRECT! Advancing in 4 seconds...</p>';
           resetAttempts('flip');
           setTimeout(function() {
             showWinPopup(
               'Three In A Row.',
-              'A coin. Three flips. You got them all right. A child could do this. Many children have done this. You are now among them. Well done.',
+              '3 CORRECT! Unbelievable. A coin. Three flips. You got them all right. A child could do this. Many children have done this. You are now among them. Well done.',
               'all-gone.html'
             );
-          }, 3000);
+          }, 1200);
           return;
         }
         updateCommentary(streak + "/3. Don't get cocky.");
@@ -62,16 +59,13 @@ function flipCoin(choice) {
         document.getElementById('tailsBtn').disabled = false;
       } else {
         document.getElementById('fdot' + streak).classList.add('failed');
-        updateCommentary("Wrong. " + result.toUpperCase() + ". Reset.");
-        document.getElementById('resultMessage').innerHTML = '<p style="color:var(--accent-red);">It was ' + result.toUpperCase() + '. Streak reset.</p>';
         setTimeout(function() {
           streak = 0;
           for (var i = 0; i < 3; i++) document.getElementById('fdot' + i).classList.remove('filled', 'failed');
-          document.getElementById('resultMessage').innerHTML = '';
           lbl.classList.remove('show');
           chipEl.style.transform = 'rotateY(90deg)';
           flipping = false;
-          handleLoss('flip');
+          handleLoss('flip', 'It was ' + result.toUpperCase() + '. Streak reset.');
           document.getElementById('headsBtn').disabled = false;
           document.getElementById('tailsBtn').disabled = false;
         }, 1500);

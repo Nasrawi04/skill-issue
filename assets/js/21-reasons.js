@@ -12,10 +12,8 @@ const dealerDialogue = {
   hit: "You want another card? Brave… or foolish.",
   stand: "Standing? Bold. Let's see how that plays out.",
   dealerDraws: "My turn now... let's see what fate has in store.",
-  dealerWins: "Ha! I'm untouchable! Better luck next round.",
-  playerWins: "WHAT?! You got lucky… we'll say skilled.",
-  bust: "Oops! Over 21. That's rough.",
-  push: "A tie? Well, that's... anticlimactic. Let's go again."
+  push: "PUSH! No ties allowed! Well, that's... anticlimactic. Try again!",
+  waiting: "NEW GAME, whenever you are ready to be hurt again."
 };
 
 function updateDealerDialogue(message) {
@@ -123,7 +121,6 @@ async function newGame() {
 
   document.getElementById('hitBtn').disabled = true;
   document.getElementById('standBtn').disabled = true;
-  document.getElementById('gameResult').innerHTML = '';
   document.getElementById('playerCards').innerHTML = '';
   document.getElementById('dealerCards').innerHTML = '';
   document.getElementById('playerScore').textContent = '0';
@@ -187,9 +184,7 @@ async function hit() {
   dealing = false;
 
   if (playerValue > 21) {
-    updateDealerDialogue(dealerDialogue.bust);
-    endGame(false, icon('skull') + ' BUST! You lose!');
-    recordLoss();
+    endGame(false, 'BUST! Oops! Over 21.');
   } else if (playerValue === 21) {
     stand();
   } else {
@@ -238,43 +233,38 @@ async function stand() {
   var dealerValue = getHandValue(dealerHand);
 
   if (dealerValue > 21) {
-    updateDealerDialogue(dealerDialogue.playerWins);
-    endGame(true, icon('trophy') + ' Dealer BUSTS! You WIN!');
+    endGame(true, 'Dealer BUSTS! You WIN!');
   } else if (playerValue > dealerValue) {
-    updateDealerDialogue(dealerDialogue.playerWins);
-    endGame(true, icon('trophy') + ' You WIN!');
+    endGame(true, 'You WIN! ' + playerValue + ' beats ' + dealerValue + '.');
   } else if (playerValue < dealerValue) {
-    updateDealerDialogue(dealerDialogue.dealerWins);
-    endGame(false, icon('skull') + ' Dealer wins! You lose!');
-    recordLoss();
+    endGame(false, 'Dealer wins! ' + dealerValue + ' beats ' + playerValue + '.');
   } else {
+    // A tie is not a win or a loss, so there is no popup for it
+    window.incrementChallengeAttempt();
     updateDealerDialogue(dealerDialogue.push);
-    endGame(false, icon('repeat') + ' PUSH! No ties allowed! Try again!');
   }
 
   dealing = false;
 }
 
-// A push is not a loss, so it never comes here
-function recordLoss() {
-  setTimeout(function() { handleLoss('blackjack'); }, 1500);
-}
-
-function endGame(won, message) {
+function endGame(won, title) {
   gameActive = false;
   window.incrementChallengeAttempt();
-  document.getElementById('gameResult').innerHTML = '<p style="font-size: 1.5rem; margin-top: var(--spacing-lg); color: ' + (won ? 'var(--accent-green)' : 'var(--accent-red)') + '; font-weight: 700;">' + message + '</p>';
 
-  if (won) {
+  if (!won) {
     setTimeout(function() {
-      resetAttempts('blackjack');
-      showWinPopup(
-        'You Beat The Dealer.',
-        'I am contractually obligated to lose sometimes. Today was that day. Do not read into it. Do not feel good about it. You got lucky and you know it.',
-        'bet-nayver.html',
-        true // they beat the dealer, so he says it himself
-      );
-    }, 4000);
+      handleLoss('blackjack', title, function() { updateDealerDialogue(dealerDialogue.waiting); });
+    }, 1500);
+    return;
   }
-  // Hit/Stand stay disabled until NEW GAME deals a fresh hand
+
+  setTimeout(function() {
+    resetAttempts('blackjack');
+    showWinPopup(
+      title,
+      'WHAT?! You got lucky… we\'ll say skilled. I am contractually obligated to lose sometimes. Today was that day. Do not read into it. Do not feel good about it.',
+      'bet-nayver.html',
+      true // they beat the dealer, so he says it himself
+    );
+  }, 1500);
 }

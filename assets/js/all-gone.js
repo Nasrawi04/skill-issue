@@ -159,6 +159,7 @@ function spinWheel() {
 
 function checkResult(winningPocket) {
   const statusDiv = document.getElementById('spinStatus');
+  const landed = `${winningPocket.num} ${winningPocket.color.toUpperCase()}.`;
   const won = (userBet === winningPocket.color && winningPocket.num !== 0);
 
   // Green is a free respin, so it isn't an attempt
@@ -183,23 +184,21 @@ function checkResult(winningPocket) {
       spinBtn.style.display = '';
     }, 2000);
   } else if (won) {
-    statusDiv.innerHTML = `<span class="pocket-chip ${winningPocket.color}"></span>${winningPocket.num} (${winningPocket.color.toUpperCase()}) - YOU WIN!`;
-    statusDiv.style.color = '#22c55e';
+    statusDiv.textContent = '';
     resetAttempts('roulette');
     setTimeout(function() {
       showWinPopup(
-        'You Won.',
+        landed + ' YOU WIN!',
         'The wheel landed on your colour. After everything — every reset, every streak, every near miss — it came down to a 48.6% chance and you got it. We are not happy about it. Go.',
         'victory.html'
       );
     }, 2000);
   } else {
-    statusDiv.innerHTML = `<span class="pocket-chip ${winningPocket.color}"></span>${winningPocket.num} (${winningPocket.color.toUpperCase()}) - You Lose!`;
-    statusDiv.style.color = '#ef4444';
+    statusDiv.textContent = '';
     window.PlayerStats.dropBackTo('21-reasons.html'); // refreshing won't save them
     window.GameMusic.mock(true); // straight away, and it follows them out
     setTimeout(function() {
-      handleLoss('roulette', function() { window.location.href = '21-reasons.html'; });
+      handleLoss('roulette', landed + ' You lose!', function() { window.location.href = '21-reasons.html'; });
     }, 2000);
   }
 }

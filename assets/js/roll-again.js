@@ -32,11 +32,9 @@ function rollDice() {
   
   const dice1Element = document.getElementById('dice1');
   const dice2Element = document.getElementById('dice2');
-  const resultElement = document.getElementById('resultMessage');
   const rollBtn = document.getElementById('rollBtn');
   
   rollBtn.disabled = true;
-  resultElement.textContent = 'Rolling...';
   
   dice1Element.classList.add('rolling');
   dice2Element.classList.add('rolling');
@@ -79,21 +77,16 @@ function rollDice() {
       setDiceValue('dice2', dice2);
       
       if (dice1 === dice2) {
-        updateDiceCommentary("Double triumph! The dice gods smile upon you!");
-        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-green); font-weight: 700;">${icon('trophy')} DOUBLES! You rolled double ${dice1}s!</p><p style="margin-top: var(--spacing-md);">Next up: Flip & Flop...</p>`;
-        
         setTimeout(() => {
           resetAttempts('dice');
           showWinPopup(
-            'Doubles.',
-            'The dice matched. This happens one in six times on average and you somehow made it feel like an achievement. Roll the dice long enough and eventually even you win. Congratulations on waiting.',
+            `DOUBLES! You rolled double ${dice1}s!`,
+            'Double triumph! The dice gods smile upon you! Roll the dice long enough and eventually even you win. Congratulations on waiting.',
             'flip-and-flop.html'
           );
-        }, 4000);
+        }, 1200);
       } else {
-        updateDiceCommentary("Not doubles… the dice mock you.");
-        resultElement.innerHTML = `<p style="font-size: 1.5rem; color: var(--accent-red); font-weight: 700;">NOT A DOUBLE!<br>You rolled a ${dice1} and a ${dice2}</p>`;
-        setTimeout(() => handleLoss('dice', () => {
+        setTimeout(() => handleLoss('dice', `NOT A DOUBLE! You rolled a ${dice1} and a ${dice2}.`, () => {
           rollBtn.disabled = false;
           rolling = false;
         }), 1200);

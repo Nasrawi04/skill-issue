@@ -3,6 +3,18 @@
 (function() {
   'use strict';
 
+  // Where the drawing sits in each 1000px game picture: middle x, middle y, and the size to show
+  const DRAWINGS = {
+    password: [500, 304, 460], jackpot: [519, 300, 460], deck: [500, 333, 530],
+    blackjack: [500, 334, 550], horse: [500, 323, 510], fivecard: [500, 302, 680],
+    dice: [500, 353, 460], flip: [480, 295, 460], roulette: [500, 311, 410]
+  };
+
+  function fit(image) {
+    const [x, y, size] = DRAWINGS[image];
+    return `width: ${100000 / size}%; transform: translate(${-x / 10}%, ${-y / 10}%)`;
+  }
+
   const select = document.getElementById('rageGame');
   const options = Array.from(select.options);
   const mark = path => '<svg class="pick-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
@@ -10,7 +22,7 @@
   function content(option, markPath) {
     const { image, jab } = option.dataset;
     return '<span class="pick-image" aria-hidden="true">' +
-      (image ? '<img src="assets/images/game-' + image + '.png" alt="" loading="lazy">' : window.icon('devil')) +
+      (image ? '<img src="assets/images/game-' + image + '.png" alt="" loading="lazy" style="' + fit(image) + '">' : window.icon('devil')) +
       '</span><span><span class="pick-name">' + option.innerHTML + '</span><span class="pick-jab">' + jab + '</span></span>' + mark(markPath);
   }
 

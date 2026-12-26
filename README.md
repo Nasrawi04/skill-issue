@@ -83,7 +83,7 @@ The game runs in the player's browser, so a determined cheat could still fake a 
 `popup-system.js` gives every game the same two calls:
 
 ```js
-handleLoss('dice', retry);                   // the dealer, then "give up?" on every 5th loss
+handleLoss('dice', 'NOT A DOUBLE!', retry);  // the dealer, then "give up?" on every 5th loss
 showWinPopup(title, message, 'next.html');   // saves the win, then Continue or quit
 ```
 

@@ -51,28 +51,27 @@ function submitGuess() {
   document.getElementById('submitBtn').disabled = true;
 
   if (currentIndex === winningIndex) {
-    document.getElementById('resultMessage').innerHTML = '<p style="color:var(--accent-green);font-size:1.5rem;">THE CHOSEN CARD!</p>';
-    document.getElementById('commentary').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle;margin-right:6px;flex-shrink:0;"><path fill="none" d="M0 0h24v24H0z"></path><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z"></path></svg> Impossible. You actually got it.';
     resetAttempts('deck');
-      setTimeout(function() {
-        showWinPopup(
-          'Impossible.',
-          'You actually got it. One card out of 52. You picked the right one. We built this to break you and you just walked through it like it meant nothing. We will remember this at the end. Proceed.',
-          '21-reasons.html'
-        );
-      }, 2500);
+    setTimeout(function() {
+      showWinPopup(
+        'THE CHOSEN CARD!',
+        'Impossible. You actually got it. One card out of 52. We built this to break you and you just walked through it like it meant nothing. We will remember this at the end. Proceed.',
+        '21-reasons.html'
+      );
+    }, 1000);
   } else {
-    document.getElementById('commentary').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle;margin-right:6px;flex-shrink:0;"><path fill="none" d="M0 0h24v24H0z"></path><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z"></path></svg> Wrong. It was never that one.';
-    document.getElementById('resultMessage').innerHTML = '<p style="color:#ff6b6b;font-size:1.5rem;">WRONG CARD</p>';
     // Saved straight away, so a refresh can't buy a second guess
     window.PlayerStats.missCard();
     window.GameLeaderboard.saveProgress();
     GameMusic.mock(true);
-    setTimeout(showWrongCard, 1200);
+    setTimeout(showWrongCard, 1000);
   }
 }
 
 var WRONG_LINES = [
+  'Wrong. It was never that one.',
+  'That was your shot. The winning card was right there, in the deck, somewhere, and you picked that one. That one.',
+  'Your chance at instant glory: gone.',
   'Fifty-two cards and you walked straight past the right one. It waved at you.',
   'In case that was not clear: no, you did not get it. Not even slightly.',
   'You had a feeling about that card, didn\'t you? The card did not feel the same.',

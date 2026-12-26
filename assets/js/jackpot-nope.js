@@ -67,14 +67,12 @@ async function pullLever() {
 
   spinning = true;
   const lever = document.getElementById('slotLever');
-  const payoutDisplay = document.getElementById('payoutDisplay');
 
   lever.classList.add('pulling');
   setTimeout(() => { lever.classList.remove('pulling'); }, 450);
 
   const machine = document.getElementById('slotMachine');
   machine.classList.add('spinning');
-  payoutDisplay.innerHTML = '';
 
   const randomMsg = spinningMessages[Math.floor(Math.random() * spinningMessages.length)];
   updateSlotCommentary(randomMsg);
@@ -104,26 +102,16 @@ async function pullLever() {
 
   setTimeout(() => {
     if (isJackpot) {
-      payoutDisplay.innerHTML = '<div class="big">JACKPOT!</div>';
-      setTimeout(() => {
-        payoutDisplay.innerHTML = '<div class="big">JACKPOT!</div><p>Loading time: <b class="bad">1 HOUR</b></p>';
-        setTimeout(() => {
-        resetAttempts('slots');
-        showWinPopup(
-          'You Win. Or Did You?',
-          'Three matching symbols. The machine accepted your existence — briefly. Do not confuse this for skill. The reels had no idea who you were and still don\'t.',
-          'jackpot-loading.html' // the "1 hour" troll, then Deck
-        );
-      }, 3000);
-      }, 4000);
+      resetAttempts('slots');
+      showWinPopup(
+        'JACKPOT!',
+        'You win. Or did you? Three matching symbols. The machine accepted your existence — briefly. Do not confuse this for skill. The payout: 1 HOUR of loading time.',
+        'jackpot-loading.html' // the "1 hour" troll, then Deck
+      );
     } else {
       // The 5 seconds is a lie: see normal-loading.html
-      payoutDisplay.innerHTML = `
-        <div class="big bad">No jackpot</div>
-        <p>Relax. You only have to wait 5 seconds.</p>`;
-      setTimeout(() => {
-        handleLoss('slots', () => { window.location.href = 'normal-loading.html'; });
-      }, 3000);
+      handleLoss('slots', 'No jackpot.', () => { window.location.href = 'normal-loading.html'; },
+        'Relax. You only have to wait 5 seconds.');
     }
-  }, 500);
+  }, 1500);
 }

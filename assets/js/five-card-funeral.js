@@ -80,16 +80,14 @@ function guess(type) {
       currentCard = nextCard;
 
       if (streak >= 5) {
-        updateCommentary("Five in a row... impossible. Moving on.");
-        document.getElementById('resultMessage').innerHTML = '<p style="color:var(--accent-green);">5 CORRECT! Advancing in 4 seconds...</p>';
         resetAttempts('fivecard');
-      setTimeout(function() {
-        showWinPopup(
-          'Five In A Row.',
-          'You guessed higher or lower five times without collapsing. This is the intellectual equivalent of guessing heads five times. We are unimpressed but we will let you through.',
-          'roll-again.html'
-        );
-      }, 3000);
+        setTimeout(function() {
+          showWinPopup(
+            'Five In A Row.',
+            '5 CORRECT! Five in a row... impossible. You guessed higher or lower five times without collapsing. We are unimpressed but we will let you through. Moving on.',
+            'roll-again.html'
+          );
+        }, 1200);
       } else {
         updateCommentary("Lucky. " + (5 - streak) + " more to go.");
         guessing = false;
@@ -100,8 +98,6 @@ function guess(type) {
       }
     } else {
       document.getElementById('dot' + streak).classList.add('failed');
-      updateCommentary("Wrong. Back to nothing.");
-      document.getElementById('resultMessage').innerHTML = '<p style="color:var(--accent-red);">WRONG. Streak reset.</p>';
 
       setTimeout(function() {
         streak = 0;
@@ -109,10 +105,9 @@ function guess(type) {
           var d = document.getElementById('dot' + i);
           d.classList.remove('filled', 'failed');
         }
-        document.getElementById('resultMessage').innerHTML = '';
         drawNewCard(false);
         guessing = false;
-        handleLoss('fivecard');
+        handleLoss('fivecard', 'WRONG. Streak reset.');
         document.getElementById("higherRadio").checked = false;
         document.getElementById("lowerRadio").checked = false;
         document.getElementById('higherContainer').classList.remove('disabled');

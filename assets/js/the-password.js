@@ -58,16 +58,17 @@ function successPill(msg) {
 }
 
 // Any mistake sends the player back to step 1
-function failStep() {
+function failStep(title, hint) {
+  window.incrementChallengeAttempt();
   passwordInput.value = '';
   shakeError();
   if (step > 1) {
     step = 1;
     updateProgress(1);
     promptText.innerHTML = firstPrompt;
-    feedbackArea.insertAdjacentHTML('beforeend', '<p style="margin-top:0.6rem;font-weight:700;">Back to the start. All of it.</p>');
+    hint += ' Back to the start. All of it.';
   }
-  setTimeout(function() { handleLoss('password'); }, 700);
+  setTimeout(function() { handleLoss('password', title, null, hint); }, 700);
 }
 
 function checkPassword() {
@@ -82,9 +83,7 @@ function checkPassword() {
       step = 2;
       updateProgress(2);
     } else if (input.length > 0) {
-      if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = errorPill('Wrong! Read the prompt carefully...', 'The prompt says <strong style="color:#fff;">"Enter Password:"</strong> — type exactly what it asks for');
-      failStep();
+      failStep('Wrong! Read the prompt carefully...', 'The prompt says "Enter Password:". Type exactly what it asks for.');
     }
   } else if (step === 2) {
     if (input === 'incorrect') {
@@ -94,9 +93,7 @@ function checkPassword() {
       step = 3;
       updateProgress(3);
     } else if (input.length > 0) {
-      if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = errorPill('Nope! What does the message say?', 'It says <strong style="color:#fff;">"Password is incorrect"</strong> — the password IS the last word');
-      failStep();
+      failStep('Nope! What does the message say?', 'It says "Password is incorrect". The password IS the last word.');
     }
   } else if (step === 3) {
     if (input === 'again') {
@@ -106,9 +103,7 @@ function checkPassword() {
       step = 4;
       updateProgress(4);
     } else if (input.length > 0) {
-      if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = errorPill('What should you try?', 'It says <strong style="color:#fff;">"Try again"</strong> — type what it tells you to try');
-      failStep();
+      failStep('What should you try?', 'It says "Try again". Type what it tells you to try.');
     }
   } else if (step === 4) {
     if (input === 'again later') {
@@ -118,9 +113,7 @@ function checkPassword() {
       step = 5;
       updateProgress(5);
     } else if (input.length > 0) {
-      if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = errorPill('So close! Read it one more time...', 'It says <strong style="color:#fff;">"Try again later"</strong> — type those last two words');
-      failStep();
+      failStep('So close! Read it one more time...', 'It says "Try again later". Type those last two words.');
     }
   } else if (step === 5) {
     if (input === 'I am a LOSER!') {
@@ -129,26 +122,16 @@ function checkPassword() {
       unlockSuccess();
       passwordInput.disabled = true;
       submitBtn.disabled = true;
-      feedbackArea.innerHTML = `
-        <div style="background: rgba(34, 197, 94, 0.2); border: 3px solid #22c55e; border-radius: 15px; padding: var(--spacing-lg); margin-top: var(--spacing-lg); text-align: center;">
-          <p style="font-size: 2rem; color: #22c55e; font-weight: 900; margin-bottom: var(--spacing-md);">${icon('news')} BREAKING NEWS</p>
-          <p style="font-size: 1.3rem; color: #ffffff; font-weight: 600; line-height: 1.6;">Local person discovers they can read AND type!</p>
-          <p style="font-size: 1.2rem; color: #ffffff; margin-top: var(--spacing-sm); font-weight: 600;">Scientists are stunned by this achievement!</p>
-          <p style="font-size: 1rem; color: rgba(255,255,255,0.7); margin-top: var(--spacing-lg);">Redirecting in 3 seconds...</p>
-        </div>
-      `;
       resetAttempts('password');
       setTimeout(function() {
         showWinPopup(
           'You Can Read. Barely.',
-          'Congratulations. You managed to follow basic written instructions. Scientists are baffled. Your parents are relieved. The bar was on the floor and you stepped over it.',
+          'BREAKING NEWS: Local person discovers they can read AND type! Scientists are stunned by this achievement! Your parents are relieved. The bar was on the floor and you stepped over it.',
           'jackpot-nope.html'
         );
-      }, 3000);
+      }, 1200);
     } else if (input.length > 0) {
-      if (typeof window.incrementChallengeAttempt === 'function') window.incrementChallengeAttempt();
-      feedbackArea.innerHTML = errorPill('Come on, just admit it!', 'Type <strong style="color:#fff;">I am a LOSER!</strong> — exact case, with the exclamation mark');
-      failStep();
+      failStep('Come on, just admit it!', 'Type I am a LOSER! Exact case, with the exclamation mark.');
     }
   }
 }

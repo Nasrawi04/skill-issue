@@ -195,7 +195,9 @@ button, input, select, textarea { font-family: inherit; }
 @keyframes talk { to { transform: scaleY(2.2); } }
 .dealer-speech { flex: 1; min-width: 0; text-align: left; }
 .dealer-name { font: 700 0.85rem var(--font-heading); letter-spacing: 2px; text-transform: uppercase; color: #f3dd9a; }
-.dealer-line { min-height: 5.6em; margin: 0.5rem 0 0.75rem; font: 600 1.2rem/1.4 var(--font-heading); overflow-wrap: anywhere; }
+.dealer-hint { margin: 0; line-height: 1.5; color: rgba(255, 255, 255, 0.88); }
+.dealer-hint:empty { display: none; }
+.dealer-line { min-height: 4.2em; margin: 0.5rem 0 0.75rem; font: 600 1.2rem/1.4 var(--font-heading); overflow-wrap: anywhere; }
 .dealer-timer { height: 5px; border-radius: 3px; background: rgba(0, 0, 0, 0.4); overflow: hidden; }
 .dealer-timer span { display: block; height: 100%; background: var(--gold); transform-origin: left; animation: dealerTimer 5s linear forwards; }
 @keyframes dealerTimer { to { transform: scaleX(0); } }
