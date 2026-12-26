@@ -52,3 +52,4 @@
   .win-panel { padding: 1.25rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .win-rain { display: none; } .win-letter, .win-trophy { animation: none; } }
+.win-share { display: block; margin: 1.5rem auto 0; }

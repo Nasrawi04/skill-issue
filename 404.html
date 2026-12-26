@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This page is shown for any wrong address, however deep, so its links start from here -->
+  <base href="/skill-issue/">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Nasser">
+  <title>Wrong Page | Skill Issue: The Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <meta name="description" content="This page does not exist. Skill issue.">
+  <meta name="theme-color" content="#00003a">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/lost.css">
+</head>
+<body>
+  
+  <!-- PROFESSIONAL HEADER -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <img src="assets/images/logo.png" alt="Skill Issue: The Game" class="site-logo-img">
+          <div class="logo-text">
+            <span class="logo-title">Skill Issue: The Game</span>
+            <span class="logo-tagline"><span>Proof</span><span>That</span><span>Luck</span><span>Hates</span><span>You</span><span>Specifically</span></span>
+          </div>
+      </div>
+      
+      <button class="hamburger-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation"><span class="menu-icon"><svg viewBox="0 0 175 80" width="22" height="22"><rect width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect><rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect></svg></span><span class="menu-text">MENU</span></button>
+      <nav class="main-nav">
+        <button class="nav-close" onclick="toggleMobileNav()" aria-label="Close navigation">×</button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  
+  <div class="nav-backdrop" onclick="toggleMobileNav()"></div>
+
+  <main id="main-content" class="lost-page">
+    <div id="lostFace"></div>
+    <div class="lost-speech">
+      <div class="dealer-name">The Dealer</div>
+      <h1>You can't even type a link right.</h1>
+      <p id="lostLine">There is no page here. You found the one place on this site where nobody can lose, and you still look lost.</p>
+      <p class="lost-code">Error 404. It means you.</p>
+      <div class="dealer-actions">
+        <a id="lostBack" class="dealer-yes" href="index.html">Take me home</a>
+        <a class="dealer-no" href="contact.html">Blame someone else</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="game-footer">
+    <div id="footer-header">
+      <strong>Skill Issue: The Game</strong> — <em>Proof That Luck Hates You Specifically.</em> <span style="opacity:0.4;">© 2026</span>
+    </div>
+    <div id="footer-line"></div>
+  </footer>
+  <script>
+  (function(){
+    var lines=[
+      "Almost there? Almost isn't enough.",
+      "Every choice you make is wrong.",
+      "You exist. That's already tragic.",
+      "Luck doesn't notice you. It avoids you.",
+      "Try harder. You still won't succeed.",
+      "Everything you touch turns into failure.",
+      "You think you're clever? Cute, but wrong.",
+      "Keep going. Pain looks good on you.",
+      "Almost counts for nothing. Everything counts against you.",
+      "You're not unlucky. You're irrelevant.",
+      "Hope dies faster than your progress.",
+      "The universe doesn't care about your skill.",
+      "Your luck expired before the start.",
+      "Keep trying. The game finds it amusing."
+    ];
+    var el=document.getElementById("footer-line");
+    var last=-1;
+    function pick(){
+      var i;
+      do{ i=Math.floor(Math.random()*lines.length); }while(i===last&&lines.length>1);
+      last=i;
+      return lines[i];
+    }
+    function show(first){
+      if(!first) el.style.opacity=0;
+      setTimeout(function(){
+        el.textContent=pick();
+        el.style.opacity=1;
+      }, first?50:800);
+    }
+    show(true);
+    setInterval(function(){show(false);},6000);
+  })();
+  </script>
+
+  <div class="audio-control-float">
+    <input type="checkbox" class="audio-toggle-input" id="audioToggle" onchange="GlobalAudio.toggleMute()">
+    <label for="audioToggle" class="audio-toggle">
+      <div class="speaker">
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="0 0 75 75">
+          <path d="M39.389,13.769 L22.235,28.606 L6,28.606 L6,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z" style="stroke:#fff;stroke-width:5;stroke-linejoin:round;fill:#fff;"></path>
+          <path d="M48,27.6a19.5,19.5 0 0 1 0,21.4M55.1,20.5a30,30 0 0 1 0,35.6M61.6,14a38.8,38.8 0 0 1 0,48.6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="mute-speaker">
+        <svg version="1.0" viewBox="0 0 75 75" stroke="#fff" stroke-width="5">
+          <path d="m39,14-17,15H6V48H22l17,15z" fill="#fff" stroke-linejoin="round"></path>
+          <path d="m49,26 20,24m0-24-20,24" fill="#fff" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </label>
+  </div>
+
+  <script src="assets/js/audio-system.js"></script>
+  <script src="assets/js/music.js"></script>
+  <script src="assets/js/stats-system.js"></script>
+  <script src="assets/js/popup-system.js"></script>
+  <script>
+  (function(){
+    document.getElementById('lostFace').innerHTML = DEALER_FACE;
+    var run = window.PlayerStats.getUnfinished();
+    if (!run) return;
+    var back = document.getElementById('lostBack');
+    back.href = run.page;
+    back.textContent = 'Back to challenge ' + run.number;
+    document.getElementById('lostLine').textContent = 'There is no page here. Challenge ' + run.number + ' is still waiting for you, and getting lost on purpose does not count as an excuse.';
+  })();
+  </script>
+  <script src="assets/js/mobile-nav.js"></script>
+<script src="assets/js/shader-background.js"></script>
+<script>
+(function(){
+  var nav = document.querySelector('.main-nav ul');
+  if(!nav) return;
+  var slider = document.createElement('div');
+  slider.className = 'nav-slider';
+  nav.appendChild(slider);
+  
+  function moveSlider(el){
+    if(!el) return;
+    slider.style.left = el.offsetLeft + 'px';
+    slider.style.width = el.offsetWidth + 'px';
+  }
+  
+  // Set initial position on active link
+  var active = nav.querySelector('a.active');
+  if(active){
+    var li = active.parentElement;
+    // No transition on first load
+    slider.style.transition = 'none';
+    moveSlider(li);
+    setTimeout(function(){ slider.style.transition = ''; }, 50);
+  }
+  
+  // Hover: slide to hovered item
+  var links = nav.querySelectorAll('li');
+  links.forEach(function(li){
+    li.addEventListener('mouseenter', function(){ moveSlider(li); });
+  });
+  
+  // Mouse leave nav: return to active
+  nav.addEventListener('mouseleave', function(){
+    var act = nav.querySelector('a.active');
+    if(act) moveSlider(act.parentElement);
+  });
+})();
+</script>
+<script src="assets/js/scroll-animate.js"></script>
+<script src="assets/js/touch-ui.js"></script>
+<script>
+(function(){
+  var t=document.title;
+  document.addEventListener("visibilitychange",function(){
+    document.title=document.hidden?"Come back :(":t;
+  });
+})();
+</script>
+</body>
+</html>

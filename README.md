@@ -39,6 +39,8 @@ And if you somehow finish, you get this to download, with your own name and scor
 - **The dealer.** After every loss he talks for five seconds. There is no close button and Escape does nothing.
 - **Give up?** Every 5th loss on a challenge, he asks if you want to stop, quoting your real number of failures.
 - **Victory page.** Your name lands letter by letter on slot reels. The dealer praises you if you made the top 10 and asks if it really mattered if you didn't. You can download a Certificate of Questionable Achievement.
+- **Dare a friend.** Winners, and anyone on their 5th loss, can send their score with one button. Phones open the share menu, computers copy the message.
+- **Wrong links.** The 404 page is the dealer, and he blames your typing.
 - **Hall of Legends.** The top 10, ranked by fewest attempts and then by fastest time.
 
 ---
@@ -117,15 +119,16 @@ victory.html               Name reveal, verdict, stats, certificate
 leaderboard.html           Hall of Legends
 rules.html, rules-*.html   Rules, spoiler-free
 about.html, contact.html   About, and the complaints department
+404.html                   Shown for any wrong address
 
 assets/css/
   style.css, pages.css, animations.css    Base styles
   polish.css               Game tables, dealer, phones. Loaded after the base styles
-  slots.css, victory.css, info.css        One page or group each
+  slots.css, victory.css, info.css, lost.css        One page or group each
 
 assets/js/
   stats-system.js          The run, the locking, the numbers
-  popup-system.js          Dealer, give-up and win popups
+  popup-system.js          Dealer, give-up and win popups, sharing
   icons.js                 Every icon and slot symbol
   audio-system.js          Generated sounds
   dropdown.js              The dropdown on the complaint form

@@ -1,0 +1,13 @@
+/* 404 page: the dealer behind his table */
+main.lost-page { flex: none; display: flex; align-items: center; gap: 2.5rem; width: min(880px, calc(100% - 52px)); margin: clamp(3rem, 12vh, 8rem) auto; padding: clamp(1.5rem, 4vw, 3rem) !important; border: 2px solid var(--gold); border-radius: 20px; background: var(--felt); box-shadow: 0 0 0 10px var(--wood); }
+#lostFace { flex: none; }
+#lostFace .dealer-face { display: block; width: clamp(130px, 24vw, 230px); }
+.lost-page h1 { margin: 0.4rem 0 1rem; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; text-align: left; }
+.lost-page p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.88); text-align: left; }
+.lost-page .lost-code { font: 700 1rem var(--font-heading); color: #f3dd9a; }
+.lost-page .dealer-actions a { flex: 1 1 auto; display: grid; place-items: center; min-height: 48px; padding: 0.6rem 1.1rem; font: 700 1rem var(--font-heading); text-decoration: none; border: 2px solid #f3dd9a; border-radius: 10px; }
+.lost-page .dealer-actions a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  main.lost-page { padding: 1.5rem 1.25rem !important; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+  .lost-page :is(h1, p, .dealer-name) { text-align: center; }
+}

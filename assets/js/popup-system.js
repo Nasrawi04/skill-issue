@@ -3,6 +3,7 @@
 //                every 5th loss he also asks if they want to give up
 // showWinPopup() a normal popup: read it, then continue or quit
 //                (blackjack passes true, because there they beat the dealer himself)
+// shareRun()     the "dare a friend" buttons, here and on the victory page
 // Styles: polish.css
 
 // ── THE DEALER ────────────────────────────────────────────────────────
@@ -167,6 +168,55 @@ function showGiveUpPopup(losses, dismissFn) {
     'You have failed ' + losses + ' times. ' + GIVE_UP_LINES[(losses / 5 - 1) % GIVE_UP_LINES.length],
     { label: 'Keep suffering', action: dismissFn },
     { label: 'I quit. Like a loser.', action: goTo('index.html') });
+  // Sharing leaves the popup open: they still have to pick one of the two
+  var share = document.createElement('button');
+  share.type = 'button';
+  share.className = 'dealer-no';
+  share.textContent = 'Dare a friend to do better';
+  share.addEventListener('click', function() { shareRun(share, losses); });
+  document.querySelector('.dealer-dialog .dealer-actions').appendChild(share);
+}
+
+// ── SHARE A RUN ───────────────────────────────────────────────────────
+// Phones get their own share menu. Everywhere else the message is copied.
+var GAME_LINK = 'https://nasrawi04.github.io/skill-issue/';
+
+function shareText(losses) {
+  var stats = window.PlayerStats;
+  if (losses) {
+    var page = window.location.pathname.split('/').pop();
+    var challenge = stats.CHALLENGES.find(function(c) { return c.page === page; });
+    return 'I have failed "' + challenge.name + '" ' + losses + ' times in Skill Issue. Please do better than me. It will not be hard.';
+  }
+  var seconds = stats.getTimePlayed();
+  var time = [[Math.floor(seconds / 3600), 'h'], [Math.floor(seconds / 60) % 60, 'm'], [seconds % 60, 's']]
+    .filter(function(part) { return part[0]; })
+    .map(function(part) { return part.join(''); }).join(' ');
+  var score = stats.getTotalAttempts() + ' attempts, ' + time + '. ';
+  return stats.didMissCard()
+    ? 'I survived Skill Issue: ' + score + 'The game is still making fun of me. Beat my run.'
+    : 'I beat Skill Issue and guessed the 1 in 52 card: ' + score + 'You will not beat my run.';
+}
+
+async function shareRun(button, losses) {
+  var text = shareText(losses);
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    try {
+      await navigator.share({ text: text, url: GAME_LINK });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return; // they closed the menu
+    }
+  }
+  var label = button.dataset.label = button.dataset.label || button.textContent;
+  try {
+    await navigator.clipboard.writeText(text + ' ' + GAME_LINK);
+    button.textContent = 'Copied. Go ruin a friendship.';
+  } catch (error) {
+    button.textContent = 'Could not copy. Even this failed.';
+  }
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(function() { button.textContent = label; }, 3000);
 }
 
 // ── WIN POPUP ─────────────────────────────────────────────────────────

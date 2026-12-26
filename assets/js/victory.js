@@ -332,6 +332,8 @@
     });
   });
 
+  byId('shareBtn').addEventListener('click', event => shareRun(event.currentTarget));
+
   if (lucky) document.querySelectorAll('[data-lucky]').forEach(el => { el.textContent = el.dataset.lucky; });
   else breakClock();
   byId('verdictFace').innerHTML = DEALER_FACE;
