@@ -4,6 +4,8 @@
 
 A free browser game I built to troll my friends. Nine challenges, played in order, almost none of which involve skill. A dealer insults you every time you lose, and he cannot be skipped.
 
+**Play it at [nasrawi04.github.io/skill-issue](https://nasrawi04.github.io/skill-issue/).** It's free and there's no sign-up.
+
 **Stack:** plain HTML, CSS and JavaScript. WebGL background, Web Audio sounds, `localStorage` saves. No framework, no build step, nothing to install.
 
 | The slot machine | The dealer | Winning, somehow |
@@ -130,7 +132,7 @@ assets/js/
 git clone https://github.com/Nasrawi04/skill-issue.git
 ```
 
-Open `index.html` in a browser. That's all. It can be hosted as it is on any static host, such as GitHub Pages.
+Open `index.html` in a browser. That's all. The live version is this exact folder, served by GitHub Pages.
 
 ## What's next
 
