@@ -3,8 +3,7 @@
     entries.forEach(function(entry){
       if(entry.isIntersecting){
         entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.remove('visible');
+        observer.unobserve(entry.target); // appears once, then stays put
       }
     });
   }, {

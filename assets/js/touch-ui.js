@@ -31,3 +31,29 @@
   makeTappable('.info-3d-card', 'open', true);
   makeTappable('.challenge-flip-card', 'flipped', true);
 })();
+
+// Phones keep a button "hovered" after a tap, so its mouse effect plays late and gets stuck.
+// On touch screens the hover styles are taken out, and buttons react to the press instead.
+(function() {
+  'use strict';
+
+  if (!window.matchMedia('(hover: none)').matches) return;
+  document.addEventListener('touchstart', () => {}, { passive: true }); // iPhones only show :active with this
+
+  function dropHover(rules) {
+    for (let i = rules.length - 1; i >= 0; i--) {
+      const rule = rules[i];
+      if (rule.selectorText && rule.selectorText.includes(':hover')) {
+        const kept = rule.selectorText.split(/,(?![^(]*\))/).filter(selector => !selector.includes(':hover'));
+        if (kept.length) rule.selectorText = kept.join(',');
+        else (rule.parentRule || rule.parentStyleSheet).deleteRule(i);
+      } else if (rule.cssRules && rule.cssRules.length) {
+        dropHover(rule.cssRules);
+      }
+    }
+  }
+
+  Array.from(document.styleSheets).forEach(sheet => {
+    try { dropHover(sheet.cssRules); } catch (error) { /* the fonts come from another site, nothing to change there */ }
+  });
+})();

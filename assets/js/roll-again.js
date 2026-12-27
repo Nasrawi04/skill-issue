@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const userName = localStorage.getItem('userName') || 'Champion';
   document.getElementById('displayName').textContent = userName;
   
-  setDiceValue('dice1', 1);
-  setDiceValue('dice2', 1);
+  buildDie('dice1');
+  buildDie('dice2');
 });
 
 // Roll dice
@@ -30,89 +30,67 @@ function rollDice() {
     window.incrementChallengeAttempt();
   }
   
-  const dice1Element = document.getElementById('dice1');
-  const dice2Element = document.getElementById('dice2');
   const rollBtn = document.getElementById('rollBtn');
-  
+  const dice1 = Math.floor(Math.random() * 6) + 1;
+  const dice2 = Math.floor(Math.random() * 6) + 1;
+
   rollBtn.disabled = true;
   
-  dice1Element.classList.add('rolling');
-  dice2Element.classList.add('rolling');
-  
-  // Roll with decelerating speed - starts fast, slows down dramatically
-  let rolls = 0;
-  let speed = 80;
-  
-  function doRoll() {
-    const temp1 = Math.floor(Math.random() * 6) + 1;
-    const temp2 = Math.floor(Math.random() * 6) + 1;
-    
-    setDiceValue('dice1', temp1);
-    setDiceValue('dice2', temp2);
-    
-    rolls++;
-    GlobalAudio.play('tick');
-    
-    // Decelerate: get slower as we go
-    if (rolls < 15) {
-      speed = 80;           // fast start
-    } else if (rolls < 22) {
-      speed = 150;          // medium
-    } else if (rolls < 27) {
-      speed = 300;          // slow
-    } else if (rolls < 30) {
-      speed = 500;          // very slow
-    } else if (rolls < 32) {
-      speed = 700;          // crawling
+  // The second die is thrown a moment later and lands last
+  throwDie('dice1', dice1, 0, 2300);
+  throwDie('dice2', dice2, 120, 2900);
+
+  setTimeout(() => {
+    if (dice1 === dice2) {
+      setTimeout(() => {
+        resetAttempts('dice');
+        showWinPopup(
+          `DOUBLES! You rolled double ${dice1}s!`,
+          'Double triumph! The dice gods smile upon you! Roll the dice long enough and eventually even you win. Congratulations on waiting.',
+          'flip-and-flop.html'
+        );
+      }, 1200);
+    } else {
+      setTimeout(() => handleLoss('dice', `NOT A DOUBLE! You rolled a ${dice1} and a ${dice2}.`, () => {
+        rollBtn.disabled = false;
+        rolling = false;
+      }), 1200);
     }
-    
-    if (rolls >= 32) {
-      dice1Element.classList.remove('rolling');
-      dice2Element.classList.remove('rolling');
-      
-      const dice1 = Math.floor(Math.random() * 6) + 1;
-      const dice2 = Math.floor(Math.random() * 6) + 1;
-      
-      setDiceValue('dice1', dice1);
-      setDiceValue('dice2', dice2);
-      
-      if (dice1 === dice2) {
-        setTimeout(() => {
-          resetAttempts('dice');
-          showWinPopup(
-            `DOUBLES! You rolled double ${dice1}s!`,
-            'Double triumph! The dice gods smile upon you! Roll the dice long enough and eventually even you win. Congratulations on waiting.',
-            'flip-and-flop.html'
-          );
-        }, 1200);
-      } else {
-        setTimeout(() => handleLoss('dice', `NOT A DOUBLE! You rolled a ${dice1} and a ${dice2}.`, () => {
-          rollBtn.disabled = false;
-          rolling = false;
-        }), 1200);
-      }
-      return;
-    }
-    
-    setTimeout(doRoll, speed);
-  }
-  
-  doRoll();
+  }, 3100);
 }
 
-// Set dice value with dots
-function setDiceValue(diceId, value) {
-  const dice = document.getElementById(diceId);
-  const face = dice.querySelector('.dice-face');
-  
-  face.innerHTML = '';
-  
-  // Set the correct class for grid layout
-  dice.className = 'dice-box dice-' + value;
-  
-  for (let i = 0; i < value; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot';
-    face.appendChild(dot);
-  }
+// ── A REAL CUBE ───────────────────────────────────────────────────────
+// How far to turn the cube so each number faces the player: [up/down, left/right]
+const SHOW = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+const DOTS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] }; // squares of a 3x3 grid
+const turns = {}; // where each die points now
+
+function buildDie(id) {
+  const faces = [1, 2, 3, 4, 5, 6].map(value => {
+    const dots = DOTS[value].map(square => `<b style="grid-area: ${Math.ceil(square / 3)} / ${(square - 1) % 3 + 1}"></b>`).join('');
+    return `<div class="die-face f${value}">${dots}</div>`;
+  }).join('');
+  document.getElementById(id).innerHTML = `<div class="die-shadow"></div><div class="die-jump"><div class="die-tilt"><div class="die-cube">${faces}<i></i><i></i><i></i></div></div></div>`;
+  turns[id] = [0, 0];
+}
+
+function throwDie(id, value, delay, time) {
+  const die = document.getElementById(id);
+  const from = turns[id];
+  // Whole extra turns first, then on to the face that was rolled
+  const to = SHOW[value].map((angle, axis) => (Math.floor(from[axis] / 360) + 3 - axis) * 360 + angle);
+  turns[id] = to;
+  const turn = ([x, y]) => `rotateX(${x}deg) rotateY(${y}deg)`;
+  move(die.querySelector('.die-cube'), [{ transform: turn(from) }, { transform: turn(to) }],
+    { duration: time, delay, easing: 'cubic-bezier(0.15, 0.6, 0.25, 1)' });
+
+  // Three bounces, each one lower
+  const up = height => ({ transform: `translateY(${height}px)`, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' });
+  const down = { transform: 'translateY(0)', easing: 'cubic-bezier(0.1, 0.5, 0.4, 1)' };
+  const times = [0, 0.2, 0.4, 0.53, 0.66, 0.73, 0.8, 1];
+  move(die.querySelector('.die-jump'), [down, up(-100), down, up(-48), down, up(-14), down, down]
+    .map((frame, i) => ({ ...frame, offset: times[i] })), { duration: time, delay });
+  const near = { transform: 'scale(1)', opacity: 0.55 }, far = { transform: 'scale(0.55)', opacity: 0.2 }, close = { transform: 'scale(0.8)', opacity: 0.4 };
+  move(die.querySelector('.die-shadow'), [near, far, near, close, near, near].map((frame, i) => ({ ...frame, offset: [0, 0.2, 0.4, 0.53, 0.66, 1][i] })), { duration: time, delay });
+  [0.4, 0.66, 0.8].forEach(moment => setTimeout(() => GlobalAudio.play('tick'), delay + time * moment));
 }

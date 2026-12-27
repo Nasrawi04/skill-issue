@@ -120,25 +120,6 @@ button, input, select, textarea { font-family: inherit; }
 }
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Dice */
-.dice-box {
-  width: 116px;
-  height: 116px;
-  border: 0;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #ffffff, #d9d5ca);
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.5), inset 0 -6px 10px rgba(0, 0, 0, 0.14), inset 0 4px 6px #ffffff;
-}
-.dice-box .dot { width: 20px; height: 20px; place-self: center; }
-.dice-box.rolling, .rolling .dice-box { animation: diceTumble 0.45s linear infinite; }
-@keyframes diceTumble {
-  0% { transform: translateY(0) rotate(0); }
-  30% { transform: translateY(-22px) rotate(110deg); }
-  60% { transform: translateY(0) rotate(220deg); }
-  80% { transform: translateY(-8px) rotate(300deg); }
-  100% { transform: translateY(0) rotate(360deg); }
-}
-
 /* Horse race */
 [id^="lane"] {
   background: linear-gradient(180deg, #7a5230, #5d3b20) !important;
@@ -279,20 +260,51 @@ button, input, select, textarea { font-family: inherit; }
   .info-3d-card .icard-body :is(p, li) { font-size: 0.95rem; }
 }
 
+/* Touch screens: a button goes down when pressed and comes straight back up */
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  button, a, input[type="radio"], label { touch-action: manipulation; }
+  .btn-primary::after, .btn-secondary::after { content: none; }
+  .btn-primary, .btn-secondary { box-shadow: 0 5px 0 color-mix(in srgb, var(--btn-accent) 45%, #00000a); transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; }
+  .btn-primary:active, .btn-secondary:active { scale: none; filter: none; transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--btn-accent) 45%, #00000a); background: rgba(255, 255, 255, 0.18) !important; }
+  .dealer-actions button, .dealer-actions a { transition: transform 0.12s ease-out; }
+  .dealer-actions button:active, .dealer-actions a:active { transform: scale(0.97); }
+  .dealer-dialog::backdrop { backdrop-filter: none; background: rgba(0, 0, 12, 0.9); } /* blur makes phones stutter */
+}
+
 @media (max-width: 1024px) {
   .site-header { border-width: 0 0 1px; } /* The menu is sized to the inside of the header border */
-  /* Menu button: icon only, so nothing is cut off */
-  .hamburger-toggle { width: 44px; height: 44px; padding: 0; top: 8px; right: 10px; overflow: hidden; }
-  .hamburger-toggle .menu-text { display: none; }
-  .hamburger-toggle .menu-icon, .hamburger-toggle:hover .menu-icon { width: 44px; transform: none; }
-  .hamburger-toggle .menu-icon svg { width: 44px; height: 20px; transform: translateX(12px); transform-origin: 10px 50%; transition: transform 0.2s ease; }
-  /* On tap the three lines grow until they fill the button */
-  .hamburger-toggle.filling .menu-icon svg { transform: translateX(12px) scale(2.25, 2.4); }
+  .header-content { padding: 0 1rem; height: 72px; }
+  /* The logo picture has wide empty edges, so it is drawn big and pulled in over them */
+  .site-logo-img { height: 96px; margin: 0 -16px; }
+  .logo-section { gap: 12px; }
+  .logo-text .logo-title { font-size: clamp(0.7rem, 3.95vw, 1.25rem); letter-spacing: 0.5px; }
+
+  /* Menu button: three lines that turn into an X, and back */
+  .hamburger-toggle { width: 48px; height: 48px; padding: 0; top: 12px; right: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); backdrop-filter: none; -webkit-backdrop-filter: none; transition: background 0.15s; }
+  .hamburger-toggle:active { background: rgba(255, 255, 255, 0.2); }
+  .hamburger-toggle .menu-text, .nav-close { display: none; }
+  .hamburger-toggle .menu-icon, .hamburger-toggle:hover .menu-icon, .hamburger-toggle:active .menu-icon { width: 48px; transform: none; transition: none; }
+  .hamburger-toggle svg { width: 48px; height: 22px; overflow: visible; transform: translateX(13px); }
+  .hamburger-toggle rect { transform-box: fill-box; transform-origin: center; transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s; }
+  .hamburger-toggle.open rect:nth-child(1) { transform: translateY(30px) rotate(45deg); }
+  .hamburger-toggle.open rect:nth-child(2) { opacity: 0; }
+  .hamburger-toggle.open rect:nth-child(3) { transform: translateY(-30px) rotate(-45deg); }
   .hamburger-toggle:focus-visible { outline: 3px solid #fff; }
 
-  /* The open menu was set to display: none, so it never showed */
-  .main-nav.open { display: block; background: #00001f; }
-  .main-nav.open .nav-slider { display: none; }
+  /* The menu fades in over the page, then its links follow one by one */
+  .main-nav { display: block; right: 0; padding-top: 88px; background: #00001f; opacity: 0; visibility: hidden; transition: opacity 0.22s ease, visibility 0.22s; }
+  .main-nav.open { opacity: 1; visibility: visible; }
+  .main-nav .nav-slider { display: none; }
+  .main-nav a, .main-nav a.active { border-color: transparent; border-radius: 0; }
+  .main-nav a:active { background: rgba(255, 255, 255, 0.1); }
+  .main-nav a.active { color: #f3dd9a; }
+  .main-nav li { opacity: 0; transform: translateY(14px); transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .main-nav.open li { opacity: 1; transform: none; }
+  .main-nav.open li:nth-child(2) { transition-delay: 0.04s; }
+  .main-nav.open li:nth-child(3) { transition-delay: 0.08s; }
+  .main-nav.open li:nth-child(4) { transition-delay: 0.12s; }
+  .main-nav.open li:nth-child(n + 5) { transition-delay: 0.16s; }
 }
 
 @media (max-width: 768px) {
@@ -328,7 +340,6 @@ button, input, select, textarea { font-family: inherit; }
   .game-buttons .btn-primary { min-width: 0 !important; }
   .game-buttons .btn-primary:last-child { grid-column: 1 / -1; }
 
-  .dice-box { width: 100px; height: 100px; }
   .guess-buttons, .bet-buttons { gap: 0.9rem; }
   .guess-tile-container { flex: 1; width: auto; height: 120px; }
   .bet-tile-container { flex: 1; width: auto; max-width: 170px; height: 140px; }

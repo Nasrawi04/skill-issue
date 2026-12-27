@@ -68,44 +68,28 @@ function showCardFace(cardDiv, card) {
   cardDiv.innerHTML = '<span class="corner-tl">' + corner + '</span><span class="card-pip">' + card.suit + '</span><span class="corner-br">' + corner + '</span>';
 }
 
-// Add a single card to container with animation
+// Deals one card from the shoe at the top right. A hidden card arrives with its back showing.
 function addCardToContainer(card, containerId, hidden) {
-  var container = document.getElementById(containerId);
-  var cardDiv = document.createElement('div');
-  cardDiv.className = 'card';
-  cardDiv.style.opacity = '0';
-  cardDiv.style.transform = 'translateY(-30px) rotateY(90deg)';
-  cardDiv.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-
-  if (hidden) {
-    cardDiv.className = 'card card-back';
-  } else {
-    showCardFace(cardDiv, card);
-  }
+  var slot = document.createElement('div');
+  slot.className = 'dealt-card';
+  slot.innerHTML = '<div class="turn-card' + (hidden ? ' face-down' : '') + '"><div class="card"></div><div class="turn-back"></div></div>';
+  if (!hidden) showCardFace(slot.querySelector('.card'), card);
+  document.getElementById(containerId).appendChild(slot);
   GlobalAudio.play('card');
 
-  container.appendChild(cardDiv);
-
-  // Trigger animation
-  requestAnimationFrame(function() {
-    requestAnimationFrame(function() {
-      cardDiv.style.opacity = '1';
-      cardDiv.style.transform = 'translateY(0) rotateY(0deg)';
-    });
-  });
-  
-  return cardDiv;
+  move(slot, [
+    { transform: 'translate(220px, -140px) rotate(35deg) scale(0.8)', opacity: 0 },
+    { transform: 'none', opacity: 1 }
+  ], { duration: 480, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+  if (!hidden) move(slot.firstChild, [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }],
+    { duration: 560, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
 }
 
-// Reveal a hidden card
-function revealCard(cardDiv, card) {
-  cardDiv.style.transform = 'rotateY(90deg)';
-  cardDiv.style.transition = 'transform 0.3s ease';
-  setTimeout(function() {
-    showCardFace(cardDiv, card);
-    GlobalAudio.play('card');
-    cardDiv.style.transform = 'rotateY(0deg)';
-  }, 300);
+// Turn a hidden card over
+function revealCard(slot, card) {
+  showCardFace(slot.querySelector('.card'), card);
+  slot.querySelector('.turn-card').classList.remove('face-down');
+  GlobalAudio.play('card');
 }
 
 // Deal initial cards with delays
@@ -207,7 +191,7 @@ async function stand() {
 
   // Reveal dealer's hidden card
   var dealerContainer = document.getElementById('dealerCards');
-  var hiddenCard = dealerContainer.querySelector('.card');
+  var hiddenCard = dealerContainer.querySelector('.dealt-card');
   if (hiddenCard) {
     revealCard(hiddenCard, dealerHand[0]);
     await sleep(600);

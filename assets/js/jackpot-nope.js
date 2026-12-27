@@ -25,38 +25,50 @@ function getRandomSymbol() {
   return symbols[Math.floor(Math.random() * symbols.length)];
 }
 
-// Each reel is a strip of symbols. --pos is the symbol sitting on the pay line.
-function fillReel(reel, names, position) {
-  reel.innerHTML = names.map(name => `<div class="slot-cell">${icon(name)}</div>`).join('');
-  reel.style.setProperty('--pos', position);
-  reel.dataset.symbol = names[position];
+// Each reel is a drum with 12 symbols around it. It only ever turns forward.
+const SYMBOLS_ON_REEL = 12;
+const drums = {}; // reel id: { front: which symbol faces the player, turn: degrees turned so far }
+
+function setSymbol(cell, name) {
+  cell.innerHTML = icon(name);
+}
+
+function buildReel(reelId, frontSymbol) {
+  const reel = document.getElementById(reelId);
+  for (let i = 0; i < SYMBOLS_ON_REEL; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'slot-cell';
+    cell.style.setProperty('--i', i);
+    setSymbol(cell, i ? getRandomSymbol() : frontSymbol);
+    reel.appendChild(cell);
+  }
+  drums[reelId] = { front: 0, turn: 0 };
 }
 
 function spinReel(reelId, duration, finalSymbol) {
   return new Promise(resolve => {
     const reel = document.getElementById(reelId);
-    const names = [getRandomSymbol(), finalSymbol];
-    for (let i = 0; i < duration / 60; i++) names.push(getRandomSymbol());
-    names.push(reel.dataset.symbol, getRandomSymbol());
+    const drum = drums[reelId];
+    const from = drum.turn;
+    // The result goes on the far side of the drum, where nobody can see it being swapped
+    const steps = SYMBOLS_ON_REEL / 2;
+    drum.front = (drum.front + steps) % SYMBOLS_ON_REEL;
+    drum.turn -= Math.round(duration / 330) * 360 + steps * 360 / SYMBOLS_ON_REEL;
+    setSymbol(reel.children[drum.front], finalSymbol);
 
-    reel.style.transition = 'none';
-    fillReel(reel, names, names.length - 2);
-    reel.offsetHeight; // apply the start position before animating
-    reel.style.transition = `transform ${duration}ms cubic-bezier(0.2, 0.7, 0.3, 1.03)`;
-    reel.style.setProperty('--pos', 1);
+    const at = turn => ({ transform: `translateZ(calc(var(--radius) * -1)) rotateX(${turn}deg)` });
+    move(reel, [at(from), { ...at(drum.turn - 9), offset: 0.88, easing: 'ease-out' }, at(drum.turn)],
+      { duration, easing: 'cubic-bezier(0.3, 0.2, 0.35, 1)' });
 
     const ticking = setInterval(() => GlobalAudio.play('tick'), 100);
     setTimeout(() => {
       clearInterval(ticking);
-      reel.dataset.symbol = finalSymbol;
       resolve();
     }, duration);
   });
 }
 
-['cherry', 'lemon', 'star'].forEach((name, i) => {
-  fillReel(document.getElementById('reel' + (i + 1)), [getRandomSymbol(), name, getRandomSymbol()], 1);
-});
+['cherry', 'lemon', 'star'].forEach((name, i) => buildReel('reel' + (i + 1), name));
 
 async function pullLever() {
   if (spinning) return;
@@ -86,9 +98,9 @@ async function pullLever() {
   }
 
   await Promise.all([
-    spinReel('reel1', 1000, finalSymbols[0]),
-    spinReel('reel2', 1500, finalSymbols[1]),
-    spinReel('reel3', 2000, finalSymbols[2])
+    spinReel('reel1', 1300, finalSymbols[0]),
+    spinReel('reel2', 1900, finalSymbols[1]),
+    spinReel('reel3', 2600, finalSymbols[2])
   ]);
 
   machine.classList.remove('spinning');

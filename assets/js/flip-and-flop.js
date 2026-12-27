@@ -1,9 +1,12 @@
 // Flip & Flop — Coin flip streak game
 var streak = 0, flipping = false, chipEl;
+var coinTurn = 0; // degrees: heads is up at every full turn, tails at every half
 
 document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('displayName').textContent = localStorage.getItem('userName') || 'Champion';
   chipEl = document.getElementById('chip');
+  // The edge is a stack of thin slices, so the coin has a real thickness from the side
+  for (var z = -7; z <= 7; z++) chipEl.insertAdjacentHTML('beforeend', '<i class="coin-edge" style="--z:' + z + 'px"></i>');
 });
 
 function updateCommentary(msg) {
@@ -28,12 +31,9 @@ function flipCoin(choice) {
   updateCommentary("Flipping...");
 
   GlobalAudio.play('start');
-  chipEl.classList.add('spinning');
+  tossCoin(result);
 
   setTimeout(function() {
-    chipEl.classList.remove('spinning');
-    chipEl.style.transform = result === 'heads' ? 'rotateY(90deg)' : 'rotateY(270deg)';
-
     setTimeout(function() {
       lbl.textContent = result.toUpperCase();
       lbl.classList.add('show');
@@ -63,13 +63,27 @@ function flipCoin(choice) {
           streak = 0;
           for (var i = 0; i < 3; i++) document.getElementById('fdot' + i).classList.remove('filled', 'failed');
           lbl.classList.remove('show');
-          chipEl.style.transform = 'rotateY(90deg)';
           flipping = false;
           handleLoss('flip', 'It was ' + result.toUpperCase() + '. Streak reset.');
           document.getElementById('headsBtn').disabled = false;
           document.getElementById('tailsBtn').disabled = false;
         }, 1500);
       }
-    }, 300);
-  }, 2500);
+    }, 200);
+  }, 2100);
+}
+
+function tossCoin(result) {
+  var from = coinTurn;
+  coinTurn = (Math.floor(from / 360) + 6) * 360 + (result === 'tails' ? 180 : 0);
+  move(chipEl, [{ transform: 'rotateX(' + from + 'deg)' }, { transform: 'rotateX(' + coinTurn + 'deg)' }],
+    { duration: 2000, easing: 'cubic-bezier(0.25, 0.4, 0.45, 1)' });
+  // Up, down, and one small bounce
+  move(chipEl.parentElement, [
+    { transform: 'translateY(0) scale(1)', easing: 'cubic-bezier(0.15, 0.6, 0.45, 1)' },
+    { transform: 'translateY(-70px) scale(1.25)', offset: 0.42, easing: 'cubic-bezier(0.55, 0, 0.85, 0.5)' },
+    { transform: 'translateY(0) scale(1)', offset: 0.82, easing: 'ease-out' },
+    { transform: 'translateY(-12px) scale(1.03)', offset: 0.9, easing: 'ease-in' },
+    { transform: 'translateY(0) scale(1)' }
+  ], { duration: 2000 });
 }

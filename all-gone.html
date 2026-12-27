@@ -22,58 +22,6 @@
       position: relative;
     }
 
-    /* Continuous wheel rotation - ANTICLOCKWISE */
-    @keyframes wheelRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
-    }
-
-    /* Ball counter-rotation - CLOCKWISE (opposite of wheel) */
-    @keyframes ballCounterRotate {
-      from { transform: translateX(-50%) rotate(0deg); }
-      to { transform: translateX(-50%) rotate(360deg); }
-    }
-
-    .wheel-outer {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 18px solid #1c0e05;
-      background: #0e0e0e;
-      box-shadow:
-        0 0 0 2px #7a5c2e,
-        0 0 0 4px #1c0e05,
-        0 15px 50px rgba(0,0,0,0.9),
-        inset 0 0 30px rgba(0,0,0,0.6);
-      animation: wheelRotate 10s linear infinite;
-      animation-play-state: paused;
-    }
-
-    /* Border ring on top of everything */
-    .wheel-outer::before {
-      content: '';
-      position: absolute;
-      top: -18px;
-      left: -18px;
-      right: -18px;
-      bottom: -18px;
-      border: 18px solid #1c0e05;
-      border-radius: 50%;
-      z-index: 150;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .wheel-outer.spinning {
-      animation-play-state: running;
-    }
-
-    /* Ball spins when wheel spins */
-    .wheel-outer.spinning .ball {
-      animation-play-state: running;
-    }
-
     /* Number pockets positioned in circle */
     .numbers {
       position: absolute;
@@ -145,33 +93,6 @@
       letter-spacing: 0.5px;
       text-shadow: 
         0 2px 4px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Ball (shows/hides on numbers) */
-    .ball {
-      position: absolute;
-      top: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 13px;
-      height: 13px;
-      background: white;
-      border-radius: 50%;
-      box-shadow: none;
-      display: none;
-      z-index: 50;
-      /* Counter-rotate to move clockwise while wheel moves anticlockwise */
-      animation: ballCounterRotate 10s linear infinite;
-      animation-play-state: paused;
-    }
-
-    .number-pocket.selected .ball {
-      display: block;
-    }
-
-    /* Selected pocket feels heavier */
-    .number-pocket.selected .number-wedge {
-      filter: brightness(1.2);
     }
 
     /* Winning pocket glow + pulse */
@@ -372,6 +293,7 @@
   <meta name="theme-color" content="#00003a">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/games3d.css">
   <script src="assets/js/icons.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Skill Issue: The Game">
@@ -439,10 +361,13 @@
 
       <div class="roulette-container">
         <div class="roulette-table">
+          <div class="wheel-base"></div>
           <div class="wheel-outer" id="wheelOuter">
             <ul class="numbers" id="numbersList"></ul>
-            <div class="wheel-center"></div>
           </div>
+          <div class="wheel-rim"></div>
+          <div class="ball-arm" id="ballArm"><span class="ball" id="ball"></span></div>
+          <div class="wheel-center"></div>
         </div>
 
         <div class="spin-status" id="spinStatus"></div>
@@ -587,6 +512,7 @@
   <script src="assets/js/scroll-animate.js"></script>
 <script src="assets/js/touch-ui.js"></script>
   <script src="assets/js/popup-system.js"></script>
+  <script src="assets/js/motion.js"></script>
 <script src="assets/js/all-gone.js"></script>
 <script>
 document.querySelectorAll(".info-3d-card").forEach(function(card){

@@ -14,6 +14,9 @@ let step = 1;
 const firstPrompt = promptText.innerHTML;
 
 function updateProgress(s) {
+  // The prompt flips over to its next line
+  move(promptText, [{ transform: 'perspective(600px) rotateX(-90deg)', opacity: 0 }, { transform: 'perspective(600px) rotateX(0deg)', opacity: 1 }],
+    { duration: 420, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
   for (var i = 1; i <= 5; i++) {
     var d = document.getElementById('dot' + i);
     d.className = 'lock-dot';
@@ -35,6 +38,7 @@ function unlockSuccess() {
     document.getElementById('dot' + i).className = 'lock-dot final';
   }
   pwContainer.classList.add('unlocked');
+  move(pwContainer.querySelector('button svg'), [{ transform: 'rotateY(0deg) scale(1)' }, { transform: 'rotateY(180deg) scale(1.5)' }, { transform: 'rotateY(360deg) scale(1)' }], { duration: 700, easing: 'ease-in-out' });
   document.getElementById('attemptsText').textContent = 'COMPLETE';
   document.getElementById('attemptsText').style.color = '#22c55e';
 }

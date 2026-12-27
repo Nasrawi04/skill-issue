@@ -14,6 +14,7 @@
   <meta name="theme-color" content="#00003a">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/games3d.css">
   <script src="assets/js/icons.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Skill Issue: The Game">
@@ -110,27 +111,27 @@
             .race-btn:not(:disabled):active .horse-anim { left: calc(100% - 40px); transition: 0.8s ease-in-out; }
           </style>
 
-          <div style="background: rgba(0,0,0,0.25); border: 5px solid #ffffff; border-radius: 15px; padding: var(--spacing-md); margin: var(--spacing-lg) auto; max-width: 100%; position: relative; backdrop-filter: blur(8px);">
+          <div class="race-track" id="raceTrack">
 
             <div id="lane1" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#1 Thunder Bolt</span>
-              <div id="progress1" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(239,68,68,0.7), rgba(239,68,68,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
+              <div id="progress1" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(239,68,68,0.7), rgba(239,68,68,0.9)); border-radius: 10px;  position: relative; z-index: 10;"></div>
             </div>
             <div id="lane2" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#2 Lightning Strike</span>
-              <div id="progress2" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(59,130,246,0.7), rgba(59,130,246,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
+              <div id="progress2" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(59,130,246,0.7), rgba(59,130,246,0.9)); border-radius: 10px;  position: relative; z-index: 10;"></div>
             </div>
             <div id="lane3" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#3 Midnight Runner</span>
-              <div id="progress3" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(234,179,8,0.7), rgba(234,179,8,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
+              <div id="progress3" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(234,179,8,0.7), rgba(234,179,8,0.9)); border-radius: 10px;  position: relative; z-index: 10;"></div>
             </div>
             <div id="lane4" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#4 Golden Gallop</span>
-              <div id="progress4" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(34,197,94,0.7), rgba(34,197,94,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
+              <div id="progress4" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(34,197,94,0.7), rgba(34,197,94,0.9)); border-radius: 10px;  position: relative; z-index: 10;"></div>
             </div>
             <div id="lane5" style="position: relative; height: 50px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 8px; border: 2px solid rgba(255,255,255,0.1); overflow: visible; transition: all 0.3s ease;">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #ffffff; font-weight: 700; font-size: 0.85rem; z-index: 15; white-space: nowrap;">#5 Storm Chaser</span>
-              <div id="progress5" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(168,85,247,0.7), rgba(168,85,247,0.9)); border-radius: 10px; transition: width 0.05s linear; position: relative; z-index: 10;"></div>
+              <div id="progress5" style="height: 100%; width: 10%; background: linear-gradient(90deg, rgba(168,85,247,0.7), rgba(168,85,247,0.9)); border-radius: 10px;  position: relative; z-index: 10;"></div>
             </div>
           </div>
 
@@ -230,6 +231,7 @@
   <script src="assets/js/scroll-animate.js"></script>
 <script src="assets/js/touch-ui.js"></script>
   <script src="assets/js/popup-system.js"></script>
+  <script src="assets/js/motion.js"></script>
 <script src="assets/js/bet-nayver.js"></script>
 <script>
 document.querySelectorAll(".info-3d-card").forEach(function(card){

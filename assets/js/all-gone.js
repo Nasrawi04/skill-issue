@@ -18,8 +18,8 @@ const wheelLayout = [
 const anglePerPocket = 360 / wheelLayout.length;
 let isSpinning = false;
 let userBet = null;
-let currentIndex = 0;
-let spinInterval = null;
+let wheelTurn = 0; // degrees
+let ballTurn = 0;
 
 document.addEventListener('DOMContentLoaded', function() {
   const userName = localStorage.getItem('userName') || 'Champion';
@@ -34,8 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
     li.style.transform = `rotate(${rotation}deg)`;
     li.innerHTML = `
       <div class="number-wedge"></div>
-      <div class="number-text" style="transform: translateX(-50%) rotate(-${rotation}deg);">${pocket.num}</div>
-      <div class="ball"></div>
+      <div class="number-text">${pocket.num}</div>
     `;
     numbersList.appendChild(li);
   });
@@ -66,95 +65,41 @@ function placeBet(color) {
   spinWheel();
 }
 
+const SPIN_TIME = 9000;
+
+// The wheel turns one way and the ball the other, until the ball drops into its pocket
 function spinWheel() {
-  const wheelOuter = document.getElementById('wheelOuter');
-  const statusDiv = document.getElementById('spinStatus');
-  const allPockets = pockets();
-
-  statusDiv.textContent = 'Spinning...';
-  wheelOuter.classList.add('spinning');
-
   const winningIndex = Math.floor(Math.random() * wheelLayout.length);
-  const winningPocket = wheelLayout[winningIndex];
+  const wheel = document.getElementById('wheelOuter');
+  const arm = document.getElementById('ballArm');
+  const ball = document.getElementById('ball');
+  const turn = angle => ({ transform: `rotate(${angle}deg)` });
+  document.getElementById('spinStatus').textContent = 'Spinning...';
 
-  let speed = 50;
-  currentIndex = 0;
+  const wheelFrom = wheelTurn, ballFrom = ballTurn;
+  wheelTurn -= 3 * 360 + Math.random() * 360;
+  // Seven laps, ending exactly over the winning pocket
+  const pocketAngle = wheelTurn + winningIndex * anglePerPocket;
+  ballTurn = pocketAngle + Math.ceil((ballFrom + 7 * 360 - pocketAngle) / 360) * 360;
 
-  spinInterval = setInterval(() => {
-    allPockets.forEach(p => p.classList.remove('selected'));
-    allPockets[currentIndex].classList.add('selected');
-    currentIndex = (currentIndex + 1) % wheelLayout.length;
-  }, speed);
+  move(wheel, [turn(wheelFrom), turn(wheelTurn)], { duration: SPIN_TIME, easing: 'cubic-bezier(0.2, 0.5, 0.3, 1)' });
+  move(arm, [turn(ballFrom), turn(ballTurn)], { duration: SPIN_TIME, easing: 'cubic-bezier(0.15, 0.45, 0.3, 1)' });
+  // Out on the rim first, then it falls inwards and hops over a few pockets
+  ball.classList.add('in-play');
+  move(ball, [[0, 0], [0.62, 0], [0.74, 74], [0.79, 48], [0.85, 80], [0.89, 66], [0.94, 80], [1, 80]]
+    .map(([offset, y]) => ({ offset, transform: `translateY(${y}px)`, easing: 'ease-in-out' })), { duration: SPIN_TIME });
 
-  setTimeout(() => {
-    clearInterval(spinInterval);
-    speed = 150;
-    spinInterval = setInterval(() => {
-      allPockets.forEach(p => p.classList.remove('selected'));
-      allPockets[currentIndex].classList.add('selected');
-      GlobalAudio.play('tick');
-      currentIndex = (currentIndex + 1) % wheelLayout.length;
-    }, speed);
-  }, 5000);
-
-  setTimeout(() => {
-    clearInterval(spinInterval);
-    speed = 300;
-    spinInterval = setInterval(() => {
-      allPockets.forEach(p => p.classList.remove('selected'));
-      allPockets[currentIndex].classList.add('selected');
-      GlobalAudio.play('tick');
-      currentIndex = (currentIndex + 1) % wheelLayout.length;
-    }, speed);
-  }, 8000);
+  // Clicks that slow down with the ball
+  let elapsed = 0;
+  for (let gap = 70; elapsed < SPIN_TIME - 900; gap *= 1.06) {
+    elapsed += gap;
+    setTimeout(() => GlobalAudio.play('tick'), elapsed);
+  }
 
   setTimeout(() => {
-    clearInterval(spinInterval);
-    let stepsToWinner = 0;
-    let tempIndex = currentIndex;
-    while (tempIndex !== winningIndex && stepsToWinner < 37) {
-      tempIndex = (tempIndex + 1) % wheelLayout.length;
-      stepsToWinner++;
-    }
-    speed = stepsToWinner > 10 ? 400 : 600;
-
-    spinInterval = setInterval(() => {
-      allPockets.forEach(p => p.classList.remove('selected'));
-      allPockets[currentIndex].classList.add('selected');
-      GlobalAudio.play('tick');
-
-      if (currentIndex === winningIndex) {
-        clearInterval(spinInterval);
-        setTimeout(() => {
-          allPockets[winningIndex].classList.add('winner');
-          wheelOuter.classList.remove('spinning');
-          checkResult(winningPocket);
-        }, 500);
-      } else {
-        currentIndex = (currentIndex + 1) % wheelLayout.length;
-        const remainingSteps = ((winningIndex - currentIndex + wheelLayout.length) % wheelLayout.length);
-        if (remainingSteps <= 3) {
-          clearInterval(spinInterval);
-          speed = 800;
-          spinInterval = setInterval(() => {
-            allPockets.forEach(p => p.classList.remove('selected'));
-            allPockets[currentIndex].classList.add('selected');
-      GlobalAudio.play('tick');
-            if (currentIndex === winningIndex) {
-              clearInterval(spinInterval);
-              setTimeout(() => {
-                allPockets[winningIndex].classList.add('winner');
-                wheelOuter.classList.remove('spinning');
-                checkResult(winningPocket);
-              }, 500);
-            } else {
-              currentIndex = (currentIndex + 1) % wheelLayout.length;
-            }
-          }, speed);
-        }
-      }
-    }, speed);
-  }, 10000);
+    pockets()[winningIndex].classList.add('winner');
+    checkResult(wheelLayout[winningIndex]);
+  }, SPIN_TIME + 300);
 }
 
 function checkResult(winningPocket) {
@@ -170,7 +115,7 @@ function checkResult(winningPocket) {
     statusDiv.style.color = '#22c55e';
     setTimeout(() => {
       isSpinning = false;
-      pockets().forEach(p => p.classList.remove('selected', 'winner'));
+      pockets().forEach(p => p.classList.remove('winner'));
       statusDiv.textContent = 'Lucky! Place your bet again!';
       statusDiv.style.color = '#f3dd9a';
       selectedColor = null;

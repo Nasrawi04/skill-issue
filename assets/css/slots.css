@@ -29,16 +29,16 @@
   box-shadow: 0 22px 40px rgba(0, 0, 0, 0.45);
 }
 .slot-window { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; background: #17090c; border: 5px solid #d8d3c6; border-radius: 12px; }
-.slot-reel { position: relative; height: calc(var(--cell) * 1.7); overflow: hidden; border-radius: 5px; background: #fbf8ee; }
+.slot-reel { position: relative; height: calc(var(--cell) * 1.7); overflow: hidden; border-radius: 5px; background: #fbf8ee; --radius: calc(var(--cell) * 1.866); perspective: 700px; }
 .slot-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 10, 0.75), transparent 30%, transparent 70%, rgba(20, 8, 10, 0.75)); }
-.slot-strip { transform: translateY(calc(var(--cell) * (0.35 - var(--pos)))); }
-.slot-cell { display: grid; place-items: center; height: var(--cell); }
+.slot-strip { position: absolute; top: calc(var(--cell) * 0.35); left: 0; right: 0; height: var(--cell); transform-style: preserve-3d; transform: translateZ(calc(var(--radius) * -1)); }
+.slot-cell { position: absolute; inset: 0; display: grid; place-items: center; background: #fbf8ee; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateX(calc(var(--i) * 30deg)) translateZ(var(--radius)); }
 .slot-art { width: 72%; max-width: calc(var(--cell) * 0.78); }
 /* Pay line */
 .slot-window::before, .slot-window::after { content: ""; position: absolute; z-index: 2; top: 50%; border: 9px solid transparent; transform: translateY(-50%); }
 .slot-window::before { left: -4px; border-left-color: #ffd65a; }
 .slot-window::after { right: -4px; border-right-color: #ffd65a; }
-.slot-machine.won .slot-reel { background: #ffe9a3; }
+.slot-machine.won :is(.slot-reel, .slot-cell) { background: #ffe9a3; }
 .slot-machine.won .slot-strip { animation: slotWin 0.4s ease-in-out 4 alternate; }
 @keyframes slotWin { to { scale: 1.06; } }
 

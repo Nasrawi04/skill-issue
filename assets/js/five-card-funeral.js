@@ -32,20 +32,19 @@ function updateCommentary(msg) {
   if (c) c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle;margin-right:6px;flex-shrink:0;"><path fill="none" d="M0 0h24v24H0z"></path><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z"></path></svg> ' + msg;
 }
 
+// The card is a real one with a back, and it turns over
+function turnCard(faceUp) {
+  document.getElementById('turnCard').classList.toggle('face-down', !faceUp);
+}
+
 function drawNewCard(first) {
   currentCard = randomCard();
-  var el = document.getElementById('currentCard');
-  if (first) {
+  if (first) return displayCard(currentCard);
+  turnCard(false);
+  setTimeout(function() {
     displayCard(currentCard);
-  } else {
-    el.classList.add('flipping');
-    setTimeout(function() {
-      displayCard(currentCard);
-      el.classList.remove('flipping');
-      el.classList.add('reveal');
-      setTimeout(function() { el.classList.remove('reveal'); }, 400);
-    }, 500);
-  }
+    turnCard(true);
+  }, 500);
 }
 
 function guess(type) {
@@ -64,15 +63,19 @@ function guess(type) {
 
   // Lower index = higher value (A=0 ... 2=12). Equal counts as correct.
   var correct = (type === 'higher' && nextVal <= curVal) || (type === 'lower' && nextVal >= curVal);
-  var delay = 800 + (streak * 200);
+  var delay = 1200 + (streak * 200);
 
-  var el = document.getElementById('currentCard');
-  el.classList.add('flipping');
+  turnCard(false);
+  GlobalAudio.play('card');
 
+  // The next card is swapped in while its back is showing
   setTimeout(function() {
     displayCard(nextCard);
+    turnCard(true);
+  }, delay - 300);
+
+  setTimeout(function() {
     GlobalAudio.play(correct ? 'good' : 'bad');
-    el.classList.remove('flipping');
 
     if (correct) {
       streak++;

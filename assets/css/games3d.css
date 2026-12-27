@@ -1,0 +1,119 @@
+/* ==========================================
+   The 3D pieces. Every game's motion is started in its own script, through move() in motion.js
+   ========================================== */
+
+/* Buttons on the tables stand up from the felt and go down when pressed */
+.game-area .btn-primary, .challenge-card-page .btn-primary, .spin-bet-btn.btn-primary, .flip-btn, .guess-tile, .bet-tile, .horse-select-btn, .nav-arrow {
+  box-shadow: 0 6px 0 var(--edge, #8f7430), 0 12px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.challenge-card-page .btn-primary, .spin-bet-btn.btn-primary { --edge: color-mix(in srgb, var(--btn-accent) 50%, #00000a); }
+:is(.game-area, .challenge-card-page) .btn-primary:active:not(:disabled), .spin-bet-btn.btn-primary:active,
+.flip-btn:active:not(:disabled), .horse-select-btn:active, .nav-arrow:active,
+:is(.guess-radio, .bet-radio):active + div {
+  scale: none;
+  transform: translateY(5px) !important;
+  box-shadow: 0 1px 0 var(--edge, #8f7430), 0 3px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+.higher-tile, #btn4 { --edge: #14713a; }
+.lower-tile, #btn1 { --edge: #8c2525; }
+#btn2 { --edge: #1f4a96; }
+#btn3 { --edge: #8a6a06; }
+#btn5 { --edge: #65309a; }
+.flip-btn { --edge: #0a1f14; }
+
+/* Room for two lines of comment, so the table doesn't change height when the text does */
+[id$="ommentary"]:not(.slot-commentary) { min-height: 72px; }
+
+/* ---------- Cards ---------- */
+.card-deck { position: relative; width: fit-content; margin: 0 auto; perspective: 900px; }
+/* The rest of the deck, lying underneath */
+.card-deck::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: #e9e5da; box-shadow: 2px 2px 0 #b9b4a6, 4px 4px 0 #e9e5da, 6px 6px 0 #b9b4a6, 8px 8px 0 #e9e5da, 10px 10px 0 #b9b4a6, 12px 24px 30px rgba(0, 0, 0, 0.5); }
+.card-deck > * { transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); }
+.turn-card { position: relative; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.turn-card.face-down { transform: rotateY(180deg); }
+.turn-card > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.turn-back { position: absolute; inset: 0; border-radius: 10px; transform: rotateY(180deg); background: repeating-linear-gradient(45deg, #101c6b 0 6px, #1b2b96 6px 12px); box-shadow: inset 0 0 0 5px #f4f1ea, inset 0 0 0 7px var(--gold); }
+.card-deck .turn-back { border-radius: 12px; }
+.card-deck :is(.deck-card, .fcf-card) { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transition: none; }
+
+/* Blackjack: the cards lie on a table that runs away from you */
+.dealt-card { perspective: 700px; }
+.dealt-card .card { transition: none; transform: none; }
+.cards-container { transform: perspective(700px) rotateX(18deg); }
+.cards-container .card { box-shadow: 0 3px 0 #bdb8aa, 0 14px 18px rgba(0, 0, 0, 0.45); }
+
+/* ---------- Dice ---------- */
+.dice-table { --size: 104px; display: flex; justify-content: center; gap: calc(var(--size) * 0.75); padding: 90px 0 46px; }
+.die { position: relative; width: var(--size); height: var(--size); perspective: 700px; }
+.die-jump, .die-tilt, .die-cube { width: 100%; height: 100%; transform-style: preserve-3d; }
+.die-tilt { transform: rotateX(-20deg) rotateY(24deg); }
+#dice2 .die-tilt { transform: rotateX(-20deg) rotateY(-24deg); }
+.die-cube { position: relative; }
+.die-face { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; padding: 13%; border-radius: 13%; background: linear-gradient(145deg, #ffffff, #dcd7ca); box-shadow: inset 0 0 12px rgba(90, 70, 40, 0.28); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.die-face b { width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4b4b52, #101014 65%); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 #fff; }
+.die-face.f1 b { background: radial-gradient(circle at 35% 30%, #ff6b6b, #b3121f 65%); width: 110%; }
+.f1 { transform: translateZ(calc(var(--size) / 2)); }
+.f2 { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.f3 { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.f4 { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+.f5 { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.f6 { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+/* The faces have round corners. These fill the cube so you can't look in through them */
+.die-cube > i { position: absolute; inset: 1.5%; border-radius: 9%; background: #cfc9ba; }
+.die-cube > i:nth-of-type(2) { transform: rotateY(90deg); }
+.die-cube > i:nth-of-type(3) { transform: rotateX(90deg); }
+.die-shadow { position: absolute; left: -12%; right: -12%; bottom: -34%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, #000, transparent); opacity: 0.55; }
+
+/* ---------- Coin ---------- */
+.coin-wrapper { perspective: 900px; margin-top: 4.5rem; }
+.coin-air { transform-style: preserve-3d; }
+.coin-lean { transform-style: preserve-3d; transform: rotateX(calc(-14deg + var(--lean-x, 0deg))) rotateY(calc(18deg + var(--lean-y, 0deg))); }
+.coin { position: relative; width: 1em; height: 1em; font-size: 190px; transform-style: preserve-3d; }
+.coin .side { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 5px solid #fff; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #f0f2f5 0%, #d8dde8 45%, #b8c0d0 100%); backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(8px); }
+.coin .side.tails { transform: rotateX(180deg) translateZ(8px); }
+.coin-edge { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#6d7c98 0 4deg, #a9b6cc 4deg 8deg); transform: translateZ(var(--z)); }
+
+/* ---------- Horse race: the track runs away from you and the horses stand up on it ---------- */
+.race-track { height: auto; min-height: 0; overflow: visible; margin: var(--spacing-lg) auto; padding: 14px; border: 5px solid #fff; border-radius: 15px; background: #3f7a3a; transform: perspective(900px) rotateX(24deg); transform-origin: 50% 100%; transform-style: preserve-3d; box-shadow: 0 14px 0 #2b1a0c, 0 34px 40px rgba(0, 0, 0, 0.5); }
+.race-track [id^="lane"], .race-track [id^="progress"] { transform-style: preserve-3d; }
+.race-track [id^="progress"][style*="gradient"]::after { transform-origin: 50% 100%; transform: translateY(-62%) rotateX(-24deg); filter: drop-shadow(0 6px 3px rgba(0, 0, 0, 0.5)); }
+.race-track.running [id^="progress"][style*="gradient"]::after { animation: gallop 0.36s ease-in-out infinite; }
+.race-track.running #progress2::after { animation-delay: -0.09s !important; }
+.race-track.running #progress3::after { animation-delay: -0.2s !important; }
+.race-track.running #progress4::after { animation-delay: -0.14s !important; }
+.race-track.running #progress5::after { animation-delay: -0.28s !important; }
+/* The script moves the horses 20 times a second. This fills in between, so they glide */
+.race-track.running [id^="progress"] { transition: width 0.12s linear; }
+@keyframes gallop {
+  0%, 100% { transform: translateY(-62%) rotateX(-24deg) rotate(-5deg); }
+  50% { transform: translateY(-82%) rotateX(-24deg) rotate(6deg); }
+}
+
+/* ---------- Slot machine ---------- */
+.slot-machine { transform: perspective(1200px) rotateX(calc(3deg + var(--lean-x, 0deg))) rotateY(var(--lean-y, 0deg)); transition: transform 0.25s ease-out; }
+.slot-body { box-shadow: 0 0 0 3px #4d0611, 10px 12px 0 #4d0611, 22px 34px 40px rgba(0, 0, 0, 0.5); }
+.slot-window { box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.9), 0 2px 0 #fff; }
+.slot-reel::after { z-index: 2; background: linear-gradient(180deg, rgba(20, 8, 10, 0.85), rgba(20, 8, 10, 0.1) 32%, rgba(255, 255, 255, 0.25) 45%, transparent 56%, rgba(20, 8, 10, 0.1) 68%, rgba(20, 8, 10, 0.85)); }
+
+/* ---------- Roulette: a wheel lying on the table ---------- */
+.roulette-container { perspective: 1100px; }
+.roulette-table { transform: rotateX(42deg); transform-style: preserve-3d; margin: -50px auto -14px; }
+.wheel-base { position: absolute; inset: 0; border-radius: 50%; background: #1c0e05; box-shadow: 0 6px 0 #3a1f0d, 0 12px 0 #311a0a, 0 18px 0 #281508, 0 24px 0 #1e0f05, 0 30px 0 #150a03, 0 60px 60px rgba(0, 0, 0, 0.8); }
+.wheel-outer { position: absolute; inset: 0; }
+.red-tile { --edge: #8c2525; }
+.black-tile { --edge: #7d7f92; }
+.number-text { transform: translateX(-50%); }
+.wheel-rim { position: absolute; inset: 0; border: 18px solid #4a2610; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--gold), inset 0 12px 24px 4px rgba(0, 0, 0, 0.75), 0 0 0 3px var(--gold); transform: translateZ(10px); }
+.wheel-center { transform: translate(-50%, -50%) translateZ(16px); box-shadow: 0 8px 0 #1a0a03, 0 16px 24px rgba(0, 0, 0, 0.8), inset 0 6px 14px rgba(255, 200, 110, 0.35), inset 0 -10px 20px rgba(0, 0, 0, 0.6); }
+.ball-arm { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.ball { position: absolute; top: 20px; left: 50%; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #cfd3dd 60%, #8b90a0); box-shadow: 0 6px 6px rgba(0, 0, 0, 0.6); opacity: 0; }
+.ball.in-play { opacity: 1; }
+
+@media (max-width: 768px) {
+  .dice-table { --size: 84px; padding-top: 80px; }
+  .coin { font-size: 160px; }
+  .race-track { padding: 8px; border-width: 3px; transform: perspective(700px) rotateX(18deg); }
+  .roulette-table { transform: rotateX(36deg); }
+}

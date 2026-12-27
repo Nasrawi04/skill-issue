@@ -59,6 +59,7 @@ function startRace() {
   
   raceBtn.disabled = true;
   GlobalAudio.play('start');
+  document.getElementById('raceTrack').classList.add('running'); // the horses gallop
   updateCommentary(raceCommentary[0]); // "And they're off!"
   
   // Clear any existing glow animation
@@ -111,6 +112,7 @@ function startRace() {
     const maxPosition = Math.max(...positions);
     if (maxPosition >= 100) {
       clearInterval(raceInterval);
+      document.getElementById('raceTrack').classList.remove('running');
       
       // Find winner
       const winner = positions.indexOf(maxPosition) + 1;

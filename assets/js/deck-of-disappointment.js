@@ -15,7 +15,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function isRed(suit) { return suit === '♥︎' || suit === '♦︎'; }
 
-function updateCard() {
+// way: 1 = next card, -1 = previous card, nothing = the first one
+function updateCard(way) {
   GlobalAudio.play('card');
   var c = deck[currentIndex];
   var el = document.getElementById('deckCard');
@@ -27,19 +28,20 @@ function updateCard() {
 
   if (isRed(c.suit)) { el.classList.add('red'); } else { el.classList.remove('red'); }
 
-  el.style.transform = 'scale(0.92) rotateY(15deg)';
-  el.style.opacity = '0.6';
-  setTimeout(function() { el.style.transform = 'scale(1) rotateY(0deg)'; el.style.opacity = '1'; }, 60);
+  if (way) move(el, [
+    { transform: 'translateX(' + way * 70 + 'px) translateZ(60px) rotateY(' + way * -65 + 'deg)', opacity: 0.3 },
+    { transform: 'none', opacity: 1 }
+  ], { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
 }
 
 function nextCard() {
   currentIndex = (currentIndex + 1) % deck.length;
-  updateCard();
+  updateCard(1);
 }
 
 function prevCard() {
   currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-  updateCard();
+  updateCard(-1);
 }
 
 function submitGuess() {
